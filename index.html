@@ -70,7 +70,7 @@
     }
 
     /* ============================================================
-       TOP TRUST-BLUE HEADER (Inspired by Clean Mobile Portal UI)
+       TOP TRUST-BLUE HEADER
        ============================================================ */
     .top-header {
       background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
@@ -133,7 +133,7 @@
     }
 
     /* ============================================================
-       SHARED LIVE PREVIEW CARD (Visible on Studio & Poster Tabs)
+       SHARED LIVE PREVIEW CARD
        ============================================================ */
     .preview-card-shell {
       background: var(--surface);
@@ -277,6 +277,12 @@
       border-radius: 999px;
       letter-spacing: 1px;
     }
+    .hc-issue-pill.is-empty {
+      border-style: dashed;
+      border-color: #9e9684;
+      color: #8c8473;
+      background: rgba(235, 228, 211, 0.55);
+    }
 
     .hc-photo-wrap {
       position: relative;
@@ -344,6 +350,11 @@
       align-items: center;
       line-height: 1.05;
     }
+    .hc-price-badge.is-empty {
+      background: #ebe4d3;
+      color: #7d7564;
+      border: 2.5px dashed #9e9684;
+    }
     .hc-price-badge small {
       font-size: 15px;
       font-weight: 600;
@@ -373,6 +384,11 @@
       transform: rotate(-2.5deg);
       z-index: 5;
     }
+    .hc-sticky-note.is-empty {
+      background: #f2f5f0;
+      border: 2px dashed #9aa89c;
+      color: #829185;
+    }
 
     .image-placeholder {
       width: 100%;
@@ -381,10 +397,17 @@
       font-size: 26px;
       font-weight: 600;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 10px;
       text-align: center;
       padding: 24px;
+    }
+    .image-placeholder small {
+      font-size: 20px;
+      font-weight: 500;
+      color: #9a9382;
     }
 
     .photo-grid {
@@ -483,6 +506,11 @@
       border-radius: 8px;
       flex-shrink: 0;
     }
+    .hc-cat-pill.is-empty {
+      background: rgba(38, 56, 43, 0.08);
+      color: #7c877f;
+      border: 1.5px dashed #a8b2ab;
+    }
     .hc-tags-inline {
       font-size: 19px;
       font-weight: 600;
@@ -490,6 +518,10 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+    .hc-tags-inline.is-empty {
+      color: #9ba59e;
+      font-weight: 500;
     }
 
     .hc-title {
@@ -499,6 +531,10 @@
       line-height: 1.06;
       letter-spacing: -1px;
       color: #1b281f;
+    }
+    .hc-title.is-empty {
+      color: #9b9382;
+      font-weight: 600;
     }
     .size-tiktok .hc-title {
       font-size: 74px;
@@ -512,6 +548,10 @@
       line-height: 1.36;
       color: #46544b;
       font-weight: 500;
+    }
+    .hc-desc.is-empty {
+      color: #949c96;
+      font-style: italic;
     }
     .size-tiktok .hc-desc {
       font-size: 33px;
@@ -542,6 +582,16 @@
       content: "✓";
       color: #3d8551;
       font-weight: 800;
+    }
+    .hc-spec-chip.is-empty {
+      background: rgba(255, 255, 255, 0.55);
+      border: 1.5px dashed #c4bca9;
+      color: #999180;
+      font-weight: 600;
+    }
+    .hc-spec-chip.is-empty::before {
+      content: "•";
+      color: #a8a08e;
     }
     .size-tiktok .hc-spec-chip {
       font-size: 26px;
@@ -596,6 +646,9 @@
       align-items: center;
       justify-content: center;
     }
+    .hc-cta-btn.is-empty {
+      color: #cbd5ce;
+    }
 
     /* ============================================================
        TAB VIEWS & CLEAN BLUE-WHITE CARDS
@@ -639,7 +692,7 @@
     }
 
     /* ============================================================
-       QUICK ACCESS / SIMPAN PLATFORM GRID (Inspired by Image 2)
+       QUICK ACCESS / SIMPAN PLATFORM GRID
        ============================================================ */
     .quick-grid {
       display: grid;
@@ -736,7 +789,7 @@
     }
 
     /* ============================================================
-       FORM INPUTS & UPLOAD CONTROLS (Clean White + Blue Accents)
+       FORM INPUTS & UPLOAD CONTROLS
        ============================================================ */
     .control-group {
       display: flex;
@@ -787,6 +840,11 @@
       outline: none;
       line-height: 1.55;
       transition: border-color 0.18s, background-color 0.18s;
+    }
+    input::placeholder,
+    textarea::placeholder {
+      color: #94a3b8;
+      font-weight: 400;
     }
     textarea {
       height: auto;
@@ -897,7 +955,6 @@
       justify-content: center;
     }
 
-    /* AI Box in Clean Blue-White Style */
     .ss-upload-row {
       display: flex;
       align-items: center;
@@ -982,7 +1039,6 @@
       accent-color: var(--blue-primary);
     }
 
-    /* Copy Buttons */
     .btn-copy-pill {
       background: var(--blue-tint);
       color: var(--blue-primary);
@@ -1001,7 +1057,7 @@
     }
 
     /* ============================================================
-       BOTTOM NAVIGATION BAR (Style 05: Pill Highlight)
+       BOTTOM NAVIGATION BAR (Pill Highlight)
        ============================================================ */
     .bottom-nav {
       position: fixed;
@@ -1047,7 +1103,6 @@
       font-weight: 600;
       line-height: 1;
     }
-    /* Pill Highlight Active State */
     .nav-item.active {
       background: var(--blue-tint);
       color: var(--blue-primary);
@@ -1109,7 +1164,7 @@
         </div>
         <p id="headerSubText">Tampilan IG & Facebook • 1080×1350</p>
       </div>
-      <div class="header-edition-chip" id="headerEditionChip">No. 001</div>
+      <div class="header-edition-chip" id="headerEditionChip">No. ---</div>
     </header>
 
     <main class="main-content">
@@ -1132,10 +1187,9 @@
       </section>
 
       <!-- ============================================================
-           TAB 1: STUDIO (Quick Simpan Platform Grid + Foto & AI)
+           TAB 1: STUDIO
            ============================================================ -->
       <div class="tab-pane active" id="tab-studio">
-        <!-- Quick Access Save & Generate per Platform (Inspired by Image 2) -->
         <div class="ui-card">
           <div class="section-head">
             <h2>Simpan & Generate Sesuai Platform</h2>
@@ -1255,13 +1309,13 @@
       </div>
 
       <!-- ============================================================
-           TAB 2: POSTER (Edit Teks & Tampilan Kartu Poster)
+           TAB 2: POSTER (Clean Empty Inputs + Clear Placeholders)
            ============================================================ -->
       <div class="tab-pane" id="tab-poster">
         <div class="ui-card">
           <div class="section-head">
-            <h2>Penyesuaian Foto & Identitas</h2>
-            <span>Update langsung ke poster</span>
+            <h2>Isi & Tampilan Poster</h2>
+            <button type="button" class="btn-copy-pill" id="resetTextBtn">🧹 Kosongkan Teks</button>
           </div>
 
           <div class="control-row">
@@ -1278,70 +1332,69 @@
           <div class="control-row">
             <div class="control-group">
               <label>Nomor Edisi</label>
-              <input type="text" id="inputNumber" value="No. 001" />
+              <input type="text" id="inputNumber" value="" placeholder="Contoh: No. 001" />
             </div>
             <div class="control-group">
               <label>Kategori Produk</label>
-              <input type="text" id="inputCategory" value="Perlengkapan Rumah" />
+              <input type="text" id="inputCategory" value="" placeholder="Otomatis terisi saat generate" />
             </div>
           </div>
 
           <div class="control-group">
             <label>Nama produk (di poster)</label>
-            <input type="text" id="inputTitle" value="Ember Lipat Portable" />
+            <input type="text" id="inputTitle" value="" placeholder="Judul produk akan terisi otomatis saat generate..." />
           </div>
 
           <div class="control-group">
             <label>Hook singkat di poster</label>
-            <textarea id="inputDesc" rows="2">Nggak makan tempat di kamar mandi sempit, habis pakai tinggal lipat rata ke dinding.</textarea>
+            <textarea id="inputDesc" rows="2" placeholder="Hook 1 kalimat singkat di poster (otomatis terisi saat generate)..."></textarea>
           </div>
 
           <div class="control-group">
             <label>Keunggulan di poster (pisahkan dengan |)</label>
-            <input type="text" id="inputBullets" value="Silikon tebal lentur | Muat 3L–10L | Ada lubang gantung" />
+            <input type="text" id="inputBullets" value="" placeholder="Keunggulan 1 | Keunggulan 2 | Keunggulan 3" />
           </div>
 
           <div class="control-row">
             <div class="control-group">
               <label>Catatan stiker kecil</label>
-              <input type="text" id="inputStickyNote" value="udah aku cek!" />
+              <input type="text" id="inputStickyNote" value="" placeholder="Contoh: udah aku cek!" />
             </div>
             <div class="control-group">
               <label>Tagar singkat di poster</label>
-              <input type="text" id="inputTags" value="#barangrumah #perlengkapankos" />
+              <input type="text" id="inputTags" value="" placeholder="Contoh: #barangrumah #racunshopee" />
             </div>
           </div>
 
           <div class="control-row">
             <div class="control-group">
               <label>Harga (atau "Mulai Rp...")</label>
-              <input type="text" id="inputPrice" value="Mulai Rp15.000" />
+              <input type="text" id="inputPrice" value="" placeholder="Contoh: Mulai Rp15.000" />
             </div>
             <div class="control-group">
               <label>Tombol ajakan beli</label>
-              <input type="text" id="inputCta" value="Cek di Shopee →" />
+              <input type="text" id="inputCta" value="" placeholder="Contoh: Cek di Shopee →" />
             </div>
           </div>
 
           <div class="control-group">
-            <label>Nama akun</label>
-            <input type="text" id="inputBrand" value="CEKDULU.CHECKOUT" />
+            <label>Nama akun (tetap terisi otomatis)</label>
+            <input type="text" id="inputBrand" value="CEKDULU.CHECKOUT" placeholder="CEKDULU.CHECKOUT" />
           </div>
         </div>
       </div>
 
       <!-- ============================================================
-           TAB 3: CAPTION (Pinterest Judul/Deskripsi + IG/FB + X)
+           TAB 3: CAPTION (Clean Empty Textareas + Placeholders)
            ============================================================ -->
       <div class="tab-pane" id="tab-caption">
-        <!-- Link Shopee Affiliate -->
         <div class="ui-card">
           <div class="section-head">
             <h2>Link Affiliate Utama</h2>
             <span>Otomatis masuk ke caption</span>
           </div>
           <div class="control-group">
-            <input type="text" id="inputShopeeLink" placeholder="Tempel link Shopee affiliate panjang di sini" />
+            <input type="text" id="inputShopeeLink" value="" placeholder="Tempel link Shopee affiliate panjang di sini" />
           </div>
         </div>
 
@@ -1357,7 +1410,7 @@
               <label>Judul Pin (murni judul, tanpa kode edisi)</label>
               <button type="button" class="btn-copy-pill" id="copyPinTitleBtn">📋 Salin Judul</button>
             </div>
-            <input type="text" id="inputPinTitle" value="Ember Lipat Portable Silikon Tebal Hemat Tempat untuk Kos & Rumah" />
+            <input type="text" id="inputPinTitle" value="" placeholder="Judul Pin SEO Pinterest akan muncul di sini setelah digenerate..." />
           </div>
 
           <div class="control-group">
@@ -1365,13 +1418,7 @@
               <label>Deskripsi Pin (Hook + CTA Nomor Edisi + Tagar)</label>
               <button type="button" class="btn-copy-pill" id="copyPinDescBtn">📋 Salin Deskripsi</button>
             </div>
-            <textarea id="inputPinDesc" rows="7">Kamar mandi sempit tapi butuh ember gede buat rendam cucian?
-
-Yang mau cek barangnya langsung klik link di bio, cari nomor 001 ya!
-
-Ember lipat silikon tebal ini praktis banget buat anak kos atau rumah minimalis. Habis dipakai tinggal tekan sampai gepeng dan gantung di dinding, muat 3L sampai 10L tanpa makan tempat.
-
-#perlengkapankos #barangrumah #emberlipat #iderumahminimalis #organisasirumah #shopeehaul</textarea>
+            <textarea id="inputPinDesc" rows="7" placeholder="Deskripsi Pinterest (Hook 3 detik + CTA nomor edisi + review singkat + tagar relevan) akan muncul di sini setelah digenerate..."></textarea>
           </div>
         </div>
 
@@ -1387,20 +1434,7 @@ Ember lipat silikon tebal ini praktis banget buat anak kos atau rumah minimalis.
               <label>Instagram & Facebook (<span id="longCharCounter" class="char-counter">0 karakter</span>)</label>
               <button type="button" class="btn-copy-pill" id="copyLongBtn">📋 Salin IG / FB</button>
             </div>
-            <textarea id="inputCaptionLong" rows="8">Kamar mandi sempit tapi butuh ember gede buat rendam cucian?
-
-Yang mau cek barangnya langsung klik link di bio, cari nomor 001 ya!
-
-Jujurly ini penyelamat banget buat anak kos atau rumah minimalis. Bahannya silikon tebal yang lentur tapi tetap kokoh pas diisi penuh air. Habis dipakai tinggal tekan sampai gepeng lalu gantung di paku dinding, nggak makan tempat sama sekali.
-
-• Kapasitas lega (tersedia 3L, 5L, 10L)
-• Silikon tebal anti bocor & gagang kuat
-• Praktis dibawa camping atau masuk bagasi mobil
-
-Harga: Mulai Rp15.000
-Cek nomor 001 di bio / katalog cekdulu.checkout
-
-#barangrumah #perlengkapankos #emberlipat #alatkebersihan #shopeehaul</textarea>
+            <textarea id="inputCaptionLong" rows="8" placeholder="Caption panjang Instagram & Facebook (Hook 3 detik + CTA nomor edisi + cerita review jujur + poin keunggulan + harga & tagar) akan muncul di sini setelah digenerate..."></textarea>
           </div>
 
           <div class="control-group">
@@ -1408,17 +1442,13 @@ Cek nomor 001 di bio / katalog cekdulu.checkout
               <label>X & Threads (<span id="shortCharCounter" class="char-counter">0 / 280</span>)</label>
               <button type="button" class="btn-copy-pill" id="copyShortBtn">⚡ Salin X / Threads</button>
             </div>
-            <textarea id="inputCaptionShort" rows="4" maxlength="280">Kamar mandi sempit tapi butuh ember gede? Cek nomor 001 di bio!
-
-Ember lipat silikon tebal, habis pakai tinggal gepengin & gantung di dinding. Muat sampai 10L, mulai Rp15rb aja.
-
-#perlengkapankos #barangrumah</textarea>
+            <textarea id="inputCaptionShort" rows="4" maxlength="280" placeholder="Caption pendek khusus X & Threads (maksimal 280 karakter) akan muncul di sini setelah digenerate..."></textarea>
           </div>
         </div>
       </div>
 
       <!-- ============================================================
-           TAB 4: SIMPAN (Pusat Unduh PNG & Salin Cepat)
+           TAB 4: SIMPAN
            ============================================================ -->
       <div class="tab-pane" id="tab-simpan">
         <div class="ui-card">
@@ -1568,7 +1598,7 @@ Ember lipat silikon tebal, habis pakai tinggal gepengin & gantung di dinding. Mu
     </main>
   </div>
 
-  <!-- Bottom Navigation Bar: Style 05 Pill Highlight -->
+  <!-- Bottom Navigation Bar: Pill Highlight -->
   <nav class="bottom-nav" aria-label="Navigasi Utama">
     <div class="bottom-nav-inner">
       <button type="button" class="nav-item active" data-tab="studio">
@@ -1601,7 +1631,6 @@ Ember lipat silikon tebal, habis pakai tinggal gepengin & gantung di dinding. Mu
       let currentSize = "ig";
       let currentWidth = 1080;
       let currentHeight = 1350;
-      let currentPlatformTag = "ig";
       let uploadedImages = [];
       let screenshotImages = [];
       let isTextLocked = false;
@@ -1622,6 +1651,7 @@ Ember lipat silikon tebal, habis pakai tinggal gepengin & gantung di dinding. Mu
       const inputPinDesc = document.getElementById("inputPinDesc");
       const copyPinTitleBtn = document.getElementById("copyPinTitleBtn");
       const copyPinDescBtn = document.getElementById("copyPinDescBtn");
+      const resetTextBtn = document.getElementById("resetTextBtn");
 
       const imageInput = document.getElementById("imageInput");
       const pickFilesBtn = document.getElementById("pickFilesBtn");
@@ -1677,7 +1707,7 @@ Ember lipat silikon tebal, habis pakai tinggal gepengin & gantung di dinding. Mu
       }
 
       // ============================================================
-      // BOTTOM NAVIGATION (Style 05 Pill Highlight)
+      // BOTTOM NAVIGATION (Pill Highlight)
       // ============================================================
       const navItems = document.querySelectorAll(".nav-item");
       const tabPanes = document.querySelectorAll(".tab-pane");
@@ -1710,7 +1740,6 @@ Ember lipat silikon tebal, habis pakai tinggal gepengin & gantung di dinding. Mu
         currentSize = size;
         currentWidth = width;
         currentHeight = height;
-        if (platformTag) currentPlatformTag = platformTag;
 
         headerSubText.textContent = label;
 
@@ -1801,10 +1830,38 @@ Ember lipat silikon tebal, habis pakai tinggal gepengin & gantung di dinding. Mu
       });
 
       // ============================================================
+      // RESET TEXT TO CLEAN EMPTY TEMPLATE (Keeps CEKDULU.CHECKOUT)
+      // ============================================================
+      resetTextBtn.addEventListener("click", () => {
+        inputNumber.value = "";
+        inputCategory.value = "";
+        inputTitle.value = "";
+        inputDesc.value = "";
+        inputBullets.value = "";
+        inputStickyNote.value = "";
+        inputTags.value = "";
+        inputPrice.value = "";
+        inputCta.value = "";
+        if (!inputBrand.value.trim()) inputBrand.value = "CEKDULU.CHECKOUT";
+
+        inputPinTitle.value = "";
+        inputPinDesc.value = "";
+        inputCaptionLong.value = "";
+        inputCaptionShort.value = "";
+
+        hasGeneratedForCurrentProduct = false;
+        setTextLock(false);
+        aiStatus.style.display = "none";
+        updateCharCounters();
+        renderPoster();
+        showToast("🧹 Teks dikosongkan ke tampilan bersih!");
+      });
+
+      // ============================================================
       // TEXT HELPERS & COPYWRITING
       // ============================================================
       function extractCleanEditionNum() {
-        const raw = (inputNumber.value || "No. 001").trim();
+        const raw = (inputNumber.value || "").trim();
         const digits = raw.replace(/^no\.?\s*/i, "").trim();
         return digits || "001";
       }
@@ -1865,16 +1922,18 @@ Ember lipat silikon tebal, habis pakai tinggal gepengin & gantung di dinding. Mu
         if (!link) return;
 
         let longText = inputCaptionLong.value;
-        if (/^Link:\s*.*/m.test(longText)) {
-          longText = longText.replace(/^Link:\s*.*/m, `Link: ${link}`);
-        } else if (/Cek nomor \S+ di bio.*/m.test(longText)) {
-          longText = longText.replace(/Cek nomor \S+ di bio.*/m, `Link langsung: ${link}`);
-        } else if (/Cek produknya di bio.*/m.test(longText)) {
-          longText = longText.replace(/Cek produknya di bio.*/m, `Link langsung: ${link}`);
+        if (longText) {
+          if (/^Link:\s*.*/m.test(longText)) {
+            longText = longText.replace(/^Link:\s*.*/m, `Link: ${link}`);
+          } else if (/Cek nomor \S+ di bio.*/m.test(longText)) {
+            longText = longText.replace(/Cek nomor \S+ di bio.*/m, `Link langsung: ${link}`);
+          } else if (/Cek produknya di bio.*/m.test(longText)) {
+            longText = longText.replace(/Cek produknya di bio.*/m, `Link langsung: ${link}`);
+          }
+          inputCaptionLong.value = longText;
         }
-        inputCaptionLong.value = longText;
 
-        if (!inputCaptionShort.value.includes(link)) {
+        if (inputCaptionShort.value.trim() && !inputCaptionShort.value.includes(link)) {
           const baseShort = inputCaptionShort.value.replace(/\s*https?:\/\/\S+/g, "").trim();
           const candidate = `${baseShort}\n\n${link}`;
           if (candidate.length <= 280) {
@@ -1918,7 +1977,12 @@ Ember lipat silikon tebal, habis pakai tinggal gepengin & gantung di dinding. Mu
       function buildImageCollageHtml() {
         const count = uploadedImages.length;
         if (count === 0) {
-          return `<div class="image-placeholder">Unggah 1 atau beberapa foto produk (1:1)</div>`;
+          return `
+            <div class="image-placeholder">
+              <span>Area Foto Produk (1:1)</span>
+              <small>Pilih foto di tab Studio untuk mengisi bingkai ini</small>
+            </div>
+          `;
         }
 
         const zoom = zoomRange.value;
@@ -1981,47 +2045,77 @@ Ember lipat silikon tebal, habis pakai tinggal gepengin & gantung di dinding. Mu
       }
 
       function buildCardInnerHtml() {
-        const brand = inputBrand.value || "CEKDULU.CHECKOUT";
-        const num = inputNumber.value || "No. 001";
-        const category = inputCategory.value || "Perlengkapan Rumah";
-        const title = inputTitle.value || "Nama Produk";
-        const desc = inputDesc.value || "";
-        const bulletsRaw = inputBullets.value || "";
-        const stickyNote = inputStickyNote.value.trim();
-        const tagsRaw = inputTags.value.trim();
-        const priceText = inputPrice.value.trim();
-        const cta = inputCta.value || "Cek di Shopee →";
+        const brand = inputBrand.value.trim() || "CEKDULU.CHECKOUT";
+
+        const rawNum = inputNumber.value.trim();
+        const isNumEmpty = !rawNum;
+        const num = rawNum || "No. ---";
+
+        const rawCategory = inputCategory.value.trim();
+        const isCatEmpty = !rawCategory;
+        const category = rawCategory || "Kategori Produk";
+
+        const rawTitle = inputTitle.value.trim();
+        const isTitleEmpty = !rawTitle;
+        const title = rawTitle || "Nama Produk (Terisi saat generate)";
+
+        const rawDesc = inputDesc.value.trim();
+        const isDescEmpty = !rawDesc;
+        const desc = rawDesc || "Keterangan hook singkat produk akan muncul otomatis di sini setelah digenerate.";
+
+        const rawBullets = inputBullets.value.trim();
+        const isBulletsEmpty = !rawBullets;
+
+        const rawSticky = inputStickyNote.value.trim();
+        const isStickyEmpty = !rawSticky;
+        const stickyNote = rawSticky || "catatan stiker";
+
+        const rawTags = inputTags.value.trim();
+        const isTagsEmpty = !rawTags;
+        const tagsRaw = rawTags || "#tagar #produk";
+
+        const rawPrice = inputPrice.value.trim();
+        const isPriceEmpty = !rawPrice;
+
+        const rawCta = inputCta.value.trim();
+        const isCtaEmpty = !rawCta;
+        const cta = rawCta || "Cek di Shopee →";
+
         const imageHtml = buildImageCollageHtml();
 
         headerEditionChip.textContent = num;
 
         let priceTopLabel = "";
-        let priceMainVal = priceText;
-        if (priceText.toLowerCase().startsWith("mulai ")) {
+        let priceMainVal = rawPrice || "Rp ---";
+        if (!isPriceEmpty && rawPrice.toLowerCase().startsWith("mulai ")) {
           priceTopLabel = "Mulai";
-          priceMainVal = priceText.substring(6).trim();
+          priceMainVal = rawPrice.substring(6).trim();
         }
 
-        const specsHtml = bulletsRaw
-          .split("|")
-          .map(b => b.trim())
-          .filter(Boolean)
-          .map(b => `<span class="hc-spec-chip">${escapeHtml(b)}</span>`)
-          .join("");
+        const specsHtml = isBulletsEmpty
+          ? `
+            <span class="hc-spec-chip is-empty">Keunggulan 1</span>
+            <span class="hc-spec-chip is-empty">Keunggulan 2</span>
+            <span class="hc-spec-chip is-empty">Keunggulan 3</span>
+          `
+          : rawBullets
+              .split("|")
+              .map(b => b.trim())
+              .filter(Boolean)
+              .map(b => `<span class="hc-spec-chip">${escapeHtml(b)}</span>`)
+              .join("");
 
         const photoBlockHtml = `
           <div class="hc-photo-wrap">
             <div class="hc-tape"></div>
-            ${priceText ? `
-              <div class="hc-price-badge">
-                ${priceTopLabel ? `<small>${escapeHtml(priceTopLabel)}</small>` : ""}
-                <strong>${escapeHtml(priceMainVal)}</strong>
-              </div>
-            ` : ""}
+            <div class="hc-price-badge ${isPriceEmpty ? "is-empty" : ""}">
+              ${priceTopLabel ? `<small>${escapeHtml(priceTopLabel)}</small>` : ""}
+              <strong>${escapeHtml(priceMainVal)}</strong>
+            </div>
             <div class="hc-photo-frame">
               <div class="hc-photo-inner">${imageHtml}</div>
             </div>
-            ${stickyNote ? `<div class="hc-sticky-note">${escapeHtml(stickyNote)}</div>` : ""}
+            <div class="hc-sticky-note ${isStickyEmpty ? "is-empty" : ""}">${escapeHtml(stickyNote)}</div>
           </div>
         `;
 
@@ -2030,7 +2124,7 @@ Ember lipat silikon tebal, habis pakai tinggal gepengin & gantung di dinding. Mu
             <span class="hc-slogan">Murah wajib, bagus harus.</span>
             <div class="hc-cta-wrap">
               <div class="hc-cta-back"></div>
-              <div class="hc-cta-btn">${escapeHtml(cta)}</div>
+              <div class="hc-cta-btn ${isCtaEmpty ? "is-empty" : ""}">${escapeHtml(cta)}</div>
             </div>
           </div>
         `;
@@ -2041,16 +2135,16 @@ Ember lipat silikon tebal, habis pakai tinggal gepengin & gantung di dinding. Mu
             <div class="hc-body">
               <div class="hc-masthead">
                 <span class="hc-brand-tag"><i class="hc-brand-dot"></i>${escapeHtml(brand)}</span>
-                <span class="hc-issue-pill">${escapeHtml(num)}</span>
+                <span class="hc-issue-pill ${isNumEmpty ? "is-empty" : ""}">${escapeHtml(num)}</span>
               </div>
               <div class="hc-main-copy">
                 <div class="hc-cat-row">
-                  <span class="hc-cat-pill">${escapeHtml(category)}</span>
-                  ${tagsRaw ? `<span class="hc-tags-inline">${escapeHtml(tagsRaw)}</span>` : ""}
+                  <span class="hc-cat-pill ${isCatEmpty ? "is-empty" : ""}">${escapeHtml(category)}</span>
+                  <span class="hc-tags-inline ${isTagsEmpty ? "is-empty" : ""}">${escapeHtml(tagsRaw)}</span>
                 </div>
-                <div class="hc-title">${escapeHtml(title)}</div>
-                <div class="hc-desc">${escapeHtml(desc)}</div>
-                ${specsHtml ? `<div class="hc-specs">${specsHtml}</div>` : ""}
+                <div class="hc-title ${isTitleEmpty ? "is-empty" : ""}">${escapeHtml(title)}</div>
+                <div class="hc-desc ${isDescEmpty ? "is-empty" : ""}">${escapeHtml(desc)}</div>
+                <div class="hc-specs">${specsHtml}</div>
               </div>
               ${footerHtml}
             </div>
@@ -2060,18 +2154,18 @@ Ember lipat silikon tebal, habis pakai tinggal gepengin & gantung di dinding. Mu
         return `
           <div class="hc-masthead">
             <span class="hc-brand-tag"><i class="hc-brand-dot"></i>${escapeHtml(brand)}</span>
-            <span class="hc-issue-pill">${escapeHtml(num)}</span>
+            <span class="hc-issue-pill ${isNumEmpty ? "is-empty" : ""}">${escapeHtml(num)}</span>
           </div>
           ${photoBlockHtml}
           <div class="hc-body">
             <div class="hc-main-copy">
               <div class="hc-cat-row">
-                <span class="hc-cat-pill">${escapeHtml(category)}</span>
-                ${tagsRaw ? `<span class="hc-tags-inline">${escapeHtml(tagsRaw)}</span>` : ""}
+                <span class="hc-cat-pill ${isCatEmpty ? "is-empty" : ""}">${escapeHtml(category)}</span>
+                <span class="hc-tags-inline ${isTagsEmpty ? "is-empty" : ""}">${escapeHtml(tagsRaw)}</span>
               </div>
-              <div class="hc-title">${escapeHtml(title)}</div>
-              <div class="hc-desc">${escapeHtml(desc)}</div>
-              ${specsHtml ? `<div class="hc-specs">${specsHtml}</div>` : ""}
+              <div class="hc-title ${isTitleEmpty ? "is-empty" : ""}">${escapeHtml(title)}</div>
+              <div class="hc-desc ${isDescEmpty ? "is-empty" : ""}">${escapeHtml(desc)}</div>
+              <div class="hc-specs">${specsHtml}</div>
             </div>
             ${footerHtml}
           </div>
@@ -2214,6 +2308,7 @@ Keluarkan HANYA JSON murni tanpa markdown:
   "nama_produk": "Nama produk akurat & konsisten (2-5 kata + ukuran bila ada)",
   "deskripsi_poster": "1 kalimat hook singkat untuk kartu poster, maksimal 90 karakter, bahasa santai manusia",
   "keunggulan_poster": "Keunggulan 1 | Keunggulan 2 | Keunggulan 3",
+  "catatan_stiker": "2-3 kata santai untuk stiker kecil (contoh: udah aku cek!)",
   "tagar_poster": "#tag1 #tag2",
   "harga": "Mulai RpXX.XXX atau RpXX.XXX atau kosong",
   "pinterest_judul": "Judul Pin murni tanpa nomor/kode edisi",
@@ -2275,12 +2370,16 @@ Keluarkan HANYA JSON murni tanpa markdown:
           const cleanText = rawText.replace(/```json|```/g, "").trim();
           const parsed = JSON.parse(cleanText);
 
+          if (!inputNumber.value.trim()) inputNumber.value = `No. ${editionNumber}`;
           if (parsed.kategori) inputCategory.value = parsed.kategori;
           if (parsed.nama_produk) inputTitle.value = parsed.nama_produk;
           if (parsed.deskripsi_poster) inputDesc.value = parsed.deskripsi_poster;
           if (parsed.keunggulan_poster) inputBullets.value = parsed.keunggulan_poster;
+          if (parsed.catatan_stiker) inputStickyNote.value = parsed.catatan_stiker;
           if (parsed.tagar_poster) inputTags.value = parsed.tagar_poster;
           if (parsed.harga && parsed.harga.trim() !== "") inputPrice.value = parsed.harga.trim();
+          if (!inputCta.value.trim()) inputCta.value = "Cek di Shopee →";
+          if (!inputBrand.value.trim()) inputBrand.value = "CEKDULU.CHECKOUT";
 
           if (parsed.pinterest_judul) {
             inputPinTitle.value = stripEditionCodeFromTitle(parsed.pinterest_judul);
@@ -2332,7 +2431,7 @@ Keluarkan HANYA JSON murni tanpa markdown:
       }
 
       // ============================================================
-      // COPY ACTIONS (Buttons + Quick Grid Cards)
+      // COPY ACTIONS
       // ============================================================
       async function copyTextAction(type) {
         let textToCopy = "";
@@ -2348,11 +2447,14 @@ Keluarkan HANYA JSON murni tanpa markdown:
           textToCopy = inputCaptionLong.value.trim();
           successMsg = "✅ Caption IG / FB tersalin!";
         } else if (type === "x-short") {
-          textToCopy = fitWithin280(inputCaptionShort.value);
+          textToCopy = inputCaptionShort.value.trim() ? fitWithin280(inputCaptionShort.value) : "";
           successMsg = `✅ Caption X (${textToCopy.length}/280) tersalin!`;
         }
 
-        if (!textToCopy) return;
+        if (!textToCopy) {
+          showToast("⚠️ Teks masih kosong. Klik Racik Poster dulu!");
+          return;
+        }
         try {
           await navigator.clipboard.writeText(textToCopy);
           showToast(successMsg);
