@@ -2,10 +2,10 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Template Affiliate Studio • cekdulu.checkout</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CekDulu Studio • cekdulu.checkout</title>
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#141c17" />
+  <meta name="theme-color" content="#1e3a8a" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="apple-touch-icon" href="icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,17 +14,33 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <style>
     :root {
-      --bg-dark: #141c17;
-      --panel-dark: #1d2620;
-      --input-dark: #141b16;
-      --border-dark: #2f3d34;
-      --text-light: #f3f4f1;
-      --text-muted: #9ba69e;
-      --accent-green: #26382b;
+      /* Psychology of Blue & Clean Minimal White UI */
+      --bg-app: #f4f7fc;
+      --surface: #ffffff;
+      --surface-soft: #f8fafd;
+      --border-light: #e2e8f0;
+      --border-blue: #bfdbfe;
+
+      --blue-navy: #1e3a8a;
+      --blue-primary: #2563eb;
+      --blue-hover: #1d4ed8;
+      --blue-tint: #eff6ff;
+      --blue-tint-strong: #dbeafe;
+
+      --text-main: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+
+      --success-bg: #ecfdf5;
+      --success-text: #047857;
+      --warn-bg: #fffbeb;
+      --warn-text: #b45309;
+      --danger-text: #dc2626;
+
+      /* Poster Editorial Tokens */
       --card-cream: #f8f5ed;
       --card-box: #eae3d2;
       --card-text: #1b281f;
-      --card-sub: #546158;
     }
 
     * {
@@ -32,19 +48,20 @@
       margin: 0;
       padding: 0;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      background-color: var(--bg-dark);
-      color: var(--text-light);
+      background-color: var(--bg-app);
+      color: var(--text-main);
       min-height: 100vh;
-      padding: 14px;
+      padding-bottom: calc(88px + env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
       align-items: center;
     }
 
-    .app-container {
+    .app-shell {
       width: 100%;
       max-width: 540px;
       display: flex;
@@ -52,52 +69,129 @@
       gap: 14px;
     }
 
-    .header {
+    /* ============================================================
+       TOP TRUST-BLUE HEADER (Inspired by Clean Mobile Portal UI)
+       ============================================================ */
+    .top-header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      padding: 18px 18px 20px 18px;
+      border-radius: 0 0 24px 24px;
+      box-shadow: 0 8px 24px rgba(30, 58, 138, 0.16);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .header-left {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
-    .header h1 {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--text-light);
-    }
-    .header p {
-      font-size: 12px;
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
-
-    .size-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+    .header-brand-row {
+      display: flex;
+      align-items: center;
       gap: 8px;
     }
-    .size-btn {
-      background: var(--panel-dark);
-      border: 1.5px solid var(--border-dark);
-      color: var(--text-muted);
-      padding: 10px 6px;
+    .header-left h1 {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: #ffffff;
+    }
+    .header-badge {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #eff6ff;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+    }
+    .header-left p {
+      font-size: 12px;
+      color: #dbeafe;
+      line-height: 1.35;
+    }
+    .header-edition-chip {
+      background: #ffffff;
+      color: var(--blue-navy);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 7px 12px;
       border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
+      flex-shrink: 0;
+    }
+
+    .main-content {
+      padding: 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ============================================================
+       SHARED LIVE PREVIEW CARD (Visible on Studio & Poster Tabs)
+       ============================================================ */
+    .preview-card-shell {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: 20px;
+      padding: 12px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .preview-card-shell.hidden {
+      display: none;
+    }
+    .preview-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .preview-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--blue-primary);
+      display: inline-block;
+    }
+    .size-pill-switcher {
+      display: flex;
+      background: var(--bg-app);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      gap: 2px;
+    }
+    .mini-size-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 7px;
       cursor: pointer;
-      text-align: center;
-      transition: all 0.2s;
+      transition: all 0.18s;
     }
-    .size-btn strong {
-      display: block;
-      font-size: 11.5px;
-      color: var(--text-light);
-      margin-bottom: 2px;
-    }
-    .size-btn span {
-      font-size: 10px;
-    }
-    .size-btn.active {
-      border-color: #68b07b;
-      background: #223227;
-    }
-    .size-btn.active strong {
-      color: #8ee0a3;
+    .mini-size-btn.active {
+      background: var(--surface);
+      color: var(--blue-primary);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
     }
 
     .preview-stage {
@@ -106,18 +200,19 @@
       justify-content: center;
       align-items: flex-start;
       overflow: hidden;
-      padding: 2px 0;
+      border-radius: 14px;
+      background: #eef2f7;
     }
 
     /* ============================================================
-       HANDCRAFTED EDITORIAL LOOKBOOK CARD (1:1 SQUARE PHOTO STAGE)
+       HANDCRAFTED EDITORIAL LOOKBOOK POSTER (1:1 SQUARE STAGE)
        ============================================================ */
     .poster-card {
       background-color: #f8f5ed;
       background-image: radial-gradient(#dfd7c5 1.3px, transparent 1.3px);
       background-size: 26px 26px;
       color: var(--card-text);
-      border-radius: 28px;
+      border-radius: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -472,8 +567,6 @@
       font-weight: 600;
       color: #4b5950;
     }
-
-    /* Clean HTML2Canvas-proof CTA Button (no buggy offset box-shadow) */
     .hc-cta-wrap {
       position: relative;
       display: inline-flex;
@@ -505,125 +598,178 @@
     }
 
     /* ============================================================
-       MOBILE-FRIENDLY CONTROLS PANEL
+       TAB VIEWS & CLEAN BLUE-WHITE CARDS
        ============================================================ */
-    .action-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .btn-download {
-      width: 100%;
-      background: #4e9a63;
-      color: #fff;
-      border: none;
-      padding: 14px 16px;
-      border-radius: 14px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: background 0.2s;
-    }
-    .btn-download:hover {
-      background: #3f8252;
-    }
-    .btn-download:disabled {
-      opacity: 0.6;
-      cursor: wait;
-    }
-
-    .caption-copy-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    .btn-copy-long {
-      background: #233328;
-      color: #a9e3b8;
-      border: 1px solid #3c5c46;
-      padding: 12px 8px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 2px;
-    }
-    .btn-copy-long span,
-    .btn-copy-short span {
-      font-size: 10px;
-      font-weight: 500;
-      opacity: 0.85;
-    }
-    .btn-copy-short {
-      background: #1b2832;
-      color: #93c5fd;
-      border: 1px solid #334e63;
-      padding: 12px 8px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 2px;
-    }
-
-    .controls-panel {
-      background: var(--panel-dark);
-      border: 1px solid var(--border-dark);
-      border-radius: 18px;
-      padding: 14px;
-      display: flex;
+    .tab-pane {
+      display: none;
       flex-direction: column;
       gap: 14px;
     }
+    .tab-pane.active {
+      display: flex;
+    }
 
+    .ui-card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: 20px;
+      padding: 15px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-head h2 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.2px;
+    }
+    .section-head span {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--blue-primary);
+    }
+
+    /* ============================================================
+       QUICK ACCESS / SIMPAN PLATFORM GRID (Inspired by Image 2)
+       ============================================================ */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .qa-card {
+      background: #f4f8ff;
+      border: 1.5px solid #dbeafe;
+      border-radius: 16px;
+      padding: 13px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.18s ease;
+      position: relative;
+    }
+    .qa-card:hover {
+      border-color: var(--blue-primary);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.1);
+    }
+    .qa-card:active {
+      transform: scale(0.98);
+    }
+    .qa-card.active-platform {
+      background: #eff6ff;
+      border-color: var(--blue-primary);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16);
+    }
+    .qa-card.is-busy {
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .qa-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .qa-icon-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+    .qa-icon-badge.blue-1 { background: #1d4ed8; }
+    .qa-icon-badge.blue-2 { background: #2563eb; }
+    .qa-icon-badge.blue-3 { background: #0284c7; }
+    .qa-icon-badge.blue-4 { background: #1e40af; }
+
+    .qa-dim-pill {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--blue-navy);
+      background: #ffffff;
+      border: 1px solid #dbeafe;
+      padding: 3px 7px;
+      border-radius: 999px;
+    }
+
+    .qa-card-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .qa-card-text strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+    .qa-card-text span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+    .qa-arrow {
+      color: var(--blue-primary);
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    /* ============================================================
+       FORM INPUTS & UPLOAD CONTROLS (Clean White + Blue Accents)
+       ============================================================ */
     .control-group {
       display: flex;
       flex-direction: column;
       gap: 6px;
       min-width: 0;
     }
-
     .control-row {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 10px;
       align-items: end;
     }
-
     .label-flex {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 6px;
     }
-
     label {
       font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-muted);
+      font-weight: 700;
+      color: var(--text-body);
       line-height: 1.3;
     }
-
     .char-counter {
       font-size: 11px;
       font-weight: 700;
-      color: #8ee0a3;
+      color: var(--blue-primary);
       flex-shrink: 0;
     }
     .char-counter.over {
-      color: #f87171;
+      color: var(--danger-text);
     }
 
     input[type="text"],
@@ -632,14 +778,15 @@
       width: 100%;
       min-width: 0;
       height: 42px;
-      background: var(--input-dark);
-      border: 1px solid var(--border-dark);
-      color: var(--text-light);
-      padding: 9px 11px;
-      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border-light);
+      color: var(--text-main);
+      padding: 9px 12px;
+      border-radius: 11px;
       font-size: 13px;
       outline: none;
       line-height: 1.55;
+      transition: border-color 0.18s, background-color 0.18s;
     }
     textarea {
       height: auto;
@@ -648,63 +795,23 @@
     input[type="text"]:focus,
     input[type="password"]:focus,
     textarea:focus {
-      border-color: #68b07b;
+      background: #ffffff;
+      border-color: var(--blue-primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
     }
 
-    .pinterest-box-section {
-      background: #22171b;
-      border: 1px solid #4d2934;
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
-    .pinterest-section-title {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #fda4af;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .btn-copy-pin {
-      background: #3b1d26;
-      color: #fecdd3;
-      border: 1px solid #6e3344;
-      padding: 6px 11px;
-      border-radius: 8px;
-      font-size: 11px;
-      font-weight: 700;
+    input[type="range"] {
+      width: 100%;
+      height: 28px;
+      accent-color: var(--blue-primary);
       cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: all 0.15s;
-    }
-    .btn-copy-pin:hover {
-      background: #4f2532;
-    }
-
-    .caption-box-section {
-      background: #161f19;
-      border: 1px solid #2c3e32;
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .caption-section-title {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #d3e5d8;
     }
 
     .file-upload-box {
-      background: var(--input-dark);
-      border: 1px dashed var(--border-dark);
-      padding: 10px 12px;
-      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1.5px dashed #cbd5e1;
+      padding: 11px 12px;
+      border-radius: 13px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -715,29 +822,36 @@
       align-items: center;
       flex-wrap: wrap;
     }
-    .btn-file-pick {
-      background: #2b3a30;
-      color: #e4ede6;
-      border: 1px solid #3f5446;
+    .btn-blue-soft {
+      background: var(--blue-tint);
+      color: var(--blue-navy);
+      border: 1px solid var(--border-blue);
       padding: 8px 12px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
-    .btn-file-clear {
-      background: transparent;
-      color: #f87171;
-      border: 1px solid rgba(248, 113, 113, 0.35);
+    .btn-blue-soft:hover {
+      background: var(--blue-tint-strong);
+    }
+    .btn-danger-soft {
+      background: #fef2f2;
+      color: var(--danger-text);
+      border: 1px solid #fecaca;
       padding: 8px 10px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       display: none;
     }
     .photo-count-badge {
-      font-size: 12px;
+      font-size: 11.5px;
+      font-weight: 600;
       color: var(--text-muted);
       margin-left: auto;
     }
@@ -752,13 +866,13 @@
       display: none;
     }
     .thumb-item {
-      width: 52px;
-      height: 52px;
-      border-radius: 8px;
+      width: 54px;
+      height: 54px;
+      border-radius: 10px;
       overflow: hidden;
       position: relative;
       flex-shrink: 0;
-      border: 1px solid var(--border-dark);
+      border: 1.5px solid var(--border-light);
     }
     .thumb-item img {
       width: 100%;
@@ -772,7 +886,7 @@
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      background: rgba(0, 0, 0, 0.75);
+      background: rgba(15, 23, 42, 0.78);
       color: #fff;
       border: none;
       font-size: 11px;
@@ -783,57 +897,19 @@
       justify-content: center;
     }
 
-    input[type="range"] {
-      width: 100%;
-      height: 28px;
-      accent-color: #3b82f6;
-      cursor: pointer;
-    }
-
-    .ai-box {
-      background: #17241c;
-      border: 1px solid #2e4a38;
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .ai-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .ai-header span {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #8ee0a3;
-    }
+    /* AI Box in Clean Blue-White Style */
     .ss-upload-row {
       display: flex;
       align-items: center;
       gap: 8px;
-      background: rgba(15, 22, 18, 0.7);
-      border: 1px dashed #395c45;
-      padding: 8px 10px;
-      border-radius: 9px;
-    }
-    .btn-ss-pick {
-      background: #243b2c;
-      color: #b7ebd0;
-      border: 1px solid #3c634a;
-      padding: 7px 11px;
-      border-radius: 7px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      flex-shrink: 0;
+      background: var(--surface-soft);
+      border: 1.5px dashed #cbd5e1;
+      padding: 9px 10px;
+      border-radius: 11px;
     }
     .ss-info-text {
       font-size: 11.5px;
-      color: #96b09f;
+      color: var(--text-muted);
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -843,13 +919,13 @@
       display: flex;
       gap: 8px;
     }
-    .btn-ai {
+    .btn-primary-blue {
       flex: 1;
-      background: linear-gradient(135deg, #2e7d47, #1f5c33);
-      color: #fff;
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      color: #ffffff;
       border: none;
-      padding: 11px 12px;
-      border-radius: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
@@ -857,40 +933,154 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+      transition: all 0.18s;
     }
-    .btn-ai:disabled {
-      opacity: 0.5;
+    .btn-primary-blue:hover {
+      background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+    }
+    .btn-primary-blue:disabled {
+      opacity: 0.55;
       cursor: not-allowed;
     }
     .btn-lock {
-      background: #243329;
-      color: #a3c4ad;
-      border: 1px solid #385241;
+      background: var(--surface-soft);
+      color: var(--text-body);
+      border: 1.5px solid var(--border-light);
       padding: 11px 12px;
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
     }
     .btn-lock.locked {
-      background: #473818;
-      color: #fcd34d;
-      border-color: #926c1d;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: #fde68a;
     }
     .ai-status {
       font-size: 11.5px;
-      color: #a3c4ad;
+      font-weight: 600;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--blue-tint);
+      color: var(--blue-navy);
       display: none;
       line-height: 1.4;
     }
     .checkbox-inline {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       font-size: 11.5px;
+      font-weight: 600;
       color: var(--text-muted);
       cursor: pointer;
+    }
+    .checkbox-inline input {
+      accent-color: var(--blue-primary);
+    }
+
+    /* Copy Buttons */
+    .btn-copy-pill {
+      background: var(--blue-tint);
+      color: var(--blue-primary);
+      border: 1px solid var(--border-blue);
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+    .btn-copy-pill:hover {
+      background: var(--blue-tint-strong);
+    }
+
+    /* ============================================================
+       BOTTOM NAVIGATION BAR (Style 05: Pill Highlight)
+       ============================================================ */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border-light);
+      box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.06);
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom)) 12px;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+    }
+    .bottom-nav-inner {
+      width: 100%;
+      max-width: 540px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      min-height: 50px;
+      border-radius: 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      transition: all 0.2s ease;
+    }
+    .nav-item svg {
+      width: 20px;
+      height: 20px;
+      stroke-width: 2;
+    }
+    .nav-item span {
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1;
+    }
+    /* Pill Highlight Active State */
+    .nav-item.active {
+      background: var(--blue-tint);
+      color: var(--blue-primary);
+    }
+    .nav-item.active span {
+      font-weight: 800;
+    }
+
+    /* Floating Toast Feedback */
+    .toast-banner {
+      position: fixed;
+      bottom: calc(82px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--blue-navy);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 120;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
     #exportSandbox {
@@ -909,129 +1099,295 @@
 </head>
 <body>
 
-  <div class="app-container">
-    <div class="header">
-      <h1 id="headerTitle">Template Affiliate • 1080×1350</h1>
-      <p>Slot foto 1:1 presisi + paket khusus Pinterest + tombol CTA ekspor PNG bersih.</p>
-    </div>
-
-    <div class="size-tabs">
-      <button type="button" class="size-btn active" data-size="ig" data-w="1080" data-h="1350" data-label="1080×1350">
-        <strong>IG & Facebook</strong>
-        <span>1080 × 1350</span>
-      </button>
-      <button type="button" class="size-btn" data-size="tiktok" data-w="1080" data-h="1920" data-label="1080×1920">
-        <strong>TikTok / Story</strong>
-        <span>1080 × 1920</span>
-      </button>
-      <button type="button" class="size-btn" data-size="x" data-w="1600" data-h="900" data-label="1600×900">
-        <strong>X & Threads</strong>
-        <span>1600 × 900</span>
-      </button>
-    </div>
-
-    <div class="preview-stage" id="previewStage">
-      <div id="posterCard" class="poster-card size-ig"></div>
-    </div>
-
-    <!-- Action Download & Copy Buttons -->
-    <div class="action-stack">
-      <button type="button" class="btn-download" id="downloadBtn">
-        💾 Unduh Gambar PNG (<span id="btnSizeText">1080×1350</span>)
-      </button>
-      <div class="caption-copy-row">
-        <button type="button" class="btn-copy-long" id="copyLongBtn">
-          📋 Salin Caption IG / FB
-          <span>Instagram • Facebook</span>
-        </button>
-        <button type="button" class="btn-copy-short" id="copyShortBtn">
-          ⚡ Salin Caption X / Threads
-          <span>Maks 280 karakter</span>
-        </button>
+  <div class="app-shell">
+    <!-- Top Trust-Blue Header -->
+    <header class="top-header">
+      <div class="header-left">
+        <div class="header-brand-row">
+          <h1>CekDulu Studio</h1>
+          <span class="header-badge">cekdulu.checkout</span>
+        </div>
+        <p id="headerSubText">Tampilan IG & Facebook • 1080×1350</p>
       </div>
-    </div>
+      <div class="header-edition-chip" id="headerEditionChip">No. 001</div>
+    </header>
 
-    <div class="controls-panel">
-      <!-- 1. Upload Foto Poster -->
-      <div class="control-group">
-        <label>1. Foto produk untuk poster (kotak foto 1:1 di semua template)</label>
-        <div class="file-upload-box">
-          <input type="file" id="imageInput" accept="image/*" multiple style="display: none;" />
-          <div class="file-actions">
-            <button type="button" class="btn-file-pick" id="pickFilesBtn">📷 Pilih / Tambah Foto</button>
-            <button type="button" class="btn-file-clear" id="clearFilesBtn">Hapus Semua</button>
-            <span class="photo-count-badge" id="photoCountBadge">0 foto dipilih</span>
+    <main class="main-content">
+      <!-- SHARED LIVE PREVIEW STAGE (Visible on Studio & Poster Tabs) -->
+      <section class="preview-card-shell" id="sharedPreviewShell">
+        <div class="preview-top-bar">
+          <div class="preview-label">
+            <i class="live-dot"></i>
+            <span>Pratinjau Poster</span>
           </div>
-          <div class="thumb-strip" id="thumbStrip"></div>
+          <div class="size-pill-switcher">
+            <button type="button" class="mini-size-btn active" data-size="ig" data-w="1080" data-h="1350" data-label="IG & Facebook • 1080×1350">IG/FB</button>
+            <button type="button" class="mini-size-btn" data-size="tiktok" data-w="1080" data-h="1920" data-label="TikTok & Story • 1080×1920">TikTok</button>
+            <button type="button" class="mini-size-btn" data-size="x" data-w="1600" data-h="900" data-label="X & Threads • 1600×900">X/Threads</button>
+          </div>
+        </div>
+        <div class="preview-stage" id="previewStage">
+          <div id="posterCard" class="poster-card size-ig"></div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           TAB 1: STUDIO (Quick Simpan Platform Grid + Foto & AI)
+           ============================================================ -->
+      <div class="tab-pane active" id="tab-studio">
+        <!-- Quick Access Save & Generate per Platform (Inspired by Image 2) -->
+        <div class="ui-card">
+          <div class="section-head">
+            <h2>Simpan & Generate Sesuai Platform</h2>
+            <span>Ketuk untuk ekspor PNG</span>
+          </div>
+          <div class="quick-grid">
+            <button type="button" class="qa-card" data-export-platform="tiktok" data-size="tiktok" data-w="1080" data-h="1920" data-label="TikTok & Story • 1080×1920">
+              <div class="qa-card-top">
+                <div class="qa-icon-badge blue-1">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                </div>
+                <span class="qa-dim-pill">1080×1920</span>
+              </div>
+              <div class="qa-card-bottom">
+                <div class="qa-card-text">
+                  <strong>TikTok / Story</strong>
+                  <span>Sesuaikan & unduh PNG</span>
+                </div>
+                <span class="qa-arrow">›</span>
+              </div>
+            </button>
+
+            <button type="button" class="qa-card active-platform" data-export-platform="ig" data-size="ig" data-w="1080" data-h="1350" data-label="IG & Facebook • 1080×1350">
+              <div class="qa-card-top">
+                <div class="qa-icon-badge blue-2">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                </div>
+                <span class="qa-dim-pill">1080×1350</span>
+              </div>
+              <div class="qa-card-bottom">
+                <div class="qa-card-text">
+                  <strong>IG & Facebook</strong>
+                  <span>Sesuaikan & unduh PNG</span>
+                </div>
+                <span class="qa-arrow">›</span>
+              </div>
+            </button>
+
+            <button type="button" class="qa-card" data-export-platform="x" data-size="x" data-w="1600" data-h="900" data-label="X & Threads • 1600×900">
+              <div class="qa-card-top">
+                <div class="qa-icon-badge blue-3">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="10" y1="5" x2="10" y2="19"/></svg>
+                </div>
+                <span class="qa-dim-pill">1600×900</span>
+              </div>
+              <div class="qa-card-bottom">
+                <div class="qa-card-text">
+                  <strong>X & Threads</strong>
+                  <span>Sesuaikan & unduh PNG</span>
+                </div>
+                <span class="qa-arrow">›</span>
+              </div>
+            </button>
+
+            <button type="button" class="qa-card" data-export-platform="pinterest" data-size="ig" data-w="1080" data-h="1350" data-label="Pinterest Pin • 1080×1350">
+              <div class="qa-card-top">
+                <div class="qa-icon-badge blue-4">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </div>
+                <span class="qa-dim-pill">1080×1350</span>
+              </div>
+              <div class="qa-card-bottom">
+                <div class="qa-card-text">
+                  <strong>Pinterest Pin</strong>
+                  <span>Sesuaikan & unduh PNG</span>
+                </div>
+                <span class="qa-arrow">›</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Upload Foto Produk -->
+        <div class="ui-card">
+          <div class="section-head">
+            <h2>1. Foto Produk (Kotak 1:1)</h2>
+            <span id="photoCountBadge">0 foto dipilih</span>
+          </div>
+          <div class="file-upload-box">
+            <input type="file" id="imageInput" accept="image/*" multiple style="display: none;" />
+            <div class="file-actions">
+              <button type="button" class="btn-blue-soft" id="pickFilesBtn">📷 Pilih / Tambah Foto</button>
+              <button type="button" class="btn-danger-soft" id="clearFilesBtn">Hapus Semua</button>
+            </div>
+            <div class="thumb-strip" id="thumbStrip"></div>
+          </div>
+        </div>
+
+        <!-- AI Copywriter -->
+        <div class="ui-card">
+          <div class="section-head">
+            <h2>2. Copywriter AI Otomatis</h2>
+            <label class="checkbox-inline">
+              <input type="checkbox" id="autoGenOnUpload" checked /> Auto-jalan sekali
+            </label>
+          </div>
+
+          <input type="password" id="geminiApiKey" placeholder="Tempel Gemini API Key kamu di sini (tersimpan otomatis)" />
+
+          <div class="ss-upload-row">
+            <input type="file" id="screenshotInput" accept="image/*" multiple style="display: none;" />
+            <button type="button" class="btn-blue-soft" id="pickSsBtn">📄 Screenshot Shopee</button>
+            <span class="ss-info-text" id="ssInfoText">Disarankan agar judul & harga akurat</span>
+            <button type="button" class="btn-danger-soft" id="clearSsBtn" style="padding: 6px 9px;">×</button>
+          </div>
+
+          <div class="ai-btn-row">
+            <button class="btn-primary-blue" id="generateAiBtn" type="button">
+              ✨ Racik Poster & Semua Caption
+            </button>
+            <button class="btn-lock" id="lockTextBtn" type="button">
+              🔓 Kunci
+            </button>
+          </div>
+          <div class="ai-status" id="aiStatus"></div>
         </div>
       </div>
 
-      <!-- 2. AI Copywriter Box -->
-      <div class="ai-box">
-        <div class="ai-header">
-          <span>✨ Copywriter AI (Pinterest + IG/FB + X/Threads)</span>
-          <label class="checkbox-inline">
-            <input type="checkbox" id="autoGenOnUpload" checked /> Auto-jalan sekali
-          </label>
-        </div>
+      <!-- ============================================================
+           TAB 2: POSTER (Edit Teks & Tampilan Kartu Poster)
+           ============================================================ -->
+      <div class="tab-pane" id="tab-poster">
+        <div class="ui-card">
+          <div class="section-head">
+            <h2>Penyesuaian Foto & Identitas</h2>
+            <span>Update langsung ke poster</span>
+          </div>
 
-        <input type="password" id="geminiApiKey" placeholder="Tempel Gemini API Key kamu di sini (tersimpan di browser)" />
+          <div class="control-row">
+            <div class="control-group">
+              <label>Zoom foto</label>
+              <input type="range" id="zoomRange" min="1" max="2.5" step="0.05" value="1" />
+            </div>
+            <div class="control-group">
+              <label>Kecerahan foto</label>
+              <input type="range" id="brightnessRange" min="0.6" max="1.5" step="0.05" value="1.05" />
+            </div>
+          </div>
 
-        <div class="ss-upload-row">
-          <input type="file" id="screenshotInput" accept="image/*" multiple style="display: none;" />
-          <button type="button" class="btn-ss-pick" id="pickSsBtn">📄 Upload Screenshot Shopee</button>
-          <span class="ss-info-text" id="ssInfoText">Wajib disarankan agar judul & harga akurat</span>
-          <button type="button" class="btn-file-clear" id="clearSsBtn" style="padding: 5px 8px;">×</button>
-        </div>
+          <div class="control-row">
+            <div class="control-group">
+              <label>Nomor Edisi</label>
+              <input type="text" id="inputNumber" value="No. 001" />
+            </div>
+            <div class="control-group">
+              <label>Kategori Produk</label>
+              <input type="text" id="inputCategory" value="Perlengkapan Rumah" />
+            </div>
+          </div>
 
-        <div class="ai-btn-row">
-          <button class="btn-ai" id="generateAiBtn" type="button">
-            ✍️ Racik Poster & Semua Caption
-          </button>
-          <button class="btn-lock" id="lockTextBtn" type="button">
-            🔓 Kunci Teks
-          </button>
+          <div class="control-group">
+            <label>Nama produk (di poster)</label>
+            <input type="text" id="inputTitle" value="Ember Lipat Portable" />
+          </div>
+
+          <div class="control-group">
+            <label>Hook singkat di poster</label>
+            <textarea id="inputDesc" rows="2">Nggak makan tempat di kamar mandi sempit, habis pakai tinggal lipat rata ke dinding.</textarea>
+          </div>
+
+          <div class="control-group">
+            <label>Keunggulan di poster (pisahkan dengan |)</label>
+            <input type="text" id="inputBullets" value="Silikon tebal lentur | Muat 3L–10L | Ada lubang gantung" />
+          </div>
+
+          <div class="control-row">
+            <div class="control-group">
+              <label>Catatan stiker kecil</label>
+              <input type="text" id="inputStickyNote" value="udah aku cek!" />
+            </div>
+            <div class="control-group">
+              <label>Tagar singkat di poster</label>
+              <input type="text" id="inputTags" value="#barangrumah #perlengkapankos" />
+            </div>
+          </div>
+
+          <div class="control-row">
+            <div class="control-group">
+              <label>Harga (atau "Mulai Rp...")</label>
+              <input type="text" id="inputPrice" value="Mulai Rp15.000" />
+            </div>
+            <div class="control-group">
+              <label>Tombol ajakan beli</label>
+              <input type="text" id="inputCta" value="Cek di Shopee →" />
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Nama akun</label>
+            <input type="text" id="inputBrand" value="CEKDULU.CHECKOUT" />
+          </div>
         </div>
-        <div class="ai-status" id="aiStatus"></div>
       </div>
 
-      <!-- 3. KHUSUS PINTEREST (JUDUL & DESKRIPSI TERPISAH) -->
-      <div class="pinterest-box-section">
-        <div class="pinterest-section-title">📌 Khusus Pinterest (Judul & Deskripsi Siap Salin)</div>
-
-        <div class="control-group">
-          <div class="label-flex">
-            <label>Judul Pin (hanya judul, tanpa kode edisi)</label>
-            <button type="button" class="btn-copy-pin" id="copyPinTitleBtn">📋 Salin Judul</button>
+      <!-- ============================================================
+           TAB 3: CAPTION (Pinterest Judul/Deskripsi + IG/FB + X)
+           ============================================================ -->
+      <div class="tab-pane" id="tab-caption">
+        <!-- Link Shopee Affiliate -->
+        <div class="ui-card">
+          <div class="section-head">
+            <h2>Link Affiliate Utama</h2>
+            <span>Otomatis masuk ke caption</span>
           </div>
-          <input type="text" id="inputPinTitle" value="Ember Lipat Portable Silikon Tebal Hemat Tempat untuk Kos & Rumah" />
+          <div class="control-group">
+            <input type="text" id="inputShopeeLink" placeholder="Tempel link Shopee affiliate panjang di sini" />
+          </div>
         </div>
 
-        <div class="control-group">
-          <div class="label-flex">
-            <label>Deskripsi Pin (Hook + CTA Nomor Edisi + Tagar)</label>
-            <button type="button" class="btn-copy-pin" id="copyPinDescBtn">📋 Salin Deskripsi</button>
+        <!-- Khusus Pinterest -->
+        <div class="ui-card">
+          <div class="section-head">
+            <h2>Khusus Pinterest (Judul & Deskripsi)</h2>
+            <span>Siap salin terpisah</span>
           </div>
-          <textarea id="inputPinDesc" rows="7">Kamar mandi sempit tapi butuh ember gede buat rendam cucian?
+
+          <div class="control-group">
+            <div class="label-flex">
+              <label>Judul Pin (murni judul, tanpa kode edisi)</label>
+              <button type="button" class="btn-copy-pill" id="copyPinTitleBtn">📋 Salin Judul</button>
+            </div>
+            <input type="text" id="inputPinTitle" value="Ember Lipat Portable Silikon Tebal Hemat Tempat untuk Kos & Rumah" />
+          </div>
+
+          <div class="control-group">
+            <div class="label-flex">
+              <label>Deskripsi Pin (Hook + CTA Nomor Edisi + Tagar)</label>
+              <button type="button" class="btn-copy-pill" id="copyPinDescBtn">📋 Salin Deskripsi</button>
+            </div>
+            <textarea id="inputPinDesc" rows="7">Kamar mandi sempit tapi butuh ember gede buat rendam cucian?
 
 Yang mau cek barangnya langsung klik link di bio, cari nomor 001 ya!
 
 Ember lipat silikon tebal ini praktis banget buat anak kos atau rumah minimalis. Habis dipakai tinggal tekan sampai gepeng dan gantung di dinding, muat 3L sampai 10L tanpa makan tempat.
 
 #perlengkapankos #barangrumah #emberlipat #iderumahminimalis #organisasirumah #shopeehaul</textarea>
-        </div>
-      </div>
-
-      <!-- 4. Caption IG / FB & X / Threads -->
-      <div class="caption-box-section">
-        <div class="caption-section-title">📝 Caption IG / Facebook & X / Threads</div>
-
-        <div class="control-group">
-          <div class="label-flex">
-            <label>Caption Panjang (Instagram & Facebook)</label>
-            <span class="char-counter" id="longCharCounter">0 karakter</span>
           </div>
-          <textarea id="inputCaptionLong" rows="8">Kamar mandi sempit tapi butuh ember gede buat rendam cucian?
+        </div>
+
+        <!-- Caption IG / FB & X / Threads -->
+        <div class="ui-card">
+          <div class="section-head">
+            <h2>Caption Instagram, Facebook & X</h2>
+            <span>Jarak paragraf rapi</span>
+          </div>
+
+          <div class="control-group">
+            <div class="label-flex">
+              <label>Instagram & Facebook (<span id="longCharCounter" class="char-counter">0 karakter</span>)</label>
+              <button type="button" class="btn-copy-pill" id="copyLongBtn">📋 Salin IG / FB</button>
+            </div>
+            <textarea id="inputCaptionLong" rows="8">Kamar mandi sempit tapi butuh ember gede buat rendam cucian?
 
 Yang mau cek barangnya langsung klik link di bio, cari nomor 001 ya!
 
@@ -1045,92 +1401,197 @@ Harga: Mulai Rp15.000
 Cek nomor 001 di bio / katalog cekdulu.checkout
 
 #barangrumah #perlengkapankos #emberlipat #alatkebersihan #shopeehaul</textarea>
-        </div>
-
-        <div class="control-group">
-          <div class="label-flex">
-            <label>Caption Pendek (X & Threads — batas 280 karakter)</label>
-            <span class="char-counter" id="shortCharCounter">0 / 280</span>
           </div>
-          <textarea id="inputCaptionShort" rows="4" maxlength="280">Kamar mandi sempit tapi butuh ember gede? Cek nomor 001 di bio!
+
+          <div class="control-group">
+            <div class="label-flex">
+              <label>X & Threads (<span id="shortCharCounter" class="char-counter">0 / 280</span>)</label>
+              <button type="button" class="btn-copy-pill" id="copyShortBtn">⚡ Salin X / Threads</button>
+            </div>
+            <textarea id="inputCaptionShort" rows="4" maxlength="280">Kamar mandi sempit tapi butuh ember gede? Cek nomor 001 di bio!
 
 Ember lipat silikon tebal, habis pakai tinggal gepengin & gantung di dinding. Muat sampai 10L, mulai Rp15rb aja.
 
 #perlengkapankos #barangrumah</textarea>
+          </div>
         </div>
       </div>
 
-      <!-- 5. Pengaturan Poster Visual -->
-      <div class="control-row">
-        <div class="control-group">
-          <label>Zoom foto</label>
-          <input type="range" id="zoomRange" min="1" max="2.5" step="0.05" value="1" />
-        </div>
-        <div class="control-group">
-          <label>Kecerahan</label>
-          <input type="range" id="brightnessRange" min="0.6" max="1.5" step="0.05" value="1.05" />
-        </div>
-      </div>
+      <!-- ============================================================
+           TAB 4: SIMPAN (Pusat Unduh PNG & Salin Cepat)
+           ============================================================ -->
+      <div class="tab-pane" id="tab-simpan">
+        <div class="ui-card">
+          <div class="section-head">
+            <h2>Unduh Gambar Poster PNG</h2>
+            <span>Pilih ukuran platform</span>
+          </div>
+          <div class="quick-grid">
+            <button type="button" class="qa-card" data-export-platform="tiktok" data-size="tiktok" data-w="1080" data-h="1920" data-label="TikTok & Story • 1080×1920">
+              <div class="qa-card-top">
+                <div class="qa-icon-badge blue-1">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                </div>
+                <span class="qa-dim-pill">1080×1920</span>
+              </div>
+              <div class="qa-card-bottom">
+                <div class="qa-card-text">
+                  <strong>TikTok / Story</strong>
+                  <span>Generate & simpan PNG</span>
+                </div>
+                <span class="qa-arrow">›</span>
+              </div>
+            </button>
 
-      <div class="control-row">
-        <div class="control-group">
-          <label>Nomor Edisi</label>
-          <input type="text" id="inputNumber" value="No. 001" />
+            <button type="button" class="qa-card active-platform" data-export-platform="ig" data-size="ig" data-w="1080" data-h="1350" data-label="IG & Facebook • 1080×1350">
+              <div class="qa-card-top">
+                <div class="qa-icon-badge blue-2">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                </div>
+                <span class="qa-dim-pill">1080×1350</span>
+              </div>
+              <div class="qa-card-bottom">
+                <div class="qa-card-text">
+                  <strong>IG & Facebook</strong>
+                  <span>Generate & simpan PNG</span>
+                </div>
+                <span class="qa-arrow">›</span>
+              </div>
+            </button>
+
+            <button type="button" class="qa-card" data-export-platform="x" data-size="x" data-w="1600" data-h="900" data-label="X & Threads • 1600×900">
+              <div class="qa-card-top">
+                <div class="qa-icon-badge blue-3">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="10" y1="5" x2="10" y2="19"/></svg>
+                </div>
+                <span class="qa-dim-pill">1600×900</span>
+              </div>
+              <div class="qa-card-bottom">
+                <div class="qa-card-text">
+                  <strong>X & Threads</strong>
+                  <span>Generate & simpan PNG</span>
+                </div>
+                <span class="qa-arrow">›</span>
+              </div>
+            </button>
+
+            <button type="button" class="qa-card" data-export-platform="pinterest" data-size="ig" data-w="1080" data-h="1350" data-label="Pinterest Pin • 1080×1350">
+              <div class="qa-card-top">
+                <div class="qa-icon-badge blue-4">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </div>
+                <span class="qa-dim-pill">1080×1350</span>
+              </div>
+              <div class="qa-card-bottom">
+                <div class="qa-card-text">
+                  <strong>Pinterest Pin</strong>
+                  <span>Generate & simpan PNG</span>
+                </div>
+                <span class="qa-arrow">›</span>
+              </div>
+            </button>
+          </div>
         </div>
-        <div class="control-group">
-          <label>Kategori</label>
-          <input type="text" id="inputCategory" value="Perlengkapan Rumah" />
+
+        <div class="ui-card">
+          <div class="section-head">
+            <h2>Salin Cepat Teks & Caption</h2>
+            <span>Sekali ketuk langsung tersalin</span>
+          </div>
+          <div class="quick-grid">
+            <button type="button" class="qa-card" data-quick-copy="pin-title">
+              <div class="qa-card-top">
+                <div class="qa-icon-badge blue-4">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
+                </div>
+                <span class="qa-dim-pill">Pinterest</span>
+              </div>
+              <div class="qa-card-bottom">
+                <div class="qa-card-text">
+                  <strong>Judul Pin</strong>
+                  <span>Tanpa kode edisi</span>
+                </div>
+                <span class="qa-arrow">›</span>
+              </div>
+            </button>
+
+            <button type="button" class="qa-card" data-quick-copy="pin-desc">
+              <div class="qa-card-top">
+                <div class="qa-icon-badge blue-2">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                </div>
+                <span class="qa-dim-pill">Pinterest</span>
+              </div>
+              <div class="qa-card-bottom">
+                <div class="qa-card-text">
+                  <strong>Deskripsi Pin</strong>
+                  <span>Hook + CTA + Tagar</span>
+                </div>
+                <span class="qa-arrow">›</span>
+              </div>
+            </button>
+
+            <button type="button" class="qa-card" data-quick-copy="ig-long">
+              <div class="qa-card-top">
+                <div class="qa-icon-badge blue-1">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                </div>
+                <span class="qa-dim-pill">IG & FB</span>
+              </div>
+              <div class="qa-card-bottom">
+                <div class="qa-card-text">
+                  <strong>Caption Panjang</strong>
+                  <span>Rapi berjarak</span>
+                </div>
+                <span class="qa-arrow">›</span>
+              </div>
+            </button>
+
+            <button type="button" class="qa-card" data-quick-copy="x-short">
+              <div class="qa-card-top">
+                <div class="qa-icon-badge blue-3">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                </div>
+                <span class="qa-dim-pill">≤ 280</span>
+              </div>
+              <div class="qa-card-bottom">
+                <div class="qa-card-text">
+                  <strong>Caption Pendek</strong>
+                  <span>X & Threads</span>
+                </div>
+                <span class="qa-arrow">›</span>
+              </div>
+            </button>
+          </div>
         </div>
       </div>
-
-      <div class="control-group">
-        <label>Nama produk (di poster)</label>
-        <input type="text" id="inputTitle" value="Ember Lipat Portable" />
-      </div>
-
-      <div class="control-group">
-        <label>Hook singkat di poster</label>
-        <textarea id="inputDesc" rows="2">Nggak makan tempat di kamar mandi sempit, habis pakai tinggal lipat rata ke dinding.</textarea>
-      </div>
-
-      <div class="control-group">
-        <label>Keunggulan di poster (pisahkan dengan |)</label>
-        <input type="text" id="inputBullets" value="Silikon tebal lentur | Muat 3L–10L | Ada lubang gantung" />
-      </div>
-
-      <div class="control-row">
-        <div class="control-group">
-          <label>Catatan stiker kecil</label>
-          <input type="text" id="inputStickyNote" value="udah aku cek!" />
-        </div>
-        <div class="control-group">
-          <label>Tagar singkat di poster</label>
-          <input type="text" id="inputTags" value="#barangrumah #perlengkapankos" />
-        </div>
-      </div>
-
-      <div class="control-row">
-        <div class="control-group">
-          <label>Harga (atau "Mulai Rp...")</label>
-          <input type="text" id="inputPrice" value="Mulai Rp15.000" />
-        </div>
-        <div class="control-group">
-          <label>Ajakan beli</label>
-          <input type="text" id="inputCta" value="Cek di Shopee →" />
-        </div>
-      </div>
-
-      <div class="control-group">
-        <label>Nama akun</label>
-        <input type="text" id="inputBrand" value="CEKDULU.CHECKOUT" />
-      </div>
-
-      <div class="control-group">
-        <label>Link Shopee Affiliate (otomatis masuk caption)</label>
-        <input type="text" id="inputShopeeLink" placeholder="Tempel link Shopee affiliate panjang di sini" />
-      </div>
-    </div>
+    </main>
   </div>
+
+  <!-- Bottom Navigation Bar: Style 05 Pill Highlight -->
+  <nav class="bottom-nav" aria-label="Navigasi Utama">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-item active" data-tab="studio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Studio</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="poster">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+        <span>Poster</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="caption">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        <span>Caption</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="simpan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Simpan</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Toast Feedback -->
+  <div class="toast-banner" id="toastBanner"></div>
 
   <!-- Off-screen sandbox for 100% clean PNG export -->
   <div id="exportSandbox"></div>
@@ -1140,20 +1601,23 @@ Ember lipat silikon tebal, habis pakai tinggal gepengin & gantung di dinding. Mu
       let currentSize = "ig";
       let currentWidth = 1080;
       let currentHeight = 1350;
+      let currentPlatformTag = "ig";
       let uploadedImages = [];
       let screenshotImages = [];
       let isTextLocked = false;
       let hasGeneratedForCurrentProduct = false;
+      let toastTimer = null;
 
       const posterCard = document.getElementById("posterCard");
       const previewStage = document.getElementById("previewStage");
+      const sharedPreviewShell = document.getElementById("sharedPreviewShell");
       const exportSandbox = document.getElementById("exportSandbox");
-      const headerTitle = document.getElementById("headerTitle");
-      const btnSizeText = document.getElementById("btnSizeText");
-      const downloadBtn = document.getElementById("downloadBtn");
+      const headerSubText = document.getElementById("headerSubText");
+      const headerEditionChip = document.getElementById("headerEditionChip");
+      const toastBanner = document.getElementById("toastBanner");
+
       const copyLongBtn = document.getElementById("copyLongBtn");
       const copyShortBtn = document.getElementById("copyShortBtn");
-
       const inputPinTitle = document.getElementById("inputPinTitle");
       const inputPinDesc = document.getElementById("inputPinDesc");
       const copyPinTitleBtn = document.getElementById("copyPinTitleBtn");
@@ -1203,6 +1667,142 @@ Ember lipat silikon tebal, habis pakai tinggal gepengin & gantung di dinding. Mu
         localStorage.setItem("cekdulu_gemini_api_key", geminiApiKeyInput.value.trim());
       });
 
+      function showToast(message) {
+        toastBanner.textContent = message;
+        toastBanner.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBanner.classList.remove("show");
+        }, 2300);
+      }
+
+      // ============================================================
+      // BOTTOM NAVIGATION (Style 05 Pill Highlight)
+      // ============================================================
+      const navItems = document.querySelectorAll(".nav-item");
+      const tabPanes = document.querySelectorAll(".tab-pane");
+
+      navItems.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const targetTab = btn.dataset.tab;
+          navItems.forEach(n => n.classList.remove("active"));
+          btn.classList.add("active");
+
+          tabPanes.forEach(p => p.classList.remove("active"));
+          const activePane = document.getElementById(`tab-${targetTab}`);
+          if (activePane) activePane.classList.add("active");
+
+          if (targetTab === "studio" || targetTab === "poster") {
+            sharedPreviewShell.classList.remove("hidden");
+            requestAnimationFrame(scalePreview);
+          } else {
+            sharedPreviewShell.classList.add("hidden");
+          }
+
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      // ============================================================
+      // PLATFORM LAYOUT SWITCHER & AUTO-GENERATE PNG
+      // ============================================================
+      function applyPlatformLayout(size, width, height, label, platformTag) {
+        currentSize = size;
+        currentWidth = width;
+        currentHeight = height;
+        if (platformTag) currentPlatformTag = platformTag;
+
+        headerSubText.textContent = label;
+
+        document.querySelectorAll(".mini-size-btn").forEach(b => {
+          b.classList.toggle("active", b.dataset.size === size);
+        });
+
+        document.querySelectorAll(".qa-card[data-export-platform]").forEach(card => {
+          const isMatch = platformTag
+            ? card.dataset.exportPlatform === platformTag
+            : card.dataset.size === size;
+          card.classList.toggle("active-platform", isMatch);
+        });
+
+        renderPoster();
+      }
+
+      document.querySelectorAll(".mini-size-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          applyPlatformLayout(
+            btn.dataset.size,
+            parseInt(btn.dataset.w, 10),
+            parseInt(btn.dataset.h, 10),
+            btn.dataset.label,
+            btn.dataset.size
+          );
+        });
+      });
+
+      async function generateAndDownloadPng(platformKey, size, width, height, label) {
+        applyPlatformLayout(size, width, height, label, platformKey);
+
+        const matchingCards = document.querySelectorAll(`.qa-card[data-export-platform="${platformKey}"]`);
+        matchingCards.forEach(c => c.classList.add("is-busy"));
+        showToast(`⏳ Menyiapkan poster ${platformKey.toUpperCase()} (${width}×${height})...`);
+
+        try {
+          const exportCard = document.createElement("div");
+          exportCard.className = `poster-card size-${size}`;
+          exportCard.innerHTML = buildCardInnerHtml();
+
+          exportSandbox.innerHTML = "";
+          exportSandbox.appendChild(exportCard);
+
+          await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+          const canvas = await html2canvas(exportCard, {
+            width: width,
+            height: height,
+            scale: 1,
+            useCORS: true,
+            backgroundColor: "#f8f5ed",
+            logging: false
+          });
+
+          exportSandbox.innerHTML = "";
+
+          const cleanTitle = (inputTitle.value || "produk")
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/(^-|-$)/g, "");
+          const edCode = inputNumber.value.replace(/[^a-zA-Z0-9]/g, "") || "001";
+          const fileName = `${edCode}-${platformKey}-${cleanTitle}-${width}x${height}.png`;
+
+          const link = document.createElement("a");
+          link.download = fileName;
+          link.href = canvas.toDataURL("image/png");
+          link.click();
+
+          showToast(`✅ Poster ${platformKey.toUpperCase()} (${width}×${height}) terunduh!`);
+        } catch (err) {
+          alert("Gagal menyimpan gambar: " + err.message);
+        } finally {
+          matchingCards.forEach(c => c.classList.remove("is-busy"));
+        }
+      }
+
+      document.querySelectorAll(".qa-card[data-export-platform]").forEach(card => {
+        card.addEventListener("click", () => {
+          generateAndDownloadPng(
+            card.dataset.exportPlatform,
+            card.dataset.size,
+            parseInt(card.dataset.w, 10),
+            parseInt(card.dataset.h, 10),
+            card.dataset.label
+          );
+        });
+      });
+
+      // ============================================================
+      // TEXT HELPERS & COPYWRITING
+      // ============================================================
       function extractCleanEditionNum() {
         const raw = (inputNumber.value || "No. 001").trim();
         const digits = raw.replace(/^no\.?\s*/i, "").trim();
@@ -1254,11 +1854,7 @@ Ember lipat silikon tebal, habis pakai tinggal gepengin & gantung di dinding. Mu
         }
         const shortLen = inputCaptionShort.value.length;
         shortCharCounter.textContent = `${shortLen} / 280`;
-        if (shortLen >= 275) {
-          shortCharCounter.classList.add("over");
-        } else {
-          shortCharCounter.classList.remove("over");
-        }
+        shortCharCounter.classList.toggle("over", shortLen >= 275);
       }
 
       inputCaptionLong.addEventListener("input", updateCharCounters);
@@ -1294,10 +1890,10 @@ Ember lipat silikon tebal, habis pakai tinggal gepengin & gantung di dinding. Mu
         isTextLocked = locked;
         if (isTextLocked) {
           lockTextBtn.classList.add("locked");
-          lockTextBtn.textContent = "🔒 Teks Terkunci";
+          lockTextBtn.textContent = "🔒 Terkunci";
         } else {
           lockTextBtn.classList.remove("locked");
-          lockTextBtn.textContent = "🔓 Kunci Teks";
+          lockTextBtn.textContent = "🔓 Kunci";
         }
       }
 
@@ -1305,9 +1901,9 @@ Ember lipat silikon tebal, habis pakai tinggal gepengin & gantung di dinding. Mu
         setTextLock(!isTextLocked);
         showStatus(
           isTextLocked
-            ? "🔒 Teks dikunci! Pindah ukuran IG / TikTok / X tidak akan mengubah teks."
+            ? "🔒 Teks dikunci! Ganti ukuran platform tidak akan mengubah teks."
             : "🔓 Kunci dibuka. Kamu bisa generate ulang teks baru.",
-          isTextLocked ? "#fcd34d" : "#8ee0a3"
+          isTextLocked ? "warn" : "info"
         );
       });
 
@@ -1374,12 +1970,12 @@ Ember lipat silikon tebal, habis pakai tinggal gepengin & gantung di dinding. Mu
       function updateSsUi() {
         const count = screenshotImages.length;
         if (count === 0) {
-          ssInfoText.textContent = "Wajib disarankan agar judul & harga akurat";
-          ssInfoText.style.color = "#96b09f";
+          ssInfoText.textContent = "Disarankan agar judul & harga akurat";
+          ssInfoText.style.color = "#64748b";
           clearSsBtn.style.display = "none";
         } else {
           ssInfoText.textContent = `${count} screenshot Shopee siap dibaca AI`;
-          ssInfoText.style.color = "#8ee0a3";
+          ssInfoText.style.color = "#1d4ed8";
           clearSsBtn.style.display = "inline-block";
         }
       }
@@ -1396,6 +1992,8 @@ Ember lipat silikon tebal, habis pakai tinggal gepengin & gantung di dinding. Mu
         const priceText = inputPrice.value.trim();
         const cta = inputCta.value || "Cek di Shopee →";
         const imageHtml = buildImageCollageHtml();
+
+        headerEditionChip.textContent = num;
 
         let priceTopLabel = "";
         let priceMainVal = priceText;
@@ -1487,24 +2085,11 @@ Ember lipat silikon tebal, habis pakai tinggal gepengin & gantung di dinding. Mu
       }
 
       function scalePreview() {
-        const containerWidth = previewStage.clientWidth || 500;
+        const containerWidth = previewStage.clientWidth || 480;
         const scale = Math.min(containerWidth / currentWidth, 1);
         posterCard.style.transform = `scale(${scale})`;
         previewStage.style.height = `${currentHeight * scale}px`;
       }
-
-      document.querySelectorAll(".size-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".size-btn").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          currentSize = btn.dataset.size;
-          currentWidth = parseInt(btn.dataset.w, 10);
-          currentHeight = parseInt(btn.dataset.h, 10);
-          headerTitle.textContent = `Template Affiliate • ${btn.dataset.label}`;
-          btnSizeText.textContent = btn.dataset.label;
-          renderPoster();
-        });
-      });
 
       [
         zoomRange, brightnessRange, inputNumber, inputCategory,
@@ -1579,19 +2164,19 @@ Ember lipat silikon tebal, habis pakai tinggal gepengin & gantung di dinding. Mu
       async function generateWithGemini(isManualClick = true) {
         if (isTextLocked && !isManualClick) return;
         if (isTextLocked && isManualClick) {
-          showStatus("⚠️ Teks sedang dikunci (🔒). Klik tombol kunci dulu jika ingin mengganti teks.", "#fbbf24");
+          showStatus("⚠️ Teks sedang dikunci (🔒). Klik tombol Kunci dulu jika ingin mengganti teks.", "warn");
           return;
         }
 
         const apiKey = geminiApiKeyInput.value.trim();
         if (!apiKey) {
-          showStatus("⚠️ Masukkan Gemini API Key terlebih dahulu.", "#fbbf24");
+          showStatus("⚠️ Masukkan Gemini API Key terlebih dahulu.", "warn");
           return;
         }
 
         const totalSourceImages = screenshotImages.length + uploadedImages.length;
         if (totalSourceImages === 0) {
-          showStatus("⚠️ Unggah foto produk atau screenshot halaman Shopee terlebih dahulu.", "#fbbf24");
+          showStatus("⚠️ Unggah foto produk atau screenshot halaman Shopee terlebih dahulu.", "warn");
           return;
         }
 
@@ -1654,7 +2239,7 @@ Keluarkan HANYA JSON murni tanpa markdown:
           let lastErrorMsg = "";
 
           for (const modelName of modelsToTry) {
-            showStatus(`⏳ Meracik Judul & Deskripsi Pinterest + Caption No. ${editionNumber} (${modelName})...`, "#8ee0a3");
+            showStatus(`⏳ Meracik poster & caption No. ${editionNumber} (${modelName})...`, "info");
             response = await fetch(
               `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`,
               {
@@ -1716,10 +2301,11 @@ Keluarkan HANYA JSON murni tanpa markdown:
           hasGeneratedForCurrentProduct = true;
           setTextLock(true);
           renderPoster();
-          showStatus(`✅ Siap! Judul & Deskripsi Pinterest + Caption No. ${editionNumber} sudah terisi.`, "#8ee0a3");
+          showStatus(`✅ Siap! Poster & semua caption No. ${editionNumber} berhasil diracik.`, "success");
+          showToast("✅ Poster & caption siap!");
         } catch (err) {
           console.error(err);
-          showStatus(`❌ Gagal generate: ${err.message}`, "#f87171");
+          showStatus(`❌ Gagal generate: ${err.message}`, "danger");
         } finally {
           generateAiBtn.disabled = false;
         }
@@ -1727,106 +2313,61 @@ Keluarkan HANYA JSON murni tanpa markdown:
 
       generateAiBtn.addEventListener("click", () => generateWithGemini(true));
 
-      function showStatus(msg, color) {
+      function showStatus(msg, type = "info") {
         aiStatus.style.display = "block";
-        aiStatus.style.color = color;
         aiStatus.textContent = msg;
+        if (type === "success") {
+          aiStatus.style.background = "#ecfdf5";
+          aiStatus.style.color = "#047857";
+        } else if (type === "warn") {
+          aiStatus.style.background = "#fffbeb";
+          aiStatus.style.color = "#b45309";
+        } else if (type === "danger") {
+          aiStatus.style.background = "#fef2f2";
+          aiStatus.style.color = "#dc2626";
+        } else {
+          aiStatus.style.background = "#eff6ff";
+          aiStatus.style.color = "#1e3a8a";
+        }
       }
 
-      copyPinTitleBtn.addEventListener("click", async () => {
-        const textToCopy = stripEditionCodeFromTitle(inputPinTitle.value);
+      // ============================================================
+      // COPY ACTIONS (Buttons + Quick Grid Cards)
+      // ============================================================
+      async function copyTextAction(type) {
+        let textToCopy = "";
+        let successMsg = "";
+
+        if (type === "pin-title") {
+          textToCopy = stripEditionCodeFromTitle(inputPinTitle.value);
+          successMsg = "✅ Judul Pinterest tersalin!";
+        } else if (type === "pin-desc") {
+          textToCopy = inputPinDesc.value.trim();
+          successMsg = "✅ Deskripsi Pinterest tersalin!";
+        } else if (type === "ig-long") {
+          textToCopy = inputCaptionLong.value.trim();
+          successMsg = "✅ Caption IG / FB tersalin!";
+        } else if (type === "x-short") {
+          textToCopy = fitWithin280(inputCaptionShort.value);
+          successMsg = `✅ Caption X (${textToCopy.length}/280) tersalin!`;
+        }
+
         if (!textToCopy) return;
         try {
           await navigator.clipboard.writeText(textToCopy);
-          const orig = copyPinTitleBtn.textContent;
-          copyPinTitleBtn.textContent = "✅ Judul Tersalin!";
-          setTimeout(() => { copyPinTitleBtn.textContent = orig; }, 1800);
+          showToast(successMsg);
         } catch (err) {
-          alert("Gagal menyalin judul Pinterest: " + err.message);
+          alert("Gagal menyalin teks: " + err.message);
         }
-      });
+      }
 
-      copyPinDescBtn.addEventListener("click", async () => {
-        const textToCopy = inputPinDesc.value.trim();
-        if (!textToCopy) return;
-        try {
-          await navigator.clipboard.writeText(textToCopy);
-          const orig = copyPinDescBtn.textContent;
-          copyPinDescBtn.textContent = "✅ Deskripsi Tersalin!";
-          setTimeout(() => { copyPinDescBtn.textContent = orig; }, 1800);
-        } catch (err) {
-          alert("Gagal menyalin deskripsi Pinterest: " + err.message);
-        }
-      });
+      copyPinTitleBtn.addEventListener("click", () => copyTextAction("pin-title"));
+      copyPinDescBtn.addEventListener("click", () => copyTextAction("pin-desc"));
+      copyLongBtn.addEventListener("click", () => copyTextAction("ig-long"));
+      copyShortBtn.addEventListener("click", () => copyTextAction("x-short"));
 
-      copyLongBtn.addEventListener("click", async () => {
-        const textToCopy = inputCaptionLong.value.trim();
-        if (!textToCopy) return;
-        try {
-          await navigator.clipboard.writeText(textToCopy);
-          const origHtml = copyLongBtn.innerHTML;
-          copyLongBtn.innerHTML = `✅ Caption Tersalin!<span>Siap tempel ke IG / Facebook</span>`;
-          setTimeout(() => { copyLongBtn.innerHTML = origHtml; }, 2000);
-        } catch (err) {
-          alert("Gagal menyalin caption: " + err.message);
-        }
-      });
-
-      copyShortBtn.addEventListener("click", async () => {
-        const textToCopy = fitWithin280(inputCaptionShort.value);
-        if (!textToCopy) return;
-        try {
-          await navigator.clipboard.writeText(textToCopy);
-          const origHtml = copyShortBtn.innerHTML;
-          copyShortBtn.innerHTML = `✅ Tersalin (${textToCopy.length}/280)!<span>Siap tempel ke X / Threads</span>`;
-          setTimeout(() => { copyShortBtn.innerHTML = origHtml; }, 2000);
-        } catch (err) {
-          alert("Gagal menyalin caption pendek: " + err.message);
-        }
-      });
-
-      downloadBtn.addEventListener("click", async () => {
-        downloadBtn.disabled = true;
-        const originalHtml = downloadBtn.innerHTML;
-        downloadBtn.innerHTML = "⏳ Menyimpan PNG bersih...";
-
-        try {
-          const exportCard = document.createElement("div");
-          exportCard.className = `poster-card size-${currentSize}`;
-          exportCard.innerHTML = buildCardInnerHtml();
-
-          exportSandbox.innerHTML = "";
-          exportSandbox.appendChild(exportCard);
-
-          await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-
-          const canvas = await html2canvas(exportCard, {
-            width: currentWidth,
-            height: currentHeight,
-            scale: 1,
-            useCORS: true,
-            backgroundColor: "#f8f5ed",
-            logging: false
-          });
-
-          exportSandbox.innerHTML = "";
-
-          const cleanTitle = (inputTitle.value || "produk")
-            .toLowerCase()
-            .replace(/[^a-z0-9]+/g, "-")
-            .replace(/(^-|-$)/g, "");
-          const fileName = `${inputNumber.value.replace(/[^a-zA-Z0-9]/g, "") || "001"}-${cleanTitle}-${currentWidth}x${currentHeight}.png`;
-
-          const link = document.createElement("a");
-          link.download = fileName;
-          link.href = canvas.toDataURL("image/png");
-          link.click();
-        } catch (err) {
-          alert("Gagal menyimpan gambar: " + err.message);
-        } finally {
-          downloadBtn.disabled = false;
-          downloadBtn.innerHTML = originalHtml;
-        }
+      document.querySelectorAll(".qa-card[data-quick-copy]").forEach(card => {
+        card.addEventListener("click", () => copyTextAction(card.dataset.quickCopy));
       });
 
       renderThumbnails();
