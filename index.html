@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>CekDulu Studio • cekdulu.checkout</title>
+  <title>CekDulu Studio • Facebook Edition</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#1e3a8a" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
@@ -14,7 +14,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <style>
     :root {
-      /* Psychology of Blue & Clean Minimal White UI */
       --bg-app: #f4f7fc;
       --surface: #ffffff;
       --surface-soft: #f8fafd;
@@ -24,6 +23,7 @@
       --blue-navy: #1e3a8a;
       --blue-primary: #2563eb;
       --blue-hover: #1d4ed8;
+      --blue-sky: #38bdf8;
       --blue-tint: #eff6ff;
       --blue-tint-strong: #dbeafe;
 
@@ -61,6 +61,86 @@
       align-items: center;
     }
 
+    /* ============================================================
+       APP LAUNCH SPLASH SCREEN (Blue & White Brand Identity)
+       ============================================================ */
+    .app-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(155deg, #172554 0%, #1e3a8a 48%, #2563eb 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      color: #ffffff;
+      transition: opacity 0.42s ease, visibility 0.42s ease;
+    }
+    .app-splash.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .splash-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      animation: splashPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes splashPop {
+      0% { opacity: 0; transform: translateY(14px) scale(0.94); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .splash-logo-wrap {
+      width: 88px;
+      height: 88px;
+      border-radius: 26px;
+      background: #ffffff;
+      padding: 12px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.32), 0 0 0 6px rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .splash-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      color: #ffffff;
+    }
+    .splash-sub {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #dbeafe;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+    .splash-loader {
+      width: 140px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .splash-loader-bar {
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+      border-radius: 999px;
+      transform-origin: left center;
+      animation: splashLoad 1.15s ease-out forwards;
+    }
+    @keyframes splashLoad {
+      0% { transform: scaleX(0.1); }
+      100% { transform: scaleX(1); }
+    }
+
     .app-shell {
       width: 100%;
       max-width: 540px;
@@ -70,12 +150,12 @@
     }
 
     /* ============================================================
-       TOP TRUST-BLUE HEADER
+       TOP TRUST-BLUE HEADER WITH BRAND LOGO
        ============================================================ */
     .top-header {
       background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
       color: #ffffff;
-      padding: 18px 18px 20px 18px;
+      padding: 16px 18px 18px 18px;
       border-radius: 0 0 24px 24px;
       box-shadow: 0 8px 24px rgba(30, 58, 138, 0.16);
       display: flex;
@@ -83,18 +163,38 @@
       align-items: center;
       gap: 12px;
     }
+    .header-brand-group {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+    .header-logo-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: #ffffff;
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+      flex-shrink: 0;
+    }
     .header-left {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
+      min-width: 0;
     }
     .header-brand-row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
+      flex-wrap: wrap;
     }
     .header-left h1 {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
       letter-spacing: -0.3px;
       color: #ffffff;
@@ -103,26 +203,29 @@
       background: rgba(255, 255, 255, 0.18);
       border: 1px solid rgba(255, 255, 255, 0.28);
       color: #eff6ff;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
     }
     .header-left p {
-      font-size: 12px;
+      font-size: 11.5px;
       color: #dbeafe;
-      line-height: 1.35;
+      line-height: 1.3;
     }
-    .header-edition-chip {
+    .header-fb-chip {
       background: #ffffff;
       color: var(--blue-navy);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
-      padding: 7px 12px;
+      padding: 7px 11px;
       border-radius: 12px;
       box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
       flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
 
     .main-content {
@@ -183,7 +286,7 @@
       color: var(--text-muted);
       font-size: 10.5px;
       font-weight: 700;
-      padding: 5px 8px;
+      padding: 5px 9px;
       border-radius: 7px;
       cursor: pointer;
       transition: all 0.18s;
@@ -205,7 +308,7 @@
     }
 
     /* ============================================================
-       HANDCRAFTED EDITORIAL LOOKBOOK POSTER (1:1 SQUARE STAGE)
+       FACEBOOK EDITORIAL LOOKBOOK POSTER (Clean, No Catalog Number)
        ============================================================ */
     .poster-card {
       background-color: #f8f5ed;
@@ -222,23 +325,15 @@
       flex-shrink: 0;
     }
 
-    .poster-card.size-ig {
+    .poster-card.size-fb-post {
       width: 1080px;
       height: 1350px;
       padding: 32px 46px 34px 46px;
     }
-    .poster-card.size-tiktok {
+    .poster-card.size-fb-story {
       width: 1080px;
       height: 1920px;
       padding: 74px 48px 84px 48px;
-    }
-    .poster-card.size-x {
-      width: 1600px;
-      height: 900px;
-      padding: 40px 46px;
-      flex-direction: row;
-      gap: 44px;
-      align-items: stretch;
     }
 
     .hc-masthead {
@@ -264,24 +359,19 @@
       width: 12px;
       height: 12px;
       border-radius: 50%;
-      background: #4e9a63;
+      background: #2563eb;
       display: inline-block;
     }
-    .hc-issue-pill {
+    .hc-curated-pill {
       background: #ebe4d3;
       border: 1.5px solid #1b281f;
       color: #1b281f;
-      font-size: 19px;
+      font-size: 17px;
       font-weight: 800;
-      padding: 6px 18px;
+      padding: 6px 16px;
       border-radius: 999px;
-      letter-spacing: 1px;
-    }
-    .hc-issue-pill.is-empty {
-      border-style: dashed;
-      border-color: #9e9684;
-      color: #8c8473;
-      background: rgba(235, 228, 211, 0.55);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
     }
 
     .hc-photo-wrap {
@@ -289,17 +379,13 @@
       flex-shrink: 0;
       align-self: center;
     }
-    .size-ig .hc-photo-wrap {
+    .size-fb-post .hc-photo-wrap {
       width: 788px;
       height: 788px;
     }
-    .size-tiktok .hc-photo-wrap {
+    .size-fb-story .hc-photo-wrap {
       width: 984px;
       height: 984px;
-    }
-    .size-x .hc-photo-wrap {
-      width: 820px;
-      height: 820px;
     }
 
     .hc-photo-frame {
@@ -471,11 +557,8 @@
       justify-content: space-between;
       padding-top: 24px;
     }
-    .size-tiktok .hc-body {
+    .size-fb-story .hc-body {
       padding-top: 40px;
-    }
-    .size-x .hc-body {
-      padding-top: 0;
     }
 
     .hc-main-copy {
@@ -483,11 +566,8 @@
       flex-direction: column;
       gap: 10px;
     }
-    .size-tiktok .hc-main-copy {
+    .size-fb-story .hc-main-copy {
       gap: 18px;
-    }
-    .size-x .hc-main-copy {
-      gap: 14px;
     }
 
     .hc-cat-row {
@@ -536,11 +616,8 @@
       color: #9b9382;
       font-weight: 600;
     }
-    .size-tiktok .hc-title {
+    .size-fb-story .hc-title {
       font-size: 74px;
-    }
-    .size-x .hc-title {
-      font-size: 52px;
     }
 
     .hc-desc {
@@ -553,11 +630,8 @@
       color: #949c96;
       font-style: italic;
     }
-    .size-tiktok .hc-desc {
+    .size-fb-story .hc-desc {
       font-size: 33px;
-    }
-    .size-x .hc-desc {
-      font-size: 25px;
     }
 
     .hc-specs {
@@ -593,13 +667,9 @@
       content: "•";
       color: #a8a08e;
     }
-    .size-tiktok .hc-spec-chip {
+    .size-fb-story .hc-spec-chip {
       font-size: 26px;
       padding: 12px 22px;
-    }
-    .size-x .hc-spec-chip {
-      font-size: 20px;
-      padding: 8px 15px;
     }
 
     .hc-footer {
@@ -692,7 +762,7 @@
     }
 
     /* ============================================================
-       QUICK ACCESS / SIMPAN PLATFORM GRID
+       QUICK ACCESS / SIMPAN FACEBOOK GRID
        ============================================================ */
     .quick-grid {
       display: grid;
@@ -747,10 +817,9 @@
       color: #ffffff;
       flex-shrink: 0;
     }
-    .qa-icon-badge.blue-1 { background: #1d4ed8; }
+    .qa-icon-badge.blue-1 { background: #1e40af; }
     .qa-icon-badge.blue-2 { background: #2563eb; }
     .qa-icon-badge.blue-3 { background: #0284c7; }
-    .qa-icon-badge.blue-4 { background: #1e40af; }
 
     .qa-dim-pill {
       font-size: 10px;
@@ -820,9 +889,6 @@
       font-weight: 700;
       color: var(--blue-primary);
       flex-shrink: 0;
-    }
-    .char-counter.over {
-      color: var(--danger-text);
     }
 
     input[type="text"],
@@ -906,12 +972,6 @@
       font-weight: 700;
       cursor: pointer;
       display: none;
-    }
-    .photo-count-badge {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-left: auto;
     }
 
     .thumb-strip {
@@ -1056,6 +1116,16 @@
       background: var(--blue-tint-strong);
     }
 
+    .hint-badge {
+      font-size: 11px;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border-light);
+      padding: 7px 10px;
+      border-radius: 9px;
+      line-height: 1.4;
+    }
+
     /* ============================================================
        BOTTOM NAVIGATION BAR (Pill Highlight)
        ============================================================ */
@@ -1154,17 +1224,61 @@
 </head>
 <body>
 
-  <div class="app-shell">
-    <!-- Top Trust-Blue Header -->
-    <header class="top-header">
-      <div class="header-left">
-        <div class="header-brand-row">
-          <h1>CekDulu Studio</h1>
-          <span class="header-badge">cekdulu.checkout</span>
-        </div>
-        <p id="headerSubText">Tampilan IG & Facebook • 1080×1350</p>
+  <!-- Splash Screen Saat Aplikasi Dibuka -->
+  <div class="app-splash" id="appSplashScreen" title="Ketuk untuk masuk">
+    <div class="splash-card">
+      <div class="splash-logo-wrap">
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="splashBagGrad" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#1e3a8a"/>
+              <stop offset="100%" stop-color="#2563eb"/>
+            </linearGradient>
+          </defs>
+          <path d="M23 22V18C23 13.0294 27.0294 9 32 9C36.9706 9 41 13.0294 41 18V22" stroke="#1e3a8a" stroke-width="4.5" stroke-linecap="round"/>
+          <rect x="12" y="20" width="40" height="35" rx="11" fill="url(#splashBagGrad)"/>
+          <path d="M23.5 38L29.2 43.7L41.5 31.4" stroke="#ffffff" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="48" cy="18" r="6" fill="#38bdf8" stroke="#ffffff" stroke-width="2.5"/>
+        </svg>
       </div>
-      <div class="header-edition-chip" id="headerEditionChip">No. ---</div>
+      <div class="splash-title">CekDulu Studio</div>
+      <div class="splash-sub">cekdulu.checkout • Facebook Edition</div>
+      <div class="splash-loader">
+        <div class="splash-loader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top Trust-Blue Header dengan Logo -->
+    <header class="top-header">
+      <div class="header-brand-group">
+        <div class="header-logo-box" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="hdrBagGrad" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1e3a8a"/>
+                <stop offset="100%" stop-color="#2563eb"/>
+              </linearGradient>
+            </defs>
+            <path d="M23 22V18C23 13.0294 27.0294 9 32 9C36.9706 9 41 13.0294 41 18V22" stroke="#1e3a8a" stroke-width="4.5" stroke-linecap="round"/>
+            <rect x="12" y="20" width="40" height="35" rx="11" fill="url(#hdrBagGrad)"/>
+            <path d="M23.5 38L29.2 43.7L41.5 31.4" stroke="#ffffff" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="48" cy="18" r="6" fill="#38bdf8" stroke="#ffffff" stroke-width="2.5"/>
+          </svg>
+        </div>
+        <div class="header-left">
+          <div class="header-brand-row">
+            <h1>CekDulu Studio</h1>
+            <span class="header-badge">cekdulu.checkout</span>
+          </div>
+          <p id="headerSubText">Facebook Post • 1080×1350</p>
+        </div>
+      </div>
+      <div class="header-fb-chip">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+        <span>Facebook</span>
+      </div>
     </header>
 
     <main class="main-content">
@@ -1173,95 +1287,22 @@
         <div class="preview-top-bar">
           <div class="preview-label">
             <i class="live-dot"></i>
-            <span>Pratinjau Poster</span>
+            <span>Pratinjau Poster Facebook</span>
           </div>
           <div class="size-pill-switcher">
-            <button type="button" class="mini-size-btn active" data-size="ig" data-w="1080" data-h="1350" data-label="IG & Facebook • 1080×1350">IG/FB</button>
-            <button type="button" class="mini-size-btn" data-size="tiktok" data-w="1080" data-h="1920" data-label="TikTok & Story • 1080×1920">TikTok</button>
-            <button type="button" class="mini-size-btn" data-size="x" data-w="1600" data-h="900" data-label="X & Threads • 1600×900">X/Threads</button>
+            <button type="button" class="mini-size-btn active" data-size="fb-post" data-w="1080" data-h="1350" data-label="Facebook Post • 1080×1350">FB Post (4:5)</button>
+            <button type="button" class="mini-size-btn" data-size="fb-story" data-w="1080" data-h="1920" data-label="Facebook Story • 1080×1920">FB Story</button>
           </div>
         </div>
         <div class="preview-stage" id="previewStage">
-          <div id="posterCard" class="poster-card size-ig"></div>
+          <div id="posterCard" class="poster-card size-fb-post"></div>
         </div>
       </section>
 
       <!-- ============================================================
-           TAB 1: STUDIO
+           TAB 1: STUDIO (100% Khusus Facebook)
            ============================================================ -->
       <div class="tab-pane active" id="tab-studio">
-        <div class="ui-card">
-          <div class="section-head">
-            <h2>Simpan & Generate Sesuai Platform</h2>
-            <span>Ketuk untuk ekspor PNG</span>
-          </div>
-          <div class="quick-grid">
-            <button type="button" class="qa-card" data-export-platform="tiktok" data-size="tiktok" data-w="1080" data-h="1920" data-label="TikTok & Story • 1080×1920">
-              <div class="qa-card-top">
-                <div class="qa-icon-badge blue-1">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-                </div>
-                <span class="qa-dim-pill">1080×1920</span>
-              </div>
-              <div class="qa-card-bottom">
-                <div class="qa-card-text">
-                  <strong>TikTok / Story</strong>
-                  <span>Sesuaikan & unduh PNG</span>
-                </div>
-                <span class="qa-arrow">›</span>
-              </div>
-            </button>
-
-            <button type="button" class="qa-card active-platform" data-export-platform="ig" data-size="ig" data-w="1080" data-h="1350" data-label="IG & Facebook • 1080×1350">
-              <div class="qa-card-top">
-                <div class="qa-icon-badge blue-2">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-                </div>
-                <span class="qa-dim-pill">1080×1350</span>
-              </div>
-              <div class="qa-card-bottom">
-                <div class="qa-card-text">
-                  <strong>IG & Facebook</strong>
-                  <span>Sesuaikan & unduh PNG</span>
-                </div>
-                <span class="qa-arrow">›</span>
-              </div>
-            </button>
-
-            <button type="button" class="qa-card" data-export-platform="x" data-size="x" data-w="1600" data-h="900" data-label="X & Threads • 1600×900">
-              <div class="qa-card-top">
-                <div class="qa-icon-badge blue-3">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="10" y1="5" x2="10" y2="19"/></svg>
-                </div>
-                <span class="qa-dim-pill">1600×900</span>
-              </div>
-              <div class="qa-card-bottom">
-                <div class="qa-card-text">
-                  <strong>X & Threads</strong>
-                  <span>Sesuaikan & unduh PNG</span>
-                </div>
-                <span class="qa-arrow">›</span>
-              </div>
-            </button>
-
-            <button type="button" class="qa-card" data-export-platform="pinterest" data-size="ig" data-w="1080" data-h="1350" data-label="Pinterest Pin • 1080×1350">
-              <div class="qa-card-top">
-                <div class="qa-icon-badge blue-4">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-                </div>
-                <span class="qa-dim-pill">1080×1350</span>
-              </div>
-              <div class="qa-card-bottom">
-                <div class="qa-card-text">
-                  <strong>Pinterest Pin</strong>
-                  <span>Sesuaikan & unduh PNG</span>
-                </div>
-                <span class="qa-arrow">›</span>
-              </div>
-            </button>
-          </div>
-        </div>
-
         <!-- Upload Foto Produk -->
         <div class="ui-card">
           <div class="section-head">
@@ -1278,10 +1319,10 @@
           </div>
         </div>
 
-        <!-- AI Copywriter -->
+        <!-- AI Copywriter Khusus Facebook -->
         <div class="ui-card">
           <div class="section-head">
-            <h2>2. Copywriter AI Otomatis</h2>
+            <h2>2. Racik Poster & Caption Facebook</h2>
             <label class="checkbox-inline">
               <input type="checkbox" id="autoGenOnUpload" checked /> Auto-jalan sekali
             </label>
@@ -1292,13 +1333,13 @@
           <div class="ss-upload-row">
             <input type="file" id="screenshotInput" accept="image/*" multiple style="display: none;" />
             <button type="button" class="btn-blue-soft" id="pickSsBtn">📄 Screenshot Shopee</button>
-            <span class="ss-info-text" id="ssInfoText">Disarankan agar judul & harga akurat</span>
+            <span class="ss-info-text" id="ssInfoText">Harga otomatis dibulatkan ke ribuan terdekat</span>
             <button type="button" class="btn-danger-soft" id="clearSsBtn" style="padding: 6px 9px;">×</button>
           </div>
 
           <div class="ai-btn-row">
             <button class="btn-primary-blue" id="generateAiBtn" type="button">
-              ✨ Racik Poster & Semua Caption
+              ✨ Racik Poster & Caption FB
             </button>
             <button class="btn-lock" id="lockTextBtn" type="button">
               🔓 Kunci
@@ -1306,10 +1347,51 @@
           </div>
           <div class="ai-status" id="aiStatus"></div>
         </div>
+
+        <!-- Aksi Cepat Simpan & Salin Facebook -->
+        <div class="ui-card">
+          <div class="section-head">
+            <h2>3. Unduh & Salin Cepat Facebook</h2>
+            <span>Siap posting</span>
+          </div>
+          <div class="quick-grid">
+            <button type="button" class="qa-card active-platform" data-export-platform="fb-post" data-size="fb-post" data-w="1080" data-h="1350" data-label="Facebook Post • 1080×1350">
+              <div class="qa-card-top">
+                <div class="qa-icon-badge blue-2">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                </div>
+                <span class="qa-dim-pill">1080×1350</span>
+              </div>
+              <div class="qa-card-bottom">
+                <div class="qa-card-text">
+                  <strong>Unduh FB Post</strong>
+                  <span>Simpan poster PNG</span>
+                </div>
+                <span class="qa-arrow">›</span>
+              </div>
+            </button>
+
+            <button type="button" class="qa-card" data-quick-copy="fb-caption">
+              <div class="qa-card-top">
+                <div class="qa-icon-badge blue-1">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </div>
+                <span class="qa-dim-pill">Teks FB</span>
+              </div>
+              <div class="qa-card-bottom">
+                <div class="qa-card-text">
+                  <strong>Salin Caption FB</strong>
+                  <span>Deskripsi + harga bulat</span>
+                </div>
+                <span class="qa-arrow">›</span>
+              </div>
+            </button>
+          </div>
+        </div>
       </div>
 
       <!-- ============================================================
-           TAB 2: POSTER (Clean Empty Inputs + Clear Placeholders)
+           TAB 2: POSTER (Clean Empty Inputs, No Catalog Number)
            ============================================================ -->
       <div class="tab-pane" id="tab-poster">
         <div class="ui-card">
@@ -1331,18 +1413,18 @@
 
           <div class="control-row">
             <div class="control-group">
-              <label>Nomor Edisi</label>
-              <input type="text" id="inputNumber" value="" placeholder="Contoh: No. 001" />
-            </div>
-            <div class="control-group">
               <label>Kategori Produk</label>
               <input type="text" id="inputCategory" value="" placeholder="Otomatis terisi saat generate" />
+            </div>
+            <div class="control-group">
+              <label>Harga (otomatis bulat ke 1.000)</label>
+              <input type="text" id="inputPrice" value="" placeholder="Contoh: Rp55.573 → Rp56.000" />
             </div>
           </div>
 
           <div class="control-group">
-            <label>Nama produk (di poster)</label>
-            <input type="text" id="inputTitle" value="" placeholder="Judul produk akan terisi otomatis saat generate..." />
+            <label>Nama produk (murni nama produk)</label>
+            <input type="text" id="inputTitle" value="" placeholder="Nama produk akan terisi otomatis saat generate..." />
           </div>
 
           <div class="control-group">
@@ -1368,112 +1450,62 @@
 
           <div class="control-row">
             <div class="control-group">
-              <label>Harga (atau "Mulai Rp...")</label>
-              <input type="text" id="inputPrice" value="" placeholder="Contoh: Mulai Rp15.000" />
-            </div>
-            <div class="control-group">
               <label>Tombol ajakan beli</label>
               <input type="text" id="inputCta" value="" placeholder="Contoh: Cek di Shopee →" />
             </div>
-          </div>
-
-          <div class="control-group">
-            <label>Nama akun (tetap terisi otomatis)</label>
-            <input type="text" id="inputBrand" value="CEKDULU.CHECKOUT" placeholder="CEKDULU.CHECKOUT" />
+            <div class="control-group">
+              <label>Nama akun</label>
+              <input type="text" id="inputBrand" value="CEKDULU.CHECKOUT" placeholder="CEKDULU.CHECKOUT" />
+            </div>
           </div>
         </div>
       </div>
 
       <!-- ============================================================
-           TAB 3: CAPTION (Clean Empty Textareas + Placeholders)
+           TAB 3: CAPTION KHUSUS FACEBOOK
            ============================================================ -->
       <div class="tab-pane" id="tab-caption">
         <div class="ui-card">
           <div class="section-head">
-            <h2>Link Affiliate Utama</h2>
-            <span>Otomatis masuk ke caption</span>
+            <h2>Link Shopee Affiliate</h2>
+            <span>Otomatis masuk ke caption FB</span>
           </div>
           <div class="control-group">
-            <input type="text" id="inputShopeeLink" value="" placeholder="Tempel link Shopee affiliate panjang di sini" />
+            <input type="text" id="inputShopeeLink" value="" placeholder="Tempel link Shopee affiliate di sini (opsional)" />
           </div>
         </div>
 
-        <!-- Khusus Pinterest -->
         <div class="ui-card">
           <div class="section-head">
-            <h2>Khusus Pinterest (Judul & Deskripsi)</h2>
-            <span>Siap salin terpisah</span>
+            <h2>Caption Khusus Facebook</h2>
+            <span>Murni nama produk, tanpa nomor katalog</span>
+          </div>
+
+          <div class="hint-badge">
+            Isi otomatis mencakup: <strong>Hook 3 detik</strong> + <strong>Nama produk</strong> + <strong>Deskripsi &amp; keunggulan penting</strong> + <strong>Harga bulat</strong> + <strong>Link &amp; tagar FB</strong>.
           </div>
 
           <div class="control-group">
             <div class="label-flex">
-              <label>Judul Pin (murni judul, tanpa kode edisi)</label>
-              <button type="button" class="btn-copy-pill" id="copyPinTitleBtn">📋 Salin Judul</button>
+              <label>Siap Posting di Facebook (<span id="fbCharCounter" class="char-counter">0 karakter</span>)</label>
+              <button type="button" class="btn-copy-pill" id="copyFbBtn">📋 Salin Caption FB</button>
             </div>
-            <input type="text" id="inputPinTitle" value="" placeholder="Judul Pin SEO Pinterest akan muncul di sini setelah digenerate..." />
-          </div>
-
-          <div class="control-group">
-            <div class="label-flex">
-              <label>Deskripsi Pin (Hook + CTA Nomor Edisi + Tagar)</label>
-              <button type="button" class="btn-copy-pill" id="copyPinDescBtn">📋 Salin Deskripsi</button>
-            </div>
-            <textarea id="inputPinDesc" rows="7" placeholder="Deskripsi Pinterest (Hook 3 detik + CTA nomor edisi + review singkat + tagar relevan) akan muncul di sini setelah digenerate..."></textarea>
-          </div>
-        </div>
-
-        <!-- Caption IG / FB & X / Threads -->
-        <div class="ui-card">
-          <div class="section-head">
-            <h2>Caption Instagram, Facebook & X</h2>
-            <span>Jarak paragraf rapi</span>
-          </div>
-
-          <div class="control-group">
-            <div class="label-flex">
-              <label>Instagram & Facebook (<span id="longCharCounter" class="char-counter">0 karakter</span>)</label>
-              <button type="button" class="btn-copy-pill" id="copyLongBtn">📋 Salin IG / FB</button>
-            </div>
-            <textarea id="inputCaptionLong" rows="8" placeholder="Caption panjang Instagram & Facebook (Hook 3 detik + CTA nomor edisi + cerita review jujur + poin keunggulan + harga & tagar) akan muncul di sini setelah digenerate..."></textarea>
-          </div>
-
-          <div class="control-group">
-            <div class="label-flex">
-              <label>X & Threads (<span id="shortCharCounter" class="char-counter">0 / 280</span>)</label>
-              <button type="button" class="btn-copy-pill" id="copyShortBtn">⚡ Salin X / Threads</button>
-            </div>
-            <textarea id="inputCaptionShort" rows="4" maxlength="280" placeholder="Caption pendek khusus X & Threads (maksimal 280 karakter) akan muncul di sini setelah digenerate..."></textarea>
+            <textarea id="inputCaptionFb" rows="12" placeholder="Caption khusus Facebook akan muncul otomatis di sini setelah kamu unggah foto / screenshot Shopee dan klik Racik Poster & Caption FB..."></textarea>
           </div>
         </div>
       </div>
 
       <!-- ============================================================
-           TAB 4: SIMPAN
+           TAB 4: SIMPAN (Khusus Facebook)
            ============================================================ -->
       <div class="tab-pane" id="tab-simpan">
         <div class="ui-card">
           <div class="section-head">
-            <h2>Unduh Gambar Poster PNG</h2>
-            <span>Pilih ukuran platform</span>
+            <h2>Unduh Gambar Poster Facebook</h2>
+            <span>Format PNG tajam</span>
           </div>
           <div class="quick-grid">
-            <button type="button" class="qa-card" data-export-platform="tiktok" data-size="tiktok" data-w="1080" data-h="1920" data-label="TikTok & Story • 1080×1920">
-              <div class="qa-card-top">
-                <div class="qa-icon-badge blue-1">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-                </div>
-                <span class="qa-dim-pill">1080×1920</span>
-              </div>
-              <div class="qa-card-bottom">
-                <div class="qa-card-text">
-                  <strong>TikTok / Story</strong>
-                  <span>Generate & simpan PNG</span>
-                </div>
-                <span class="qa-arrow">›</span>
-              </div>
-            </button>
-
-            <button type="button" class="qa-card active-platform" data-export-platform="ig" data-size="ig" data-w="1080" data-h="1350" data-label="IG & Facebook • 1080×1350">
+            <button type="button" class="qa-card active-platform" data-export-platform="fb-post" data-size="fb-post" data-w="1080" data-h="1350" data-label="Facebook Post • 1080×1350">
               <div class="qa-card-top">
                 <div class="qa-icon-badge blue-2">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
@@ -1482,40 +1514,24 @@
               </div>
               <div class="qa-card-bottom">
                 <div class="qa-card-text">
-                  <strong>IG & Facebook</strong>
-                  <span>Generate & simpan PNG</span>
+                  <strong>Facebook Post</strong>
+                  <span>Ukuran feed utama (4:5)</span>
                 </div>
                 <span class="qa-arrow">›</span>
               </div>
             </button>
 
-            <button type="button" class="qa-card" data-export-platform="x" data-size="x" data-w="1600" data-h="900" data-label="X & Threads • 1600×900">
+            <button type="button" class="qa-card" data-export-platform="fb-story" data-size="fb-story" data-w="1080" data-h="1920" data-label="Facebook Story • 1080×1920">
               <div class="qa-card-top">
-                <div class="qa-icon-badge blue-3">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="10" y1="5" x2="10" y2="19"/></svg>
+                <div class="qa-icon-badge blue-1">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
                 </div>
-                <span class="qa-dim-pill">1600×900</span>
+                <span class="qa-dim-pill">1080×1920</span>
               </div>
               <div class="qa-card-bottom">
                 <div class="qa-card-text">
-                  <strong>X & Threads</strong>
-                  <span>Generate & simpan PNG</span>
-                </div>
-                <span class="qa-arrow">›</span>
-              </div>
-            </button>
-
-            <button type="button" class="qa-card" data-export-platform="pinterest" data-size="ig" data-w="1080" data-h="1350" data-label="Pinterest Pin • 1080×1350">
-              <div class="qa-card-top">
-                <div class="qa-icon-badge blue-4">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-                </div>
-                <span class="qa-dim-pill">1080×1350</span>
-              </div>
-              <div class="qa-card-bottom">
-                <div class="qa-card-text">
-                  <strong>Pinterest Pin</strong>
-                  <span>Generate & simpan PNG</span>
+                  <strong>Facebook Story</strong>
+                  <span>Ukuran vertikal penuh (9:16)</span>
                 </div>
                 <span class="qa-arrow">›</span>
               </div>
@@ -1525,69 +1541,37 @@
 
         <div class="ui-card">
           <div class="section-head">
-            <h2>Salin Cepat Teks & Caption</h2>
+            <h2>Salin Teks Facebook</h2>
             <span>Sekali ketuk langsung tersalin</span>
           </div>
           <div class="quick-grid">
-            <button type="button" class="qa-card" data-quick-copy="pin-title">
-              <div class="qa-card-top">
-                <div class="qa-icon-badge blue-4">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
-                </div>
-                <span class="qa-dim-pill">Pinterest</span>
-              </div>
-              <div class="qa-card-bottom">
-                <div class="qa-card-text">
-                  <strong>Judul Pin</strong>
-                  <span>Tanpa kode edisi</span>
-                </div>
-                <span class="qa-arrow">›</span>
-              </div>
-            </button>
-
-            <button type="button" class="qa-card" data-quick-copy="pin-desc">
-              <div class="qa-card-top">
-                <div class="qa-icon-badge blue-2">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-                </div>
-                <span class="qa-dim-pill">Pinterest</span>
-              </div>
-              <div class="qa-card-bottom">
-                <div class="qa-card-text">
-                  <strong>Deskripsi Pin</strong>
-                  <span>Hook + CTA + Tagar</span>
-                </div>
-                <span class="qa-arrow">›</span>
-              </div>
-            </button>
-
-            <button type="button" class="qa-card" data-quick-copy="ig-long">
+            <button type="button" class="qa-card" data-quick-copy="fb-caption">
               <div class="qa-card-top">
                 <div class="qa-icon-badge blue-1">
                   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                 </div>
-                <span class="qa-dim-pill">IG & FB</span>
+                <span class="qa-dim-pill">Lengkap</span>
               </div>
               <div class="qa-card-bottom">
                 <div class="qa-card-text">
-                  <strong>Caption Panjang</strong>
-                  <span>Rapi berjarak</span>
+                  <strong>Caption Facebook</strong>
+                  <span>Deskripsi, harga &amp; link</span>
                 </div>
                 <span class="qa-arrow">›</span>
               </div>
             </button>
 
-            <button type="button" class="qa-card" data-quick-copy="x-short">
+            <button type="button" class="qa-card" data-quick-copy="fb-title-price">
               <div class="qa-card-top">
                 <div class="qa-icon-badge blue-3">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
                 </div>
-                <span class="qa-dim-pill">≤ 280</span>
+                <span class="qa-dim-pill">Singkat</span>
               </div>
               <div class="qa-card-bottom">
                 <div class="qa-card-text">
-                  <strong>Caption Pendek</strong>
-                  <span>X & Threads</span>
+                  <strong>Nama &amp; Harga</strong>
+                  <span>Untuk komentar / judul</span>
                 </div>
                 <span class="qa-arrow">›</span>
               </div>
@@ -1611,7 +1595,7 @@
       </button>
       <button type="button" class="nav-item" data-tab="caption">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-        <span>Caption</span>
+        <span>Caption FB</span>
       </button>
       <button type="button" class="nav-item" data-tab="simpan">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -1628,7 +1612,21 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      let currentSize = "ig";
+      // ============================================================
+      // SPLASH SCREEN HANDLING
+      // ============================================================
+      const appSplashScreen = document.getElementById("appSplashScreen");
+      function hideSplash() {
+        if (appSplashScreen && !appSplashScreen.classList.contains("is-hidden")) {
+          appSplashScreen.classList.add("is-hidden");
+        }
+      }
+      setTimeout(hideSplash, 1200);
+      if (appSplashScreen) {
+        appSplashScreen.addEventListener("click", hideSplash);
+      }
+
+      let currentSize = "fb-post";
       let currentWidth = 1080;
       let currentHeight = 1350;
       let uploadedImages = [];
@@ -1642,15 +1640,9 @@
       const sharedPreviewShell = document.getElementById("sharedPreviewShell");
       const exportSandbox = document.getElementById("exportSandbox");
       const headerSubText = document.getElementById("headerSubText");
-      const headerEditionChip = document.getElementById("headerEditionChip");
       const toastBanner = document.getElementById("toastBanner");
 
-      const copyLongBtn = document.getElementById("copyLongBtn");
-      const copyShortBtn = document.getElementById("copyShortBtn");
-      const inputPinTitle = document.getElementById("inputPinTitle");
-      const inputPinDesc = document.getElementById("inputPinDesc");
-      const copyPinTitleBtn = document.getElementById("copyPinTitleBtn");
-      const copyPinDescBtn = document.getElementById("copyPinDescBtn");
+      const copyFbBtn = document.getElementById("copyFbBtn");
       const resetTextBtn = document.getElementById("resetTextBtn");
 
       const imageInput = document.getElementById("imageInput");
@@ -1667,7 +1659,6 @@
       const zoomRange = document.getElementById("zoomRange");
       const brightnessRange = document.getElementById("brightnessRange");
 
-      const inputNumber = document.getElementById("inputNumber");
       const inputCategory = document.getElementById("inputCategory");
       const inputTitle = document.getElementById("inputTitle");
       const inputDesc = document.getElementById("inputDesc");
@@ -1679,10 +1670,8 @@
       const inputBrand = document.getElementById("inputBrand");
       const inputShopeeLink = document.getElementById("inputShopeeLink");
 
-      const inputCaptionLong = document.getElementById("inputCaptionLong");
-      const inputCaptionShort = document.getElementById("inputCaptionShort");
-      const longCharCounter = document.getElementById("longCharCounter");
-      const shortCharCounter = document.getElementById("shortCharCounter");
+      const inputCaptionFb = document.getElementById("inputCaptionFb");
+      const fbCharCounter = document.getElementById("fbCharCounter");
 
       const geminiApiKeyInput = document.getElementById("geminiApiKey");
       const generateAiBtn = document.getElementById("generateAiBtn");
@@ -1705,6 +1694,53 @@
           toastBanner.classList.remove("show");
         }, 2300);
       }
+
+      // ============================================================
+      // PEMBULATAN HARGA OTOMATIS KE KELIPATAN 1.000 TERDEKAT
+      // Patokan 500: < 500 turun (Rp55.499 -> Rp55.000), >= 500 naik (Rp55.573 -> Rp56.000)
+      // ============================================================
+      function formatRupiahNumber(num) {
+        return "Rp" + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      }
+
+      function roundPriceText(raw) {
+        if (!raw || !raw.trim()) return "";
+        let text = raw.trim();
+        const hasMulai = /^mulai\b/i.test(text);
+        text = text.replace(/^mulai\b\s*/i, "");
+
+        const replaced = text.replace(/(?:rp\.?\s*)?(\d{1,3}(?:[.,]\d{3})+|\d+)/gi, (match, numStr) => {
+          const cleanDigits = numStr.replace(/[.,]/g, "");
+          const val = parseInt(cleanDigits, 10);
+          if (isNaN(val)) return match;
+          if (val >= 500) {
+            const rounded = Math.round(val / 1000) * 1000;
+            return formatRupiahNumber(rounded);
+          }
+          return formatRupiahNumber(val);
+        });
+
+        return hasMulai ? `Mulai ${replaced}` : replaced;
+      }
+
+      function roundPricesInsideCaption(captionText) {
+        if (!captionText) return "";
+        return captionText.replace(/rp\.?\s*(\d{1,3}(?:[.,]\d{3})+|\d{4,})/gi, (match, numStr) => {
+          const cleanDigits = numStr.replace(/[.,]/g, "");
+          const val = parseInt(cleanDigits, 10);
+          if (isNaN(val) || val < 500) return match;
+          const rounded = Math.round(val / 1000) * 1000;
+          return formatRupiahNumber(rounded);
+        });
+      }
+
+      // Bulatkan otomatis saat user selesai mengetik di kolom harga
+      inputPrice.addEventListener("change", () => {
+        if (inputPrice.value.trim()) {
+          inputPrice.value = roundPriceText(inputPrice.value);
+          renderPoster();
+        }
+      });
 
       // ============================================================
       // BOTTOM NAVIGATION (Pill Highlight)
@@ -1734,7 +1770,7 @@
       });
 
       // ============================================================
-      // PLATFORM LAYOUT SWITCHER & AUTO-GENERATE PNG
+      // FACEBOOK LAYOUT SWITCHER & AUTO-GENERATE PNG
       // ============================================================
       function applyPlatformLayout(size, width, height, label, platformTag) {
         currentSize = size;
@@ -1774,7 +1810,7 @@
 
         const matchingCards = document.querySelectorAll(`.qa-card[data-export-platform="${platformKey}"]`);
         matchingCards.forEach(c => c.classList.add("is-busy"));
-        showToast(`⏳ Menyiapkan poster ${platformKey.toUpperCase()} (${width}×${height})...`);
+        showToast(`⏳ Menyiapkan poster Facebook (${width}×${height})...`);
 
         try {
           const exportCard = document.createElement("div");
@@ -1797,19 +1833,18 @@
 
           exportSandbox.innerHTML = "";
 
-          const cleanTitle = (inputTitle.value || "produk")
+          const cleanTitle = (inputTitle.value || "produk-fb")
             .toLowerCase()
             .replace(/[^a-z0-9]+/g, "-")
             .replace(/(^-|-$)/g, "");
-          const edCode = inputNumber.value.replace(/[^a-zA-Z0-9]/g, "") || "001";
-          const fileName = `${edCode}-${platformKey}-${cleanTitle}-${width}x${height}.png`;
+          const fileName = `${platformKey}-${cleanTitle}-${width}x${height}.png`;
 
           const link = document.createElement("a");
           link.download = fileName;
           link.href = canvas.toDataURL("image/png");
           link.click();
 
-          showToast(`✅ Poster ${platformKey.toUpperCase()} (${width}×${height}) terunduh!`);
+          showToast(`✅ Poster Facebook (${width}×${height}) terunduh!`);
         } catch (err) {
           alert("Gagal menyimpan gambar: " + err.message);
         } finally {
@@ -1833,7 +1868,6 @@
       // RESET TEXT TO CLEAN EMPTY TEMPLATE (Keeps CEKDULU.CHECKOUT)
       // ============================================================
       resetTextBtn.addEventListener("click", () => {
-        inputNumber.value = "";
         inputCategory.value = "";
         inputTitle.value = "";
         inputDesc.value = "";
@@ -1844,10 +1878,7 @@
         inputCta.value = "";
         if (!inputBrand.value.trim()) inputBrand.value = "CEKDULU.CHECKOUT";
 
-        inputPinTitle.value = "";
-        inputPinDesc.value = "";
-        inputCaptionLong.value = "";
-        inputCaptionShort.value = "";
+        inputCaptionFb.value = "";
 
         hasGeneratedForCurrentProduct = false;
         setTextLock(false);
@@ -1858,22 +1889,8 @@
       });
 
       // ============================================================
-      // TEXT HELPERS & COPYWRITING
+      // TEXT HELPERS & FACEBOOK COPYWRITING
       // ============================================================
-      function extractCleanEditionNum() {
-        const raw = (inputNumber.value || "").trim();
-        const digits = raw.replace(/^no\.?\s*/i, "").trim();
-        return digits || "001";
-      }
-
-      function stripEditionCodeFromTitle(title) {
-        return String(title || "")
-          .replace(/\(?\b(?:no\.?|kode|edisi)\s*#?\d+[a-z0-9]*\)?/gi, "")
-          .replace(/^[\s\-–:|]+|[\s\-–:|]+$/g, "")
-          .replace(/\s{2,}/g, " ")
-          .trim();
-      }
-
       function normalizeCaptionSpacing(rawText) {
         if (!rawText) return "";
         let text = String(rawText)
@@ -1903,42 +1920,25 @@
       }
 
       function updateCharCounters() {
-        const longLen = inputCaptionLong.value.length;
-        longCharCounter.textContent = `${longLen} karakter`;
-
-        if (inputCaptionShort.value.length > 280) {
-          inputCaptionShort.value = inputCaptionShort.value.slice(0, 280);
-        }
-        const shortLen = inputCaptionShort.value.length;
-        shortCharCounter.textContent = `${shortLen} / 280`;
-        shortCharCounter.classList.toggle("over", shortLen >= 275);
+        fbCharCounter.textContent = `${inputCaptionFb.value.length} karakter`;
       }
 
-      inputCaptionLong.addEventListener("input", updateCharCounters);
-      inputCaptionShort.addEventListener("input", updateCharCounters);
+      inputCaptionFb.addEventListener("input", updateCharCounters);
 
       function syncLinksToCaptions() {
         const link = inputShopeeLink.value.trim();
         if (!link) return;
 
-        let longText = inputCaptionLong.value;
-        if (longText) {
-          if (/^Link:\s*.*/m.test(longText)) {
-            longText = longText.replace(/^Link:\s*.*/m, `Link: ${link}`);
-          } else if (/Cek nomor \S+ di bio.*/m.test(longText)) {
-            longText = longText.replace(/Cek nomor \S+ di bio.*/m, `Link langsung: ${link}`);
-          } else if (/Cek produknya di bio.*/m.test(longText)) {
-            longText = longText.replace(/Cek produknya di bio.*/m, `Link langsung: ${link}`);
+        let fbText = inputCaptionFb.value;
+        if (fbText) {
+          if (/^Link(?:\s+Shopee)?:\s*.*/im.test(fbText)) {
+            fbText = fbText.replace(/^Link(?:\s+Shopee)?:\s*.*/im, `Link Shopee: ${link}`);
+          } else if (/Cek produknya di kolom komentar.*/im.test(fbText)) {
+            fbText = fbText.replace(/Cek produknya di kolom komentar.*/im, `Link Shopee: ${link}`);
+          } else if (!fbText.includes(link)) {
+            fbText = `${fbText}\n\nLink Shopee: ${link}`;
           }
-          inputCaptionLong.value = longText;
-        }
-
-        if (inputCaptionShort.value.trim() && !inputCaptionShort.value.includes(link)) {
-          const baseShort = inputCaptionShort.value.replace(/\s*https?:\/\/\S+/g, "").trim();
-          const candidate = `${baseShort}\n\n${link}`;
-          if (candidate.length <= 280) {
-            inputCaptionShort.value = candidate;
-          }
+          inputCaptionFb.value = fbText;
         }
         updateCharCounters();
       }
@@ -1960,7 +1960,7 @@
         setTextLock(!isTextLocked);
         showStatus(
           isTextLocked
-            ? "🔒 Teks dikunci! Ganti ukuran platform tidak akan mengubah teks."
+            ? "🔒 Teks dikunci! Ganti ukuran FB Post / Story tidak akan mengubah teks."
             : "🔓 Kunci dibuka. Kamu bisa generate ulang teks baru.",
           isTextLocked ? "warn" : "info"
         );
@@ -2034,7 +2034,7 @@
       function updateSsUi() {
         const count = screenshotImages.length;
         if (count === 0) {
-          ssInfoText.textContent = "Disarankan agar judul & harga akurat";
+          ssInfoText.textContent = "Harga otomatis dibulatkan ke ribuan terdekat";
           ssInfoText.style.color = "#64748b";
           clearSsBtn.style.display = "none";
         } else {
@@ -2046,10 +2046,6 @@
 
       function buildCardInnerHtml() {
         const brand = inputBrand.value.trim() || "CEKDULU.CHECKOUT";
-
-        const rawNum = inputNumber.value.trim();
-        const isNumEmpty = !rawNum;
-        const num = rawNum || "No. ---";
 
         const rawCategory = inputCategory.value.trim();
         const isCatEmpty = !rawCategory;
@@ -2074,8 +2070,9 @@
         const isTagsEmpty = !rawTags;
         const tagsRaw = rawTags || "#tagar #produk";
 
-        const rawPrice = inputPrice.value.trim();
-        const isPriceEmpty = !rawPrice;
+        // Selalu bulatkan harga saat dirender ke poster
+        const roundedPrice = roundPriceText(inputPrice.value);
+        const isPriceEmpty = !roundedPrice;
 
         const rawCta = inputCta.value.trim();
         const isCtaEmpty = !rawCta;
@@ -2083,13 +2080,11 @@
 
         const imageHtml = buildImageCollageHtml();
 
-        headerEditionChip.textContent = num;
-
         let priceTopLabel = "";
-        let priceMainVal = rawPrice || "Rp ---";
-        if (!isPriceEmpty && rawPrice.toLowerCase().startsWith("mulai ")) {
+        let priceMainVal = roundedPrice || "Rp ---";
+        if (!isPriceEmpty && roundedPrice.toLowerCase().startsWith("mulai ")) {
           priceTopLabel = "Mulai";
-          priceMainVal = rawPrice.substring(6).trim();
+          priceMainVal = roundedPrice.substring(6).trim();
         }
 
         const specsHtml = isBulletsEmpty
@@ -2129,32 +2124,10 @@
           </div>
         `;
 
-        if (currentSize === "x") {
-          return `
-            ${photoBlockHtml}
-            <div class="hc-body">
-              <div class="hc-masthead">
-                <span class="hc-brand-tag"><i class="hc-brand-dot"></i>${escapeHtml(brand)}</span>
-                <span class="hc-issue-pill ${isNumEmpty ? "is-empty" : ""}">${escapeHtml(num)}</span>
-              </div>
-              <div class="hc-main-copy">
-                <div class="hc-cat-row">
-                  <span class="hc-cat-pill ${isCatEmpty ? "is-empty" : ""}">${escapeHtml(category)}</span>
-                  <span class="hc-tags-inline ${isTagsEmpty ? "is-empty" : ""}">${escapeHtml(tagsRaw)}</span>
-                </div>
-                <div class="hc-title ${isTitleEmpty ? "is-empty" : ""}">${escapeHtml(title)}</div>
-                <div class="hc-desc ${isDescEmpty ? "is-empty" : ""}">${escapeHtml(desc)}</div>
-                <div class="hc-specs">${specsHtml}</div>
-              </div>
-              ${footerHtml}
-            </div>
-          `;
-        }
-
         return `
           <div class="hc-masthead">
             <span class="hc-brand-tag"><i class="hc-brand-dot"></i>${escapeHtml(brand)}</span>
-            <span class="hc-issue-pill ${isNumEmpty ? "is-empty" : ""}">${escapeHtml(num)}</span>
+            <span class="hc-curated-pill">KURASI PRODUK</span>
           </div>
           ${photoBlockHtml}
           <div class="hc-body">
@@ -2186,7 +2159,7 @@
       }
 
       [
-        zoomRange, brightnessRange, inputNumber, inputCategory,
+        zoomRange, brightnessRange, inputCategory,
         inputTitle, inputDesc, inputBullets, inputStickyNote, inputTags, inputPrice, inputCta, inputBrand
       ].forEach(el => el.addEventListener("input", renderPoster));
 
@@ -2247,14 +2220,6 @@
         }
       });
 
-      function fitWithin280(text) {
-        const clean = normalizeCaptionSpacing(text);
-        if (clean.length <= 280) return clean;
-        const sliced = clean.slice(0, 277);
-        const lastSpace = sliced.lastIndexOf(" ");
-        return (lastSpace > 180 ? sliced.slice(0, lastSpace) : sliced) + "...";
-      }
-
       async function generateWithGemini(isManualClick = true) {
         if (isTextLocked && !isManualClick) return;
         if (isTextLocked && isManualClick) {
@@ -2278,43 +2243,40 @@
 
         try {
           const userShopeeLink = inputShopeeLink.value.trim();
-          const editionNumber = extractCleanEditionNum();
 
-          const promptText = `Kamu adalah konten kreator & kurator belanja manusia asli untuk akun Indonesia "cekdulu.checkout" (slogan: "Murah itu wajib, bagus itu harus").
-Nomor edisi produk ini di katalog adalah: **${editionNumber}**.
+          const promptText = `Kamu adalah konten kreator & kurator belanja manusia asli untuk halaman Facebook Indonesia "cekdulu.checkout" (slogan: "Murah itu wajib, bagus itu harus").
 
 TUGAS UTAMA:
-Baca semua gambar yang dilampirkan. Jika ada screenshot halaman Shopee, WAJIB ikuti judul asli, spesifikasi, dan harga pada screenshot tersebut. Sarikan menjadi teks poster, **PAKET KHUSUS PINTEREST (Judul & Deskripsi terpisah)**, serta **Caption IG/FB dan X/Threads**.
+Baca semua gambar yang dilampirkan (foto produk & screenshot halaman Shopee). Ekstrak informasi penting produk untuk membuat **Poster Facebook** dan **Caption Khusus Facebook** yang siap posting.
 
-ATURAN WAJIB GAYA BAHASA (ANTI-KAKU & ANTI-AI):
-1. HOOK 3 DETIK BIKIN STOP SCROLL: Kalimat pertama wajib langsung menohok masalah nyata yang bikin orang mikir "lah iya bener juga!" atau kaget lihat harga vs kualitasnya.
-2. DILARANG KERAS BAHASA ROBOT / AI: Haram hukumnya memakai kata-kata klise AI seperti: "solusi tepat", "solusi praktis", "hadir untuk", "tingkatkan kualitas", "revolusioner", "nikmati kemudahan", "didesain khusus", "sempurna untuk", "wajib punya", "tidak hanya itu", "dengan demikian". Tulis seperti lagi cerita jujur ke teman lewat chat WA.
-3. WAJIB ADA CTA NOMOR ${editionNumber} SETELAH HOOK: Tepat di paragraf kedua setelah hook pembuka, wajib arahkan pembaca ke nomor edisi produk, contoh: "Yang mau cek barangnya langsung klik link di bio, cari nomor ${editionNumber} ya!" atau "Cek nomor ${editionNumber} di katalog bio!".
-4. JARAK ANTARPARAGRAF RAPI (TIDAK DEMPET): Pisahkan setiap bagian dengan baris kosong ganda (\\n\\n).
-
-FORMAT OUTPUT YANG WAJIB DIHASILKAN:
-1. **pinterest_judul**: Judul Pin SEO-friendly untuk Pinterest (maksimal 80 karakter). **DILARANG KERAS** memasukkan kode edisi, "No. ${editionNumber}", atau angka kode produk di judul! Hanya judul nama & manfaat produk yang bikin orang ingin klik.
-2. **pinterest_deskripsi**: Deskripsi khusus Pinterest yang rapi berjarak \\n\\n, berisi:
-   - Paragraf 1: Hook 3 detik nampol & relatable
-   - Paragraf 2: CTA ke nomor edisi ("Yang mau cek barangnya langsung klik link di bio, cari nomor ${editionNumber} ya!")
-   - Paragraf 3: Penjelasan singkat bahan, ukuran, & manfaat nyata produk (2-3 kalimat santai)
-   - Paragraf 4: 5-7 tagar relevan digabung rapi di bagian bawah
-3. **caption_panjang**: Caption lengkap untuk Instagram & Facebook (Hook 3 detik + CTA nomor ${editionNumber} + cerita review jujur + poin keunggulan dengan • + harga & link + hashtag).
-4. **caption_pendek**: Caption punchy khusus X & Threads WAJIB di bawah 245 karakter (Hook + CTA nomor ${editionNumber} + manfaat & harga + 2 tagar).
+ATURAN WAJIB:
+1. **TANPA NOMOR KATALOG / KODE EDISI:** DILARANG KERAS mencantumkan nomor katalog, nomor edisi (seperti "No. 001", "kode 12", "cek nomor di bio"). Gunakan **MURNI NAMA PRODUK** saja!
+2. **PEMBULATAN HARGA KE RIBUAN TERDEKAT (PATOKAN 500):**
+   - Jika membaca harga di screenshot Shopee, WAJIB bulatkan ke kelipatan Rp1.000 terdekat berdasarkan angka ratusan (500):
+     * Ratusan < 500 dibulatkan ke bawah (contoh: Rp55.499 -> Rp55.000, Rp14.200 -> Rp14.000).
+     * Ratusan >= 500 dibulatkan ke atas (contoh: Rp55.573 -> Rp56.000, Rp29.500 -> Rp30.000).
+   - Gunakan format titik Indonesia tanpa spasi setelah Rp (contoh: "Rp56.000" atau "Mulai Rp56.000").
+3. **GAYA BAHASA MANUSIA (ANTI-KAKU & ANTI-AI):**
+   - Tulis seperti cerita jujur ke teman di Facebook.
+   - HARAM memakai kata-kata klise AI seperti: "solusi tepat", "solusi praktis", "hadir untuk", "tingkatkan kualitas", "revolusioner", "nikmati kemudahan", "didesain khusus", "sempurna untuk", "wajib punya", "tidak hanya itu", "dengan demikian".
+4. **STRUKTUR CAPTION KHUSUS FACEBOOK (caption_facebook):**
+   - Pisahkan tiap bagian dengan baris kosong ganda (\\n\\n) agar enak dibaca di Facebook mobile.
+   - Paragraf 1: **Hook 3 detik** yang relatable dengan masalah sehari-hari.
+   - Paragraf 2: **Nama produk** secara jelas + penjelasan singkat kegunaan & pengalaman pakainya.
+   - Paragraf 3: **Deskripsi & spesifikasi penting** (bahan, ukuran/kapasitas, fitur utama) dalam 3-4 poin singkat memakai simbol •.
+   - Paragraf 4: **Info Harga bulat** (contoh: "Harganya ramah banget, cuma Rp56.000 aja!") + ajakan cek produk (${userShopeeLink ? `Link Shopee: ${userShopeeLink}` : "Link pembelian sudah aku taruh di kolom komentar ya!"}).
+   - Paragraf 5: 3-5 tagar Facebook relevan.
 
 Keluarkan HANYA JSON murni tanpa markdown:
 {
   "kategori": "Pilih 1: Alat Dapur | Wadah & Rak | Alat Kebersihan | Kamar Mandi | Perlengkapan Rumah | Dekorasi Rumah | Gadget & Elektronik | Pakaian & Outfit",
-  "nama_produk": "Nama produk akurat & konsisten (2-5 kata + ukuran bila ada)",
+  "nama_produk": "Nama produk akurat & jelas tanpa nomor katalog (2-6 kata + ukuran bila ada)",
   "deskripsi_poster": "1 kalimat hook singkat untuk kartu poster, maksimal 90 karakter, bahasa santai manusia",
   "keunggulan_poster": "Keunggulan 1 | Keunggulan 2 | Keunggulan 3",
   "catatan_stiker": "2-3 kata santai untuk stiker kecil (contoh: udah aku cek!)",
   "tagar_poster": "#tag1 #tag2",
-  "harga": "Mulai RpXX.XXX atau RpXX.XXX atau kosong",
-  "pinterest_judul": "Judul Pin murni tanpa nomor/kode edisi",
-  "pinterest_deskripsi": "Hook 3 detik + CTA nomor ${editionNumber} + detail produk + tagar relevan dengan jarak \\n\\n",
-  "caption_panjang": "Teks lengkap IG & FB berjarak rapi dengan \\n\\n",
-  "caption_pendek": "Teks punchy X & Threads berjarak rapi dengan \\n\\n WAJIB di bawah 245 karakter"
+  "harga": "RpXX.XXX atau Mulai RpXX.XXX (wajib sudah dibulatkan ke kelipatan 1.000)",
+  "caption_facebook": "Caption lengkap khusus Facebook berjarak rapi dengan \\n\\n, murni nama produk tanpa nomor katalog, dan harga sudah dibulatkan"
 }`;
 
           const combinedImages = [...screenshotImages, ...uploadedImages].slice(0, 5);
@@ -2326,15 +2288,16 @@ Keluarkan HANYA JSON murni tanpa markdown:
           }));
 
           const modelsToTry = [
-            "gemini-3.8-flash",
-            "gemini-3.5-flash-lite"
+            "gemini-2.5-flash",
+            "gemini-2.5-flash-lite",
+            "gemini-2.0-flash"
           ];
 
           let response = null;
           let lastErrorMsg = "";
 
           for (const modelName of modelsToTry) {
-            showStatus(`⏳ Meracik poster & caption No. ${editionNumber} (${modelName})...`, "info");
+            showStatus(`⏳ Meracik poster & caption Facebook (${modelName})...`, "info");
             response = await fetch(
               `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`,
               {
@@ -2370,29 +2333,21 @@ Keluarkan HANYA JSON murni tanpa markdown:
           const cleanText = rawText.replace(/```json|```/g, "").trim();
           const parsed = JSON.parse(cleanText);
 
-          if (!inputNumber.value.trim()) inputNumber.value = `No. ${editionNumber}`;
           if (parsed.kategori) inputCategory.value = parsed.kategori;
-          if (parsed.nama_produk) inputTitle.value = parsed.nama_produk;
-          if (parsed.deskripsi_poster) inputDesc.value = parsed.deskripsi_poster;
-          if (parsed.keunggulan_poster) inputBullets.value = parsed.keunggulan_poster;
-          if (parsed.catatan_stiker) inputStickyNote.value = parsed.catatan_stiker;
-          if (parsed.tagar_poster) inputTags.value = parsed.tagar_poster;
-          if (parsed.harga && parsed.harga.trim() !== "") inputPrice.value = parsed.harga.trim();
+          if (parsed.nama_produk) inputTitle.value = parsed.nama_produk.trim();
+          if (parsed.deskripsi_poster) inputDesc.value = parsed.deskripsi_poster.trim();
+          if (parsed.keunggulan_poster) inputBullets.value = parsed.keunggulan_poster.trim();
+          if (parsed.catatan_stiker) inputStickyNote.value = parsed.catatan_stiker.trim();
+          if (parsed.tagar_poster) inputTags.value = parsed.tagar_poster.trim();
+          if (parsed.harga && parsed.harga.trim() !== "") {
+            inputPrice.value = roundPriceText(parsed.harga);
+          }
           if (!inputCta.value.trim()) inputCta.value = "Cek di Shopee →";
           if (!inputBrand.value.trim()) inputBrand.value = "CEKDULU.CHECKOUT";
 
-          if (parsed.pinterest_judul) {
-            inputPinTitle.value = stripEditionCodeFromTitle(parsed.pinterest_judul);
-          }
-          if (parsed.pinterest_deskripsi) {
-            inputPinDesc.value = normalizeCaptionSpacing(parsed.pinterest_deskripsi);
-          }
-
-          if (parsed.caption_panjang) {
-            inputCaptionLong.value = normalizeCaptionSpacing(parsed.caption_panjang);
-          }
-          if (parsed.caption_pendek) {
-            inputCaptionShort.value = fitWithin280(parsed.caption_pendek);
+          if (parsed.caption_facebook) {
+            const spaced = normalizeCaptionSpacing(parsed.caption_facebook);
+            inputCaptionFb.value = roundPricesInsideCaption(spaced);
           }
 
           syncLinksToCaptions();
@@ -2400,8 +2355,8 @@ Keluarkan HANYA JSON murni tanpa markdown:
           hasGeneratedForCurrentProduct = true;
           setTextLock(true);
           renderPoster();
-          showStatus(`✅ Siap! Poster & semua caption No. ${editionNumber} berhasil diracik.`, "success");
-          showToast("✅ Poster & caption siap!");
+          showStatus(`✅ Siap! Poster & caption Facebook "${inputTitle.value}" berhasil diracik.`, "success");
+          showToast("✅ Poster & caption FB siap!");
         } catch (err) {
           console.error(err);
           showStatus(`❌ Gagal generate: ${err.message}`, "danger");
@@ -2431,28 +2386,31 @@ Keluarkan HANYA JSON murni tanpa markdown:
       }
 
       // ============================================================
-      // COPY ACTIONS
+      // COPY ACTIONS (Khusus Facebook)
       // ============================================================
       async function copyTextAction(type) {
         let textToCopy = "";
         let successMsg = "";
 
-        if (type === "pin-title") {
-          textToCopy = stripEditionCodeFromTitle(inputPinTitle.value);
-          successMsg = "✅ Judul Pinterest tersalin!";
-        } else if (type === "pin-desc") {
-          textToCopy = inputPinDesc.value.trim();
-          successMsg = "✅ Deskripsi Pinterest tersalin!";
-        } else if (type === "ig-long") {
-          textToCopy = inputCaptionLong.value.trim();
-          successMsg = "✅ Caption IG / FB tersalin!";
-        } else if (type === "x-short") {
-          textToCopy = inputCaptionShort.value.trim() ? fitWithin280(inputCaptionShort.value) : "";
-          successMsg = `✅ Caption X (${textToCopy.length}/280) tersalin!`;
+        if (type === "fb-caption") {
+          textToCopy = inputCaptionFb.value.trim();
+          successMsg = "✅ Caption Facebook tersalin!";
+        } else if (type === "fb-title-price") {
+          const title = inputTitle.value.trim();
+          const price = roundPriceText(inputPrice.value);
+          const link = inputShopeeLink.value.trim();
+          if (title || price) {
+            textToCopy = [
+              title,
+              price ? `Harga: ${price}` : "",
+              link ? `Link Shopee: ${link}` : ""
+            ].filter(Boolean).join("\n");
+          }
+          successMsg = "✅ Nama & harga produk tersalin!";
         }
 
         if (!textToCopy) {
-          showToast("⚠️ Teks masih kosong. Klik Racik Poster dulu!");
+          showToast("⚠️ Teks masih kosong. Klik Racik Poster & Caption FB dulu!");
           return;
         }
         try {
@@ -2463,10 +2421,7 @@ Keluarkan HANYA JSON murni tanpa markdown:
         }
       }
 
-      copyPinTitleBtn.addEventListener("click", () => copyTextAction("pin-title"));
-      copyPinDescBtn.addEventListener("click", () => copyTextAction("pin-desc"));
-      copyLongBtn.addEventListener("click", () => copyTextAction("ig-long"));
-      copyShortBtn.addEventListener("click", () => copyTextAction("x-short"));
+      copyFbBtn.addEventListener("click", () => copyTextAction("fb-caption"));
 
       document.querySelectorAll(".qa-card[data-quick-copy]").forEach(card => {
         card.addEventListener("click", () => copyTextAction(card.dataset.quickCopy));
