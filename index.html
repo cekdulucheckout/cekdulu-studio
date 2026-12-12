@@ -233,6 +233,99 @@
     }
 
     /* ============================================================
+       POP-FORWARD LOGO-ONLY SWIPE CAROUSEL ("TIMBUL GESER / TIMBUL KE DEPAN")
+       ============================================================ */
+    .logo-pop-carousel-wrap {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafd 100%);
+      border: 1px solid var(--border-blue);
+    }
+    .logo-pop-carousel-wrap::before,
+    .logo-pop-carousel-wrap::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 34px;
+      z-index: 6;
+      pointer-events: none;
+    }
+    .logo-pop-carousel-wrap::before {
+      left: 0;
+      background: linear-gradient(90deg, rgba(244, 247, 252, 0.94), rgba(244, 247, 252, 0));
+    }
+    .logo-pop-carousel-wrap::after {
+      right: 0;
+      background: linear-gradient(270deg, rgba(244, 247, 252, 0.94), rgba(244, 247, 252, 0));
+    }
+
+    .logo-pop-track {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 13px calc(50% - 27px);
+      user-select: none;
+    }
+    .logo-pop-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .logo-pop-item {
+      flex: 0 0 54px;
+      width: 54px;
+      height: 54px;
+      scroll-snap-align: center;
+      border-radius: 16px;
+      border: 1.5px solid #dbeafe;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      will-change: transform, opacity;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    .logo-pop-item svg {
+      width: 30px;
+      height: 30px;
+      display: block;
+      pointer-events: none;
+    }
+    .logo-pop-item.is-center {
+      border: 2px solid var(--blue-primary);
+      background: #ffffff;
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.26), 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+
+    /* Compact variant for Preview Card top bar */
+    .logo-pop-carousel-wrap.is-compact {
+      border-radius: 15px;
+    }
+    .logo-pop-carousel-wrap.is-compact .logo-pop-track {
+      gap: 12px;
+      padding: 10px calc(50% - 23px);
+    }
+    .logo-pop-carousel-wrap.is-compact .logo-pop-item {
+      flex: 0 0 46px;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+    }
+    .logo-pop-carousel-wrap.is-compact .logo-pop-item svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    /* ============================================================
        SHARED LIVE PREVIEW CARD (Swipeable Across All Platforms)
        ============================================================ */
     .preview-card-shell {
@@ -253,7 +346,6 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
     }
     .preview-label {
       display: flex;
@@ -276,38 +368,8 @@
       color: var(--blue-primary);
       background: var(--blue-tint);
       border: 1px solid var(--border-blue);
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
-    }
-    .size-pill-switcher {
-      display: flex;
-      background: var(--bg-app);
-      padding: 3px;
-      border-radius: 10px;
-      border: 1px solid var(--border-light);
-      gap: 2px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .size-pill-switcher::-webkit-scrollbar {
-      display: none;
-    }
-    .mini-size-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 5px 8px;
-      border-radius: 7px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.18s;
-    }
-    .mini-size-btn.active {
-      background: var(--surface);
-      color: var(--blue-primary);
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
     }
 
     .preview-stage {
@@ -812,41 +874,6 @@
     /* ============================================================
        SWIPE NAVIGATION DECK PER PLATFORM
        ============================================================ */
-    .platform-nav-strip {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding: 4px;
-      background: var(--bg-app);
-      border: 1px solid var(--border-light);
-      border-radius: 14px;
-      scrollbar-width: none;
-    }
-    .platform-nav-strip::-webkit-scrollbar {
-      display: none;
-    }
-    .plat-pill {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 8px 12px;
-      border-radius: 10px;
-      cursor: pointer;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      flex-shrink: 0;
-      transition: all 0.2s ease;
-    }
-    .plat-pill.active {
-      background: linear-gradient(135deg, #1e3a8a, #2563eb);
-      color: #ffffff;
-      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
-    }
-
     .swipe-controls-bar {
       display: flex;
       align-items: center;
@@ -893,7 +920,7 @@
     .swipe-status-label {
       font-size: 11px;
       font-weight: 700;
-      color: var(--text-muted);
+      color: var(--blue-primary);
     }
 
     .platform-swipe-track {
@@ -936,18 +963,22 @@
     .slide-title-group {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
     }
-    .slide-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, #1e3a8a, #2563eb);
-      color: #ffffff;
+    .slide-logo-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+    }
+    .slide-logo-box svg {
+      width: 24px;
+      height: 24px;
     }
     .slide-title-group h3 {
       font-size: 14.5px;
@@ -1026,7 +1057,7 @@
     }
 
     /* ============================================================
-       QUICK ACCESS / SIMPAN PLATFORM GRID
+       QUICK ACCESS / SIMPAN PLATFORM GRID (WITH VECTOR LOGOS)
        ============================================================ */
     .quick-grid {
       display: grid;
@@ -1071,20 +1102,22 @@
       justify-content: space-between;
       align-items: flex-start;
     }
-    .qa-icon-badge {
+    .qa-logo-badge {
       width: 38px;
       height: 38px;
       border-radius: 11px;
+      background: #ffffff;
+      border: 1px solid #dbeafe;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #ffffff;
       flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
     }
-    .qa-icon-badge.blue-1 { background: #1d4ed8; }
-    .qa-icon-badge.blue-2 { background: #2563eb; }
-    .qa-icon-badge.blue-3 { background: #0284c7; }
-    .qa-icon-badge.blue-4 { background: #1e40af; }
+    .qa-logo-badge svg {
+      width: 24px;
+      height: 24px;
+    }
 
     .qa-dim-pill {
       font-size: 10px;
@@ -1123,7 +1156,7 @@
     }
 
     /* ============================================================
-       FORM INPUTS & UPLOAD CONTROLS
+       FORM INPUTS, MODEL SELECTOR & UPLOAD CONTROLS
        ============================================================ */
     .control-group {
       display: flex;
@@ -1161,6 +1194,7 @@
 
     input[type="text"],
     input[type="password"],
+    select,
     textarea {
       width: 100%;
       min-width: 0;
@@ -1175,6 +1209,10 @@
       line-height: 1.55;
       transition: border-color 0.18s, background-color 0.18s;
     }
+    select {
+      font-weight: 600;
+      cursor: pointer;
+    }
     input::placeholder,
     textarea::placeholder {
       color: #94a3b8;
@@ -1186,6 +1224,7 @@
     }
     input[type="text"]:focus,
     input[type="password"]:focus,
+    select:focus,
     textarea:focus {
       background: #ffffff;
       border-color: var(--blue-primary);
@@ -1482,6 +1521,58 @@
 </head>
 <body>
 
+  <!-- Reusable Official Vector Platform Logos -->
+  <svg style="display:none;" aria-hidden="true">
+    <defs>
+      <radialGradient id="igBrandGrad" cx="30%" cy="107%" r="150%">
+        <stop offset="0%" stop-color="#fdf497"/>
+        <stop offset="5%" stop-color="#fdf497"/>
+        <stop offset="45%" stop-color="#fd5949"/>
+        <stop offset="60%" stop-color="#d6249f"/>
+        <stop offset="90%" stop-color="#285AEB"/>
+      </radialGradient>
+    </defs>
+
+    <!-- 1. Facebook Official Vector Logo -->
+    <symbol id="vec-facebook" viewBox="0 0 24 24">
+      <rect width="24" height="24" rx="6" fill="#1877F2"/>
+      <path d="M15.65 12.85L16.12 9.78H13.17V7.79C13.17 6.95 13.58 6.13 14.9 6.13H16.24V3.52C16.24 3.52 15.02 3.31 13.86 3.31C11.43 3.31 9.84 4.78 9.84 7.45V9.78H7.14V12.85H9.84V20.69H13.17V12.85H15.65Z" fill="#FFFFFF"/>
+    </symbol>
+
+    <!-- 2. Instagram Official Vector Logo -->
+    <symbol id="vec-instagram" viewBox="0 0 24 24">
+      <rect width="24" height="24" rx="6" fill="url(#igBrandGrad)"/>
+      <rect x="4.5" y="4.5" width="15" height="15" rx="4.2" fill="none" stroke="#FFFFFF" stroke-width="1.9"/>
+      <circle cx="12" cy="12" r="3.6" fill="none" stroke="#FFFFFF" stroke-width="1.9"/>
+      <circle cx="16.65" cy="7.35" r="1.15" fill="#FFFFFF"/>
+    </symbol>
+
+    <!-- 3. Pinterest Official Vector Logo -->
+    <symbol id="vec-pinterest" viewBox="0 0 24 24">
+      <rect width="24" height="24" rx="6" fill="#E60023"/>
+      <path d="M12.2 4.6C8.05 4.6 5.8 7.38 5.8 10.42C5.8 11.83 6.55 13.59 7.77 14.16C7.95 14.25 8.11 14.16 8.16 13.97C8.2 13.82 8.37 13.13 8.45 12.81C8.48 12.69 8.47 12.6 8.37 12.48C7.96 11.98 7.64 11.07 7.64 10.07C7.64 7.74 9.39 5.99 11.92 5.99C14.12 5.99 15.66 7.33 15.66 9.44C15.66 11.97 14.43 13.72 12.81 13.72C11.87 13.72 11.17 12.95 11.39 12C11.66 10.87 12.18 9.65 12.18 8.83C12.18 8.09 11.79 7.48 10.97 7.48C10.01 7.48 9.24 8.47 9.24 9.79C9.24 10.63 9.52 11.2 9.52 11.2L8.36 16.12C8.06 17.39 8.27 18.92 8.32 19.08C8.35 19.18 8.48 19.21 8.54 19.12C8.64 18.99 9.81 17.44 10.22 15.99L10.91 13.33C11.29 14.05 12.37 14.66 13.52 14.66C16.84 14.66 19.1 11.64 19.1 8.27C19.1 5.45 16.51 4.6 12.2 4.6Z" fill="#FFFFFF"/>
+    </symbol>
+
+    <!-- 4. TikTok Official Vector Logo -->
+    <symbol id="vec-tiktok" viewBox="0 0 24 24">
+      <rect width="24" height="24" rx="6" fill="#0F172A"/>
+      <path d="M16.7 8.4C15.65 7.72 14.95 6.56 14.84 5.25H12.74V14.65C12.74 15.75 11.85 16.64 10.75 16.64C9.65 16.64 8.76 15.75 8.76 14.65C8.76 13.55 9.65 12.66 10.75 12.66C10.95 12.66 11.15 12.69 11.34 12.75V10.55C11.15 10.52 10.95 10.5 10.75 10.5C8.46 10.5 6.6 12.36 6.6 14.65C6.6 16.94 8.46 18.8 10.75 18.8C13.04 18.8 14.9 16.94 14.9 14.65V9.82C15.76 10.45 16.82 10.82 17.96 10.82V8.72C17.5 8.72 17.08 8.6 16.7 8.4Z" fill="#25F4EE" transform="translate(-0.55, -0.45)"/>
+      <path d="M16.7 8.4C15.65 7.72 14.95 6.56 14.84 5.25H12.74V14.65C12.74 15.75 11.85 16.64 10.75 16.64C9.65 16.64 8.76 15.75 8.76 14.65C8.76 13.55 9.65 12.66 10.75 12.66C10.95 12.66 11.15 12.69 11.34 12.75V10.55C11.15 10.52 10.95 10.5 10.75 10.5C8.46 10.5 6.6 12.36 6.6 14.65C6.6 16.94 8.46 18.8 10.75 18.8C13.04 18.8 14.9 16.94 14.9 14.65V9.82C15.76 10.45 16.82 10.82 17.96 10.82V8.72C17.5 8.72 17.08 8.6 16.7 8.4Z" fill="#FE2C55" transform="translate(0.55, 0.45)"/>
+      <path d="M16.7 8.4C15.65 7.72 14.95 6.56 14.84 5.25H12.74V14.65C12.74 15.75 11.85 16.64 10.75 16.64C9.65 16.64 8.76 15.75 8.76 14.65C8.76 13.55 9.65 12.66 10.75 12.66C10.95 12.66 11.15 12.69 11.34 12.75V10.55C11.15 10.52 10.95 10.5 10.75 10.5C8.46 10.5 6.6 12.36 6.6 14.65C6.6 16.94 8.46 18.8 10.75 18.8C13.04 18.8 14.9 16.94 14.9 14.65V9.82C15.76 10.45 16.82 10.82 17.96 10.82V8.72C17.5 8.72 17.08 8.6 16.7 8.4Z" fill="#FFFFFF"/>
+    </symbol>
+
+    <!-- 5. X & Threads Official Vector Logo -->
+    <symbol id="vec-x" viewBox="0 0 24 24">
+      <rect width="24" height="24" rx="6" fill="#0F1419"/>
+      <!-- Official X mark on left -->
+      <path d="M9.65 6.5H11.3L8.22 10.02L11.85 14.8H9.01L6.78 11.89L4.24 14.8H2.58L5.87 11.03L2.4 6.5H5.31L7.32 9.16L9.65 6.5ZM9.07 13.96H9.99L4.76 7.3H3.78L9.07 13.96Z" fill="#FFFFFF" transform="translate(0.4, 1.35) scale(0.95)"/>
+      <!-- Divider -->
+      <line x1="12.5" y1="6.5" x2="12.5" y2="17.5" stroke="#334155" stroke-width="1"/>
+      <!-- Official Threads @ loop mark on right -->
+      <path d="M18.3 11.6C18.2 10.1 17.3 9.2 15.9 9.2C14.6 9.2 13.8 10.1 13.8 11.4C13.8 12.7 14.6 13.5 15.8 13.5C16.7 13.5 17.4 13 17.6 12.3V13.1C17.6 14.2 16.9 14.9 15.7 14.9C14.4 14.9 13.5 14 13.5 12.3C13.5 10.2 14.7 8.7 16.6 8.7C18.5 8.7 19.8 10 19.8 12.1C19.8 14.4 18.3 16.1 15.9 16.1C14.7 16.1 13.7 15.7 13.1 15" fill="none" stroke="#FFFFFF" stroke-width="1.35" stroke-linecap="round" transform="translate(0.7, -0.3)"/>
+    </symbol>
+  </svg>
+
   <!-- Splash Screen Saat Aplikasi Dibuka -->
   <div class="app-splash" id="appSplashScreen" title="Ketuk untuk masuk">
     <div class="splash-card">
@@ -1537,22 +1628,37 @@
     </header>
 
     <main class="main-content">
-      <!-- SHARED LIVE PREVIEW STAGE (Geser Kiri/Kanan untuk Ganti Platform) -->
+      <!-- SHARED LIVE PREVIEW STAGE (Logo-Only Pop-Forward Swipe + Poster Swipe) -->
       <section class="preview-card-shell" id="sharedPreviewShell">
         <div class="preview-top-bar">
           <div class="preview-label">
             <i class="live-dot"></i>
             <span>Pratinjau Poster</span>
-            <span class="swipe-hint-chip">↔ Geser poster</span>
           </div>
-          <div class="size-pill-switcher" id="previewPlatformPills">
-            <button type="button" class="mini-size-btn active" data-plat-idx="0">Facebook</button>
-            <button type="button" class="mini-size-btn" data-plat-idx="1">Instagram</button>
-            <button type="button" class="mini-size-btn" data-plat-idx="2">Pinterest</button>
-            <button type="button" class="mini-size-btn" data-plat-idx="3">TikTok</button>
-            <button type="button" class="mini-size-btn" data-plat-idx="4">X/Threads</button>
+          <span class="swipe-hint-chip" id="previewActiveBadge">Facebook • 1080×1350</span>
+        </div>
+
+        <!-- Navigasi Swipe Logo Timbul Ke Depan (Logo Saja) -->
+        <div class="logo-pop-carousel-wrap is-compact">
+          <div class="logo-pop-track" id="previewLogoTrack" role="tablist" aria-label="Pilih Logo Platform">
+            <button type="button" class="logo-pop-item is-center" data-idx="0" aria-label="Facebook">
+              <svg><use href="#vec-facebook"/></svg>
+            </button>
+            <button type="button" class="logo-pop-item" data-idx="1" aria-label="Instagram">
+              <svg><use href="#vec-instagram"/></svg>
+            </button>
+            <button type="button" class="logo-pop-item" data-idx="2" aria-label="Pinterest">
+              <svg><use href="#vec-pinterest"/></svg>
+            </button>
+            <button type="button" class="logo-pop-item" data-idx="3" aria-label="TikTok">
+              <svg><use href="#vec-tiktok"/></svg>
+            </button>
+            <button type="button" class="logo-pop-item" data-idx="4" aria-label="X dan Threads">
+              <svg><use href="#vec-x"/></svg>
+            </button>
           </div>
         </div>
+
         <div class="preview-stage" id="previewStage">
           <div id="posterCard" class="poster-card size-ig"></div>
         </div>
@@ -1589,6 +1695,16 @@
 
           <input type="password" id="geminiApiKey" placeholder="Tempel Gemini API Key kamu di sini (tersimpan otomatis)" />
 
+          <div class="control-group">
+            <label for="geminiModelSelect">Model Gemini API</label>
+            <select id="geminiModelSelect">
+              <option value="auto" selected>Otomatis (2.0 Flash → 2.5 Flash-Lite → 2.5 Flash)</option>
+              <option value="gemini-2.0-flash">Gemini 2.0 Flash (gemini-2.0-flash)</option>
+              <option value="gemini-2.5-flash-lite">Gemini 2.5 Flash-Lite (gemini-2.5-flash-lite)</option>
+              <option value="gemini-2.5-flash">Gemini 2.5 Flash (gemini-2.5-flash)</option>
+            </select>
+          </div>
+
           <div class="ss-upload-row">
             <input type="file" id="screenshotInput" accept="image/*" multiple style="display: none;" />
             <button type="button" class="btn-blue-soft" id="pickSsBtn">📄 Screenshot Shopee</button>
@@ -1607,7 +1723,7 @@
           <div class="ai-status" id="aiStatus"></div>
         </div>
 
-        <!-- Akses Cepat Swipe Platform -->
+        <!-- Akses Cepat Swipe Platform (Logo Asli) -->
         <div class="ui-card">
           <div class="section-head">
             <h2>3. Buka Swipe Caption Per Platform</h2>
@@ -1616,9 +1732,7 @@
           <div class="quick-grid">
             <button type="button" class="qa-card active-platform" data-jump-plat="0">
               <div class="qa-card-top">
-                <div class="qa-icon-badge blue-1">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
-                </div>
+                <div class="qa-logo-badge"><svg><use href="#vec-facebook"/></svg></div>
                 <span class="qa-dim-pill">Tanpa No. Katalog</span>
               </div>
               <div class="qa-card-bottom">
@@ -1632,9 +1746,7 @@
 
             <button type="button" class="qa-card" data-jump-plat="1">
               <div class="qa-card-top">
-                <div class="qa-icon-badge blue-2">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-                </div>
+                <div class="qa-logo-badge"><svg><use href="#vec-instagram"/></svg></div>
                 <span class="qa-dim-pill">No. Katalog</span>
               </div>
               <div class="qa-card-bottom">
@@ -1648,9 +1760,7 @@
 
             <button type="button" class="qa-card" data-jump-plat="2">
               <div class="qa-card-top">
-                <div class="qa-icon-badge blue-4">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-                </div>
+                <div class="qa-logo-badge"><svg><use href="#vec-pinterest"/></svg></div>
                 <span class="qa-dim-pill">Judul + Deskripsi</span>
               </div>
               <div class="qa-card-bottom">
@@ -1664,15 +1774,13 @@
 
             <button type="button" class="qa-card" data-jump-plat="3">
               <div class="qa-card-top">
-                <div class="qa-icon-badge blue-3">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-                </div>
+                <div class="qa-logo-badge"><svg><use href="#vec-tiktok"/></svg></div>
                 <span class="qa-dim-pill">1080×1920</span>
               </div>
               <div class="qa-card-bottom">
                 <div class="qa-card-text">
                   <strong>TikTok &amp; X</strong>
-                  <span>Geser kartu per platform</span>
+                  <span>Geser logo timbul ke depan</span>
                 </div>
                 <span class="qa-arrow">›</span>
               </div>
@@ -1758,7 +1866,7 @@
       </div>
 
       <!-- ============================================================
-           TAB 3: PLATFORM & CAPTION (NAVIGASI SWIPE PER PLATFORM)
+           TAB 3: PLATFORM & CAPTION (NAVIGASI SWIPE LOGO TIMBUL KE DEPAN)
            ============================================================ -->
       <div class="tab-pane" id="tab-caption">
         <div class="ui-card">
@@ -1771,19 +1879,31 @@
           </div>
         </div>
 
-        <!-- Navigasi Pill & Indikator Swipe -->
+        <!-- Navigasi Swipe Logo Timbul Ke Depan (Logo Saja) -->
         <div class="ui-card" style="padding: 12px;">
           <div class="section-head">
-            <h2>Navigasi Platform (Geser Kiri / Kanan)</h2>
+            <h2>Geser Logo Platform</h2>
             <span class="swipe-status-label" id="swipeCounterLabel">1 / 5 • Facebook</span>
           </div>
 
-          <div class="platform-nav-strip" id="platformNavStrip">
-            <button type="button" class="plat-pill active" data-slide="0">📘 Facebook</button>
-            <button type="button" class="plat-pill" data-slide="1">📸 Instagram</button>
-            <button type="button" class="plat-pill" data-slide="2">📌 Pinterest</button>
-            <button type="button" class="plat-pill" data-slide="3">🎵 TikTok</button>
-            <button type="button" class="plat-pill" data-slide="4">𝕏 X / Threads</button>
+          <div class="logo-pop-carousel-wrap">
+            <div class="logo-pop-track" id="navLogoTrack" role="tablist" aria-label="Navigasi Swipe Logo Platform">
+              <button type="button" class="logo-pop-item is-center" data-idx="0" aria-label="Facebook">
+                <svg><use href="#vec-facebook"/></svg>
+              </button>
+              <button type="button" class="logo-pop-item" data-idx="1" aria-label="Instagram">
+                <svg><use href="#vec-instagram"/></svg>
+              </button>
+              <button type="button" class="logo-pop-item" data-idx="2" aria-label="Pinterest">
+                <svg><use href="#vec-pinterest"/></svg>
+              </button>
+              <button type="button" class="logo-pop-item" data-idx="3" aria-label="TikTok">
+                <svg><use href="#vec-tiktok"/></svg>
+              </button>
+              <button type="button" class="logo-pop-item" data-idx="4" aria-label="X dan Threads">
+                <svg><use href="#vec-x"/></svg>
+              </button>
+            </div>
           </div>
 
           <div class="swipe-controls-bar">
@@ -1806,9 +1926,7 @@
           <article class="platform-slide-card" data-slide-idx="0">
             <div class="slide-card-header">
               <div class="slide-title-group">
-                <div class="slide-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
-                </div>
+                <div class="slide-logo-box"><svg><use href="#vec-facebook"/></svg></div>
                 <div>
                   <h3>Facebook</h3>
                   <small>Murni nama produk • Tanpa nomor katalog</small>
@@ -1829,8 +1947,8 @@
             </div>
 
             <div class="slide-action-row">
-              <button type="button" class="btn-slide-copy" data-copy-target="fb">📋 Salin Caption FB</button>
-              <button type="button" class="btn-slide-dl" data-export-platform="facebook" data-size="ig" data-w="1080" data-h="1350" data-label="Facebook • 1080×1350">📥 Unduh Poster FB</button>
+              <button type="button" class="btn-slide-copy" data-copy-target="fb">📋 Salin Caption</button>
+              <button type="button" class="btn-slide-dl" data-export-platform="facebook" data-size="ig" data-w="1080" data-h="1350" data-label="Facebook • 1080×1350">📥 Unduh Poster</button>
             </div>
           </article>
 
@@ -1838,9 +1956,7 @@
           <article class="platform-slide-card" data-slide-idx="1">
             <div class="slide-card-header">
               <div class="slide-title-group">
-                <div class="slide-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-                </div>
+                <div class="slide-logo-box"><svg><use href="#vec-instagram"/></svg></div>
                 <div>
                   <h3>Instagram</h3>
                   <small>Feed 4:5 • Pakai Nomor Katalog</small>
@@ -1861,8 +1977,8 @@
             </div>
 
             <div class="slide-action-row">
-              <button type="button" class="btn-slide-copy" data-copy-target="ig">📋 Salin Caption IG</button>
-              <button type="button" class="btn-slide-dl" data-export-platform="instagram" data-size="ig" data-w="1080" data-h="1350" data-label="Instagram • 1080×1350">📥 Unduh Poster IG</button>
+              <button type="button" class="btn-slide-copy" data-copy-target="ig">📋 Salin Caption</button>
+              <button type="button" class="btn-slide-dl" data-export-platform="instagram" data-size="ig" data-w="1080" data-h="1350" data-label="Instagram • 1080×1350">📥 Unduh Poster</button>
             </div>
           </article>
 
@@ -1870,9 +1986,7 @@
           <article class="platform-slide-card" data-slide-idx="2">
             <div class="slide-card-header">
               <div class="slide-title-group">
-                <div class="slide-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-                </div>
+                <div class="slide-logo-box"><svg><use href="#vec-pinterest"/></svg></div>
                 <div>
                   <h3>Pinterest</h3>
                   <small>Judul SEO Murni + Deskripsi CTA Katalog</small>
@@ -1901,8 +2015,8 @@
             </div>
 
             <div class="slide-action-row">
-              <button type="button" class="btn-slide-copy" data-copy-target="pin-desc">📋 Salin Deskripsi Pin</button>
-              <button type="button" class="btn-slide-dl" data-export-platform="pinterest" data-size="ig" data-w="1080" data-h="1350" data-label="Pinterest Pin • 1080×1350">📥 Unduh Poster Pin</button>
+              <button type="button" class="btn-slide-copy" data-copy-target="pin-desc">📋 Salin Deskripsi</button>
+              <button type="button" class="btn-slide-dl" data-export-platform="pinterest" data-size="ig" data-w="1080" data-h="1350" data-label="Pinterest Pin • 1080×1350">📥 Unduh Poster</button>
             </div>
           </article>
 
@@ -1910,9 +2024,7 @@
           <article class="platform-slide-card" data-slide-idx="3">
             <div class="slide-card-header">
               <div class="slide-title-group">
-                <div class="slide-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-                </div>
+                <div class="slide-logo-box"><svg><use href="#vec-tiktok"/></svg></div>
                 <div>
                   <h3>TikTok &amp; Story</h3>
                   <small>Vertikal 9:16 • Pakai Nomor Katalog</small>
@@ -1933,8 +2045,8 @@
             </div>
 
             <div class="slide-action-row">
-              <button type="button" class="btn-slide-copy" data-copy-target="tiktok">📋 Salin Caption TikTok</button>
-              <button type="button" class="btn-slide-dl" data-export-platform="tiktok" data-size="tiktok" data-w="1080" data-h="1920" data-label="TikTok & Story • 1080×1920">📥 Unduh Poster TikTok</button>
+              <button type="button" class="btn-slide-copy" data-copy-target="tiktok">📋 Salin Caption</button>
+              <button type="button" class="btn-slide-dl" data-export-platform="tiktok" data-size="tiktok" data-w="1080" data-h="1920" data-label="TikTok & Story • 1080×1920">📥 Unduh Poster</button>
             </div>
           </article>
 
@@ -1942,9 +2054,7 @@
           <article class="platform-slide-card" data-slide-idx="4">
             <div class="slide-card-header">
               <div class="slide-title-group">
-                <div class="slide-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="10" y1="5" x2="10" y2="19"/></svg>
-                </div>
+                <div class="slide-logo-box"><svg><use href="#vec-x"/></svg></div>
                 <div>
                   <h3>X &amp; Threads</h3>
                   <small>Landscape 16:9 • Maksimal 280 Karakter</small>
@@ -1965,8 +2075,8 @@
             </div>
 
             <div class="slide-action-row">
-              <button type="button" class="btn-slide-copy" data-copy-target="x">⚡ Salin X / Threads</button>
-              <button type="button" class="btn-slide-dl" data-export-platform="x" data-size="x" data-w="1600" data-h="900" data-label="X & Threads • 1600×900">📥 Unduh Poster X</button>
+              <button type="button" class="btn-slide-copy" data-copy-target="x">⚡ Salin Caption</button>
+              <button type="button" class="btn-slide-dl" data-export-platform="x" data-size="x" data-w="1600" data-h="900" data-label="X & Threads • 1600×900">📥 Unduh Poster</button>
             </div>
           </article>
 
@@ -1985,9 +2095,7 @@
           <div class="quick-grid">
             <button type="button" class="qa-card active-platform" data-export-platform="facebook" data-size="ig" data-w="1080" data-h="1350" data-label="Facebook • 1080×1350">
               <div class="qa-card-top">
-                <div class="qa-icon-badge blue-1">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
-                </div>
+                <div class="qa-logo-badge"><svg><use href="#vec-facebook"/></svg></div>
                 <span class="qa-dim-pill">1080×1350</span>
               </div>
               <div class="qa-card-bottom">
@@ -2001,9 +2109,7 @@
 
             <button type="button" class="qa-card" data-export-platform="instagram" data-size="ig" data-w="1080" data-h="1350" data-label="Instagram • 1080×1350">
               <div class="qa-card-top">
-                <div class="qa-icon-badge blue-2">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-                </div>
+                <div class="qa-logo-badge"><svg><use href="#vec-instagram"/></svg></div>
                 <span class="qa-dim-pill">1080×1350</span>
               </div>
               <div class="qa-card-bottom">
@@ -2017,9 +2123,7 @@
 
             <button type="button" class="qa-card" data-export-platform="pinterest" data-size="ig" data-w="1080" data-h="1350" data-label="Pinterest Pin • 1080×1350">
               <div class="qa-card-top">
-                <div class="qa-icon-badge blue-4">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-                </div>
+                <div class="qa-logo-badge"><svg><use href="#vec-pinterest"/></svg></div>
                 <span class="qa-dim-pill">1080×1350</span>
               </div>
               <div class="qa-card-bottom">
@@ -2033,9 +2137,7 @@
 
             <button type="button" class="qa-card" data-export-platform="tiktok" data-size="tiktok" data-w="1080" data-h="1920" data-label="TikTok & Story • 1080×1920">
               <div class="qa-card-top">
-                <div class="qa-icon-badge blue-3">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-                </div>
+                <div class="qa-logo-badge"><svg><use href="#vec-tiktok"/></svg></div>
                 <span class="qa-dim-pill">1080×1920</span>
               </div>
               <div class="qa-card-bottom">
@@ -2049,9 +2151,7 @@
 
             <button type="button" class="qa-card" data-export-platform="x" data-size="x" data-w="1600" data-h="900" data-label="X & Threads • 1600×900" style="grid-column: span 2;">
               <div class="qa-card-top">
-                <div class="qa-icon-badge blue-2">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="10" y1="5" x2="10" y2="19"/></svg>
-                </div>
+                <div class="qa-logo-badge"><svg><use href="#vec-x"/></svg></div>
                 <span class="qa-dim-pill">1600×900</span>
               </div>
               <div class="qa-card-bottom">
@@ -2073,9 +2173,7 @@
           <div class="quick-grid">
             <button type="button" class="qa-card" data-copy-target="fb">
               <div class="qa-card-top">
-                <div class="qa-icon-badge blue-1">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
-                </div>
+                <div class="qa-logo-badge"><svg><use href="#vec-facebook"/></svg></div>
                 <span class="qa-dim-pill">Facebook</span>
               </div>
               <div class="qa-card-bottom">
@@ -2089,9 +2187,7 @@
 
             <button type="button" class="qa-card" data-copy-target="ig">
               <div class="qa-card-top">
-                <div class="qa-icon-badge blue-2">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-                </div>
+                <div class="qa-logo-badge"><svg><use href="#vec-instagram"/></svg></div>
                 <span class="qa-dim-pill">Instagram</span>
               </div>
               <div class="qa-card-bottom">
@@ -2105,9 +2201,7 @@
 
             <button type="button" class="qa-card" data-copy-target="pin-title">
               <div class="qa-card-top">
-                <div class="qa-icon-badge blue-4">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
-                </div>
+                <div class="qa-logo-badge"><svg><use href="#vec-pinterest"/></svg></div>
                 <span class="qa-dim-pill">Pinterest</span>
               </div>
               <div class="qa-card-bottom">
@@ -2121,9 +2215,7 @@
 
             <button type="button" class="qa-card" data-copy-target="pin-desc">
               <div class="qa-card-top">
-                <div class="qa-icon-badge blue-4">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-                </div>
+                <div class="qa-logo-badge"><svg><use href="#vec-pinterest"/></svg></div>
                 <span class="qa-dim-pill">Pinterest</span>
               </div>
               <div class="qa-card-bottom">
@@ -2137,9 +2229,7 @@
 
             <button type="button" class="qa-card" data-copy-target="tiktok">
               <div class="qa-card-top">
-                <div class="qa-icon-badge blue-3">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-                </div>
+                <div class="qa-logo-badge"><svg><use href="#vec-tiktok"/></svg></div>
                 <span class="qa-dim-pill">TikTok</span>
               </div>
               <div class="qa-card-bottom">
@@ -2153,9 +2243,7 @@
 
             <button type="button" class="qa-card" data-copy-target="x">
               <div class="qa-card-top">
-                <div class="qa-icon-badge blue-2">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                </div>
+                <div class="qa-logo-badge"><svg><use href="#vec-x"/></svg></div>
                 <span class="qa-dim-pill">≤ 280</span>
               </div>
               <div class="qa-card-bottom">
@@ -2217,13 +2305,13 @@
       }
 
       // ============================================================
-      // PLATFORM CONFIGS FOR SWIPE NAVIGATION
+      // PLATFORM CONFIGS FOR POP-FORWARD LOGO SWIPE NAVIGATION
       // ============================================================
       const PLATFORMS = [
         { key: "facebook", name: "Facebook", size: "ig", w: 1080, h: 1350, label: "Facebook • 1080×1350" },
         { key: "instagram", name: "Instagram", size: "ig", w: 1080, h: 1350, label: "Instagram • 1080×1350" },
-        { key: "pinterest", name: "Pinterest", size: "ig", w: 1080, h: 1350, label: "Pinterest Pin • 1080×1350" },
-        { key: "tiktok", name: "TikTok", size: "tiktok", w: 1080, h: 1920, label: "TikTok & Story • 1080×1920" },
+        { key: "pinterest", name: "Pinterest", size: "ig", w: 1080, h: 1350, label: "Pinterest • 1080×1350" },
+        { key: "tiktok", name: "TikTok", size: "tiktok", w: 1080, h: 1920, label: "TikTok • 1080×1920" },
         { key: "x", name: "X / Threads", size: "x", w: 1600, h: 900, label: "X & Threads • 1600×900" }
       ];
 
@@ -2242,6 +2330,7 @@
       const sharedPreviewShell = document.getElementById("sharedPreviewShell");
       const exportSandbox = document.getElementById("exportSandbox");
       const headerSubText = document.getElementById("headerSubText");
+      const previewActiveBadge = document.getElementById("previewActiveBadge");
       const headerEditionChip = document.getElementById("headerEditionChip");
       const toastBanner = document.getElementById("toastBanner");
 
@@ -2286,11 +2375,14 @@
       const shortCharCounter = document.getElementById("shortCharCounter");
 
       const geminiApiKeyInput = document.getElementById("geminiApiKey");
+      const geminiModelSelect = document.getElementById("geminiModelSelect");
       const generateAiBtn = document.getElementById("generateAiBtn");
       const lockTextBtn = document.getElementById("lockTextBtn");
       const autoGenOnUpload = document.getElementById("autoGenOnUpload");
       const aiStatus = document.getElementById("aiStatus");
 
+      const previewLogoTrack = document.getElementById("previewLogoTrack");
+      const navLogoTrack = document.getElementById("navLogoTrack");
       const platformSwipeTrack = document.getElementById("platformSwipeTrack");
       const swipeCounterLabel = document.getElementById("swipeCounterLabel");
       const prevSlideBtn = document.getElementById("prevSlideBtn");
@@ -2299,8 +2391,15 @@
       const savedKey = localStorage.getItem("cekdulu_gemini_api_key");
       if (savedKey) geminiApiKeyInput.value = savedKey;
 
+      const savedModel = localStorage.getItem("cekdulu_gemini_model");
+      if (savedModel && geminiModelSelect) geminiModelSelect.value = savedModel;
+
       geminiApiKeyInput.addEventListener("input", () => {
         localStorage.setItem("cekdulu_gemini_api_key", geminiApiKeyInput.value.trim());
+      });
+
+      geminiModelSelect.addEventListener("change", () => {
+        localStorage.setItem("cekdulu_gemini_model", geminiModelSelect.value);
       });
 
       function showToast(message) {
@@ -2311,6 +2410,91 @@
           toastBanner.classList.remove("show");
         }, 2300);
       }
+
+      // ============================================================
+      // POP-FORWARD 3D LOGO SWIPE CAROUSEL ("TIMBUL GESER / TIMBUL KE DEPAN")
+      // ============================================================
+      function createPopLogoCarousel(trackEl, stepPx, onCenterChange) {
+        let isProgrammatic = false;
+        let settleTimer = null;
+
+        function updateVisuals() {
+          if (!trackEl || trackEl.offsetParent === null) return;
+          const items = Array.from(trackEl.querySelectorAll(".logo-pop-item"));
+          const trackCenter = trackEl.scrollLeft + trackEl.clientWidth / 2;
+
+          let closestIdx = 0;
+          let minDist = Infinity;
+
+          items.forEach((item, idx) => {
+            const itemCenter = item.offsetLeft + item.offsetWidth / 2;
+            const dist = Math.abs(itemCenter - trackCenter);
+            if (dist < minDist) {
+              minDist = dist;
+              closestIdx = idx;
+            }
+
+            const ratio = Math.max(0, 1 - dist / (stepPx * 1.35));
+            const scale = (0.84 + 0.34 * ratio).toFixed(3);
+            const liftY = (-3.5 * ratio).toFixed(2);
+            const opacity = (0.46 + 0.54 * ratio).toFixed(2);
+
+            item.style.transform = `translateY(${liftY}px) scale(${scale})`;
+            item.style.opacity = opacity;
+            item.style.zIndex = String(Math.round(1 + 10 * ratio));
+            item.classList.toggle("is-center", ratio > 0.68);
+          });
+
+          return closestIdx;
+        }
+
+        function scrollToIndex(idx, smooth = true) {
+          if (!trackEl) return;
+          const items = trackEl.querySelectorAll(".logo-pop-item");
+          const target = items[idx];
+          if (!target) return;
+
+          isProgrammatic = true;
+          const targetScrollLeft = target.offsetLeft - (trackEl.clientWidth / 2) + (target.offsetWidth / 2);
+          trackEl.scrollTo({
+            left: targetScrollLeft,
+            behavior: smooth ? "smooth" : "auto"
+          });
+          requestAnimationFrame(updateVisuals);
+          setTimeout(() => {
+            updateVisuals();
+            isProgrammatic = false;
+          }, smooth ? 340 : 40);
+        }
+
+        trackEl.addEventListener("scroll", () => {
+          const closestIdx = updateVisuals();
+          if (isProgrammatic) return;
+          if (settleTimer) clearTimeout(settleTimer);
+          settleTimer = setTimeout(() => {
+            if (typeof closestIdx === "number" && closestIdx !== activePlatformIdx) {
+              onCenterChange(closestIdx);
+            }
+          }, 85);
+        }, { passive: true });
+
+        trackEl.querySelectorAll(".logo-pop-item").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = parseInt(btn.dataset.idx, 10);
+            onCenterChange(idx);
+          });
+        });
+
+        return { updateVisuals, scrollToIndex };
+      }
+
+      const previewLogoCarousel = createPopLogoCarousel(previewLogoTrack, 58, (idx) => {
+        setActivePlatform(idx, true, true);
+      });
+
+      const navLogoCarousel = createPopLogoCarousel(navLogoTrack, 68, (idx) => {
+        setActivePlatform(idx, true, true);
+      });
 
       // ============================================================
       // PEMBULATAN HARGA OTOMATIS KE KELIPATAN 1.000 TERDEKAT
@@ -2370,13 +2554,19 @@
 
         if (targetTab === "studio" || targetTab === "poster") {
           sharedPreviewShell.classList.remove("hidden");
-          requestAnimationFrame(scalePreview);
+          requestAnimationFrame(() => {
+            scalePreview();
+            previewLogoCarousel.scrollToIndex(activePlatformIdx, false);
+          });
         } else {
           sharedPreviewShell.classList.add("hidden");
         }
 
         if (targetTab === "caption") {
-          requestAnimationFrame(() => scrollSwipeTrackTo(activePlatformIdx, false));
+          requestAnimationFrame(() => {
+            navLogoCarousel.scrollToIndex(activePlatformIdx, false);
+            scrollSwipeTrackTo(activePlatformIdx, false);
+          });
         }
 
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2387,9 +2577,9 @@
       });
 
       // ============================================================
-      // SWIPE NAVIGATION PER PLATFORM (Synced with Poster & Pills)
+      // SYNC ALL SWIPE DECKS & LOGO CAROUSELS PER PLATFORM
       // ============================================================
-      function setActivePlatform(idx, scrollTrack = true, smooth = true) {
+      function setActivePlatform(idx, syncScroll = true, smooth = true) {
         const clamped = Math.max(0, Math.min(PLATFORMS.length - 1, idx));
         activePlatformIdx = clamped;
         const plat = PLATFORMS[clamped];
@@ -2398,33 +2588,20 @@
         currentWidth = plat.w;
         currentHeight = plat.h;
         headerSubText.textContent = plat.label;
+        previewActiveBadge.textContent = plat.label;
 
-        // Sync preview mini pills
-        document.querySelectorAll(".mini-size-btn").forEach(b => {
-          b.classList.toggle("active", parseInt(b.dataset.platIdx, 10) === clamped);
-        });
-
-        // Sync Platform Tab top pills
-        document.querySelectorAll(".plat-pill").forEach(p => {
-          const isAct = parseInt(p.dataset.slide, 10) === clamped;
-          p.classList.toggle("active", isAct);
-          if (isAct) {
-            p.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
-          }
-        });
-
-        // Sync dots & counter
         document.querySelectorAll(".swipe-dot").forEach(d => {
           d.classList.toggle("active", parseInt(d.dataset.slide, 10) === clamped);
         });
         swipeCounterLabel.textContent = `${clamped + 1} / ${PLATFORMS.length} • ${plat.name}`;
 
-        // Sync Simpan cards highlight
         document.querySelectorAll(".qa-card[data-export-platform]").forEach(card => {
           card.classList.toggle("active-platform", card.dataset.exportPlatform === plat.key);
         });
 
-        if (scrollTrack) {
+        if (syncScroll) {
+          previewLogoCarousel.scrollToIndex(clamped, smooth);
+          navLogoCarousel.scrollToIndex(clamped, smooth);
           scrollSwipeTrackTo(clamped, smooth);
         }
 
@@ -2442,7 +2619,6 @@
         }
       }
 
-      // Listen to native horizontal swipe on #platformSwipeTrack
       let swipeScrollDebounce = null;
       platformSwipeTrack.addEventListener("scroll", () => {
         if (swipeScrollDebounce) clearTimeout(swipeScrollDebounce);
@@ -2450,16 +2626,10 @@
           const cardWidth = platformSwipeTrack.clientWidth || 1;
           const detectedIdx = Math.round(platformSwipeTrack.scrollLeft / cardWidth);
           if (detectedIdx !== activePlatformIdx && detectedIdx >= 0 && detectedIdx < PLATFORMS.length) {
-            setActivePlatform(detectedIdx, false);
+            setActivePlatform(detectedIdx, true, true);
           }
-        }, 70);
-      });
-
-      document.querySelectorAll(".plat-pill").forEach(pill => {
-        pill.addEventListener("click", () => {
-          setActivePlatform(parseInt(pill.dataset.slide, 10), true, true);
-        });
-      });
+        }, 75);
+      }, { passive: true });
 
       document.querySelectorAll(".swipe-dot").forEach(dot => {
         dot.addEventListener("click", () => {
@@ -2477,18 +2647,11 @@
         setActivePlatform(nextIdx, true, true);
       });
 
-      document.querySelectorAll(".mini-size-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          setActivePlatform(parseInt(btn.dataset.platIdx, 10), false);
-        });
-      });
-
       document.querySelectorAll(".qa-card[data-jump-plat]").forEach(btn => {
         btn.addEventListener("click", () => {
           const targetIdx = parseInt(btn.dataset.jumpPlat, 10);
           setActivePlatform(targetIdx, false);
           switchMainTab("caption");
-          requestAnimationFrame(() => scrollSwipeTrackTo(targetIdx, false));
         });
       });
 
@@ -2509,11 +2672,11 @@
           if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
             if (dx < 0) {
               const nextIdx = (activePlatformIdx + 1) % PLATFORMS.length;
-              setActivePlatform(nextIdx, false);
+              setActivePlatform(nextIdx, true, true);
               showToast(`↔ ${PLATFORMS[nextIdx].label}`);
             } else {
               const prevIdx = (activePlatformIdx - 1 + PLATFORMS.length) % PLATFORMS.length;
-              setActivePlatform(prevIdx, false);
+              setActivePlatform(prevIdx, true, true);
               showToast(`↔ ${PLATFORMS[prevIdx].label}`);
             }
           }
@@ -2526,7 +2689,7 @@
       async function generateAndDownloadPng(platformKey, size, width, height, label) {
         const foundIdx = PLATFORMS.findIndex(p => p.key === platformKey);
         if (foundIdx !== -1) {
-          setActivePlatform(foundIdx, false);
+          setActivePlatform(foundIdx, true, false);
         } else {
           currentSize = size;
           currentWidth = width;
@@ -2696,7 +2859,6 @@
         const link = inputShopeeLink.value.trim();
         if (!link) return;
 
-        // Sync ke Facebook
         if (inputCaptionFb.value.trim()) {
           let fb = inputCaptionFb.value;
           if (/^Link(?:\s+Shopee)?:\s*.*/im.test(fb)) {
@@ -2707,7 +2869,6 @@
           inputCaptionFb.value = fb;
         }
 
-        // Sync ke Instagram
         if (inputCaptionIg.value.trim()) {
           let ig = inputCaptionIg.value;
           if (/^Link(?:\s+Shopee|\s+langsung)?:\s*.*/im.test(ig)) {
@@ -2716,7 +2877,6 @@
           inputCaptionIg.value = ig;
         }
 
-        // Sync ke X / Threads
         if (inputCaptionShort.value.trim() && !inputCaptionShort.value.includes(link)) {
           const baseShort = inputCaptionShort.value.replace(/\s*https?:\/\/\S+/g, "").trim();
           const candidate = `${baseShort}\n\n${link}`;
@@ -2974,7 +3134,11 @@
         inputTitle, inputDesc, inputBullets, inputStickyNote, inputTags, inputPrice, inputCta, inputBrand
       ].forEach(el => el.addEventListener("input", renderPoster));
 
-      window.addEventListener("resize", scalePreview);
+      window.addEventListener("resize", () => {
+        scalePreview();
+        previewLogoCarousel.updateVisuals();
+        navLogoCarousel.updateVisuals();
+      });
 
       function readFilesAsDataUrls(fileList) {
         return Promise.all(
@@ -3032,7 +3196,7 @@
       });
 
       // ============================================================
-      // GENERATE ALL PLATFORMS WITH GEMINI AI
+      // GENERATE ALL PLATFORMS WITH GEMINI 2.0 FLASH / 2.5 FLASH-LITE / 2.5 FLASH
       // ============================================================
       async function generateWithGemini(isManualClick = true) {
         if (isTextLocked && !isManualClick) return;
@@ -3115,16 +3279,17 @@ Keluarkan HANYA JSON murni tanpa markdown:
             }
           }));
 
-          const modelsToTry = [
-            "gemini-2.5-flash",
-            "gemini-2.5-flash-lite",
-            "gemini-2.0-flash"
-          ];
+          const selectedModelPref = geminiModelSelect ? geminiModelSelect.value : "auto";
+          const modelsToTry = selectedModelPref === "auto"
+            ? ["gemini-2.0-flash", "gemini-2.5-flash-lite", "gemini-2.5-flash"]
+            : [selectedModelPref];
 
           let response = null;
+          let usedModelName = modelsToTry[0];
           let lastErrorMsg = "";
 
           for (const modelName of modelsToTry) {
+            usedModelName = modelName;
             showStatus(`⏳ Meracik poster & 5 platform No. ${editionNumber} (${modelName})...`, "info");
             response = await fetch(
               `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`,
@@ -3198,8 +3363,8 @@ Keluarkan HANYA JSON murni tanpa markdown:
           hasGeneratedForCurrentProduct = true;
           setTextLock(true);
           renderPoster();
-          showStatus(`✅ Siap! Poster & 5 platform No. ${editionNumber} berhasil diracik.`, "success");
-          showToast("✅ Poster & 5 platform siap!");
+          showStatus(`✅ Siap via ${usedModelName}! Poster & 5 platform No. ${editionNumber} berhasil diracik.`, "success");
+          showToast(`✅ Selesai (${usedModelName})!`);
         } catch (err) {
           console.error(err);
           showStatus(`❌ Gagal generate: ${err.message}`, "danger");
@@ -3275,6 +3440,9 @@ Keluarkan HANYA JSON murni tanpa markdown:
       updateSsUi();
       updateCharCounters();
       renderPoster();
+      requestAnimationFrame(() => {
+        previewLogoCarousel.scrollToIndex(0, false);
+      });
     });
 
     if ("serviceWorker" in navigator) {
