@@ -13,7 +13,7 @@
       --bg-page: #f1f5fb;
       --surface: #ffffff;
       --surface-soft: #f8fafc;
-      --card-box: #ede8dc;
+      --card-box: #edf2ec;
       --blue-navy: #1e3a8a;
       --blue-primary: #2563eb;
       --blue-tint: #eff6ff;
@@ -251,6 +251,9 @@
       overflow: hidden;
       padding: 6px 0;
     }
+    .logo-pop-carousel-wrap.is-hidden {
+      display: none;
+    }
     .logo-pop-track {
       display: flex;
       align-items: center;
@@ -300,13 +303,13 @@
     }
 
     /* ============================================================
-       MODE SWITCHER (PAKAI POSTER / TANPA POSTER + BORDER)
+       CUSTOM TAB CONTROLS (MODE, UNIVERSAL SIZE & BORDER LIST)
        ============================================================ */
     .poster-mode-box {
       background: #f4f8ff;
       border: 1.5px solid var(--border-blue);
       border-radius: 14px;
-      padding: 11px 12px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -320,8 +323,8 @@
       border: 1.5px solid var(--border-light);
       background: #ffffff;
       color: var(--text-body);
-      padding: 9px 10px;
-      border-radius: 10px;
+      padding: 10px 10px;
+      border-radius: 11px;
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
@@ -338,16 +341,47 @@
       box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
     }
 
-    .border-picker-panel {
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border-blue);
+    .ratio-pill-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
     }
-    .border-picker-panel.show {
+    .ratio-pill-btn {
+      border: 1.5px solid var(--border-light);
+      background: var(--surface-soft);
+      color: var(--text-body);
+      border-radius: 10px;
+      padding: 8px 6px;
+      cursor: pointer;
       display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      text-align: center;
+      transition: all 0.15s ease;
     }
+    .ratio-pill-btn strong {
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .ratio-pill-btn span {
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.1;
+    }
+    .ratio-pill-btn.active {
+      background: var(--blue-tint);
+      border-color: var(--blue-primary);
+      color: var(--blue-navy);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.14);
+    }
+    .ratio-pill-btn.active span {
+      color: var(--blue-primary);
+    }
+
     .border-swatch-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -385,11 +419,48 @@
       text-align: center;
       line-height: 1.15;
     }
+    .custom-color-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 7px 10px;
+    }
+    .custom-color-bar span {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-body);
+    }
+    .custom-color-input-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .custom-color-input-wrap input[type="color"] {
+      width: 30px;
+      height: 26px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    .custom-hex-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--blue-navy);
+      font-family: monospace;
+    }
+
     .border-thickness-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
     .border-thickness-row > span {
       font-size: 11px;
@@ -399,6 +470,7 @@
     .thickness-pills {
       display: inline-flex;
       gap: 5px;
+      flex-wrap: wrap;
     }
     .thick-pill {
       border: 1px solid var(--border-blue);
@@ -406,7 +478,7 @@
       color: var(--blue-navy);
       font-size: 11px;
       font-weight: 700;
-      padding: 5px 10px;
+      padding: 6px 10px;
       border-radius: 8px;
       cursor: pointer;
     }
@@ -417,12 +489,12 @@
     }
 
     /* ============================================================
-       POSTER CANVAS DESIGN (1080x1350, 1080x1920, 1600x900)
+       ORIGINAL POSTER CANVAS DESIGN (SAGE GREEN + DARK GREEN PRICE + MINT STICKY)
        ============================================================ */
     .poster-card {
       position: relative;
       transform-origin: top left;
-      background-color: #f8f5ed;
+      background-color: #e4ede3;
       color: #1b281f;
       font-family: 'Plus Jakarta Sans', sans-serif;
       display: flex;
@@ -434,6 +506,16 @@
       width: 1080px;
       height: 1350px;
       padding: 46px 52px 44px;
+    }
+    .poster-card.size-square {
+      width: 1080px;
+      height: 1080px;
+      padding: 36px 46px 34px;
+    }
+    .poster-card.size-cat34 {
+      width: 1080px;
+      height: 1440px;
+      padding: 48px 52px 46px;
     }
     .poster-card.size-tiktok {
       width: 1080px;
@@ -449,7 +531,7 @@
       padding: 44px 52px;
     }
 
-    /* No-Poster Mode Frame */
+    /* No-Poster / Universal Border Mode Frame */
     .poster-card.mode-noposter {
       display: flex;
       flex-direction: column;
@@ -469,14 +551,21 @@
       box-shadow: 0 14px 36px rgba(15, 23, 42, 0.1);
       display: flex;
     }
+    .noposter-inner-mat.is-borderless {
+      border-radius: 0;
+      box-shadow: none;
+    }
 
     .hc-masthead {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding-bottom: 16px;
-      border-bottom: 2px solid #d8d0be;
+      border-bottom: 2px solid #c5d4c3;
       flex-shrink: 0;
+    }
+    .size-square .hc-masthead {
+      padding-bottom: 12px;
     }
     .size-x .hc-masthead {
       margin-bottom: 18px;
@@ -499,7 +588,7 @@
     }
     .hc-issue-pill {
       background: #1b281f;
-      color: #f8f5ed;
+      color: #e4ede3;
       font-size: 20px;
       font-weight: 800;
       padding: 7px 18px;
@@ -507,9 +596,9 @@
       letter-spacing: 0.6px;
     }
     .hc-issue-pill.is-empty {
-      background: rgba(27, 40, 31, 0.1);
-      color: #7c877f;
-      border: 1.5px dashed #a8b2ab;
+      background: rgba(27, 40, 31, 0.08);
+      color: #6b7d6f;
+      border: 1.5px dashed #99ab9b;
     }
 
     .hc-photo-wrap {
@@ -518,6 +607,16 @@
       height: 630px;
       margin: 22px auto 0;
       flex-shrink: 0;
+    }
+    .size-square .hc-photo-wrap {
+      width: 470px;
+      height: 470px;
+      margin: 16px auto 0;
+    }
+    .size-cat34 .hc-photo-wrap {
+      width: 670px;
+      height: 670px;
+      margin: 24px auto 0;
     }
     .size-tiktok .hc-photo-wrap {
       width: 840px;
@@ -531,6 +630,7 @@
       align-self: center;
     }
 
+    /* Solatip (Washi Tape) — Desain Asli */
     .hc-tape {
       position: absolute;
       top: -16px;
@@ -538,21 +638,22 @@
       transform: translateX(-50%) rotate(-2deg);
       width: 170px;
       height: 36px;
-      background: rgba(226, 214, 181, 0.88);
+      background: rgba(229, 217, 182, 0.9);
       border-left: 2px dashed rgba(150, 138, 108, 0.45);
       border-right: 2px dashed rgba(150, 138, 108, 0.45);
       z-index: 6;
     }
 
+    /* Label Harga — Desain Asli (Hijau Tua #1b281f) */
     .hc-price-badge {
       position: absolute;
       top: -16px;
       right: -18px;
-      background: #d95338;
+      background: #1b281f;
       color: #ffffff;
       padding: 14px 24px;
       border-radius: 18px;
-      box-shadow: 0 10px 24px rgba(217, 83, 56, 0.34);
+      box-shadow: 0 10px 24px rgba(27, 40, 31, 0.24);
       transform: rotate(3deg);
       z-index: 7;
       display: flex;
@@ -561,7 +662,7 @@
       line-height: 1.05;
     }
     .hc-price-badge.is-empty {
-      background: #94a3b8;
+      background: #7c8d7f;
       box-shadow: none;
     }
     .hc-price-badge small {
@@ -569,13 +670,20 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 1px;
-      opacity: 0.92;
+      color: #cfe3ce;
       margin-bottom: 3px;
     }
     .hc-price-badge strong {
       font-size: 32px;
       font-weight: 800;
       letter-spacing: -0.5px;
+      color: #ffffff;
+    }
+    .size-square .hc-price-badge {
+      padding: 11px 19px;
+    }
+    .size-square .hc-price-badge strong {
+      font-size: 27px;
     }
 
     .hc-photo-frame {
@@ -584,8 +692,11 @@
       background: #ffffff;
       padding: 16px;
       border-radius: 26px;
-      border: 2px solid #d5cbb6;
+      border: 2px solid #c5d4c3;
       box-shadow: 0 14px 30px rgba(27, 40, 31, 0.08);
+    }
+    .size-square .hc-photo-frame {
+      padding: 13px;
     }
     .hc-photo-inner {
       width: 100%;
@@ -595,27 +706,32 @@
       background: var(--card-box);
     }
 
+    /* Catatan Stiker — Desain Asli (Hijau Sage/Mint #d2e4d1) */
     .hc-sticky-note {
       position: absolute;
       bottom: -14px;
       left: -14px;
-      background: #fef08a;
-      color: #422006;
+      background: #d2e4d1;
+      color: #1b281f;
       font-family: 'Fraunces', serif;
       font-style: italic;
       font-size: 22px;
       font-weight: 700;
       padding: 10px 20px;
       border-radius: 12px;
-      border: 1.5px solid #eab308;
-      box-shadow: 0 8px 18px rgba(66, 32, 6, 0.14);
+      border: 1.5px solid #8eb897;
+      box-shadow: 0 8px 18px rgba(27, 40, 31, 0.12);
       transform: rotate(-3deg);
       z-index: 7;
     }
     .hc-sticky-note.is-empty {
-      background: #fef9c3;
-      color: #a16207;
+      background: #dcead9;
+      color: #5b7862;
       border-style: dashed;
+    }
+    .size-square .hc-sticky-note {
+      font-size: 19px;
+      padding: 8px 16px;
     }
 
     .image-placeholder {
@@ -627,7 +743,7 @@
       justify-content: center;
       text-align: center;
       padding: 30px;
-      color: #7c7565;
+      color: #6b7d6f;
       gap: 10px;
     }
     .image-placeholder span {
@@ -697,6 +813,9 @@
       justify-content: space-between;
       padding-top: 24px;
     }
+    .size-square .hc-body {
+      padding-top: 18px;
+    }
     .size-tiktok .hc-body {
       padding-top: 40px;
     }
@@ -708,6 +827,9 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+    }
+    .size-square .hc-main-copy {
+      gap: 8px;
     }
     .size-tiktok .hc-main-copy {
       gap: 18px;
@@ -732,21 +854,25 @@
       border-radius: 8px;
       flex-shrink: 0;
     }
+    .size-square .hc-cat-pill {
+      font-size: 16px;
+      padding: 5px 13px;
+    }
     .hc-cat-pill.is-empty {
       background: rgba(38, 56, 43, 0.08);
-      color: #7c877f;
-      border: 1.5px dashed #a8b2ab;
+      color: #6b7d6f;
+      border: 1.5px dashed #99ab9b;
     }
     .hc-tags-inline {
       font-size: 19px;
       font-weight: 600;
-      color: #5b7862;
+      color: #4f6b56;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .hc-tags-inline.is-empty {
-      color: #9ba59e;
+      color: #829686;
       font-weight: 500;
     }
 
@@ -759,8 +885,11 @@
       color: #1b281f;
     }
     .hc-title.is-empty {
-      color: #9b9382;
+      color: #7e9181;
       font-weight: 600;
+    }
+    .size-square .hc-title {
+      font-size: 42px;
     }
     .size-tiktok .hc-title {
       font-size: 74px;
@@ -772,12 +901,15 @@
     .hc-desc {
       font-size: 25px;
       line-height: 1.36;
-      color: #46544b;
+      color: #3e5043;
       font-weight: 500;
     }
     .hc-desc.is-empty {
-      color: #949c96;
+      color: #7e9181;
       font-style: italic;
+    }
+    .size-square .hc-desc {
+      font-size: 21px;
     }
     .size-tiktok .hc-desc {
       font-size: 33px;
@@ -794,7 +926,7 @@
     }
     .hc-spec-chip {
       background: #ffffff;
-      border: 1.5px solid #c9c0ab;
+      border: 1.5px solid #c2d2c0;
       color: #1b281f;
       font-size: 20px;
       font-weight: 700;
@@ -811,13 +943,17 @@
     }
     .hc-spec-chip.is-empty {
       background: rgba(255, 255, 255, 0.55);
-      border: 1.5px dashed #c4bca9;
-      color: #999180;
+      border: 1.5px dashed #b3c4b1;
+      color: #7e9181;
       font-weight: 600;
     }
     .hc-spec-chip.is-empty::before {
       content: "•";
-      color: #a8a08e;
+      color: #8ea190;
+    }
+    .size-square .hc-spec-chip {
+      font-size: 17px;
+      padding: 6px 13px;
     }
     .size-tiktok .hc-spec-chip {
       font-size: 26px;
@@ -834,14 +970,21 @@
       align-items: center;
       padding-top: 16px;
       margin-top: 12px;
-      border-top: 2px dashed #c8bfa8;
+      border-top: 2px dashed #b9cab7;
+    }
+    .size-square .hc-footer {
+      padding-top: 12px;
+      margin-top: 8px;
     }
     .hc-slogan {
       font-family: 'Fraunces', serif;
       font-style: italic;
       font-size: 22px;
       font-weight: 600;
-      color: #4b5950;
+      color: #3e5043;
+    }
+    .size-square .hc-slogan {
+      font-size: 19px;
     }
     .hc-cta-wrap {
       position: relative;
@@ -861,7 +1004,7 @@
       position: relative;
       z-index: 2;
       background-color: #1b281f;
-      color: #f8f5ed;
+      color: #f4f8f3;
       font-size: 23px;
       font-weight: 700;
       padding: 14px 30px;
@@ -871,6 +1014,10 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+    }
+    .size-square .hc-cta-btn {
+      font-size: 20px;
+      padding: 11px 24px;
     }
     .hc-cta-btn.is-empty {
       color: #cbd5ce;
@@ -1471,7 +1618,7 @@
     }
 
     /* ============================================================
-       BOTTOM NAVIGATION BAR (Pill Highlight)
+       BOTTOM NAVIGATION BAR (5 TABS: STUDIO, POSTER, CUSTOM, PLATFORM, SIMPAN)
        ============================================================ */
     .bottom-nav {
       position: fixed;
@@ -1481,7 +1628,7 @@
       background: #ffffff;
       border-top: 1px solid var(--border-light);
       box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.06);
-      padding: 8px 12px calc(8px + env(safe-area-inset-bottom)) 12px;
+      padding: 8px 8px calc(8px + env(safe-area-inset-bottom)) 8px;
       z-index: 100;
       display: flex;
       justify-content: center;
@@ -1490,8 +1637,8 @@
       width: 100%;
       max-width: 540px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
     }
     .nav-item {
       border: none;
@@ -1513,7 +1660,7 @@
       stroke-width: 2;
     }
     .nav-item span {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
       line-height: 1;
     }
@@ -1568,7 +1715,7 @@
 </head>
 <body>
 
-  <!-- 6 Circular Vector Platform Logos Matching Reference Image -->
+  <!-- 6 Circular Vector Platform Logos -->
   <svg style="display:none;" aria-hidden="true">
     <defs>
       <radialGradient id="igCircleGrad" cx="28%" cy="105%" r="145%">
@@ -1580,13 +1727,13 @@
       </radialGradient>
     </defs>
 
-    <!-- 1. Facebook Circular Vector Logo (Blue Circle + White 'f') -->
+    <!-- 1. Facebook -->
     <symbol id="vec-facebook" viewBox="0 0 48 48">
       <circle cx="24" cy="24" r="24" fill="#1877F2"/>
       <path d="M29.6 26.2L30.45 20.65H25.1V17.05C25.1 15.53 25.84 14.05 28.23 14.05H30.66V9.33C30.66 9.33 28.46 8.95 26.35 8.95C21.95 8.95 19.08 11.62 19.08 16.44V20.65H14.2V26.2H19.08V40.4C20.66 40.66 22.31 40.8 24 40.8C24.37 40.8 24.74 40.79 25.1 40.77V26.2H29.6Z" fill="#FFFFFF"/>
     </symbol>
 
-    <!-- 2. Instagram Circular Vector Logo (Gradient Circle + White Camera) -->
+    <!-- 2. Instagram -->
     <symbol id="vec-instagram" viewBox="0 0 48 48">
       <circle cx="24" cy="24" r="24" fill="url(#igCircleGrad)"/>
       <rect x="12" y="12" width="24" height="24" rx="6.8" fill="none" stroke="#FFFFFF" stroke-width="2.8"/>
@@ -1594,19 +1741,19 @@
       <circle cx="31.2" cy="16.8" r="1.7" fill="#FFFFFF"/>
     </symbol>
 
-    <!-- 3. TikTok Circular Vector Logo (Black Circle + Crisp White Musical Note) -->
+    <!-- 3. TikTok -->
     <symbol id="vec-tiktok" viewBox="0 0 48 48">
       <circle cx="24" cy="24" r="24" fill="#0B0B0C"/>
       <path d="M32.4 16.8C30.4 15.5 29.05 13.3 28.85 10.8H24.85V28.7C24.85 30.8 23.15 32.5 21.05 32.5C18.95 32.5 17.25 30.8 17.25 28.7C17.25 26.6 18.95 24.9 21.05 24.9C21.45 24.9 21.82 24.96 22.18 25.08V20.9C21.82 20.84 21.44 20.8 21.05 20.8C16.68 20.8 13.15 24.34 13.15 28.7C13.15 33.06 16.68 36.6 21.05 36.6C25.42 36.6 28.95 33.06 28.95 28.7V19.5C30.6 20.7 32.62 21.4 34.8 21.4V17.4C33.92 17.4 33.12 17.18 32.4 16.8Z" fill="#FFFFFF"/>
     </symbol>
 
-    <!-- 4. X Circular Vector Logo (Black Circle + Crisp White X Mark) -->
+    <!-- 4. X -->
     <symbol id="vec-x" viewBox="0 0 48 48">
       <circle cx="24" cy="24" r="24" fill="#0B0B0C"/>
       <path d="M26.44 22.16L35.42 11.75H33.29L25.49 20.79L19.27 11.75H12.08L21.5 25.42L12.08 36.35H14.21L22.44 26.8L29.01 36.35H36.2L26.44 22.16ZM23.52 25.54L22.57 24.18L14.98 13.35H18.25L24.38 22.1L25.33 23.46L33.3 34.83H30.03L23.52 25.54Z" fill="#FFFFFF"/>
     </symbol>
 
-    <!-- 5. Threads Circular Vector Logo (Black Circle + Crisp White Threads Glyph) -->
+    <!-- 5. Threads -->
     <symbol id="vec-threads" viewBox="0 0 48 48">
       <circle cx="24" cy="24" r="24" fill="#0B0B0C"/>
       <g transform="translate(10.5, 10.5) scale(0.140625)">
@@ -1614,14 +1761,14 @@
       </g>
     </symbol>
 
-    <!-- 6. Pinterest Circular Vector Logo (Red Circle + Crisp White 'P') -->
+    <!-- 6. Pinterest -->
     <symbol id="vec-pinterest" viewBox="0 0 48 48">
       <circle cx="24" cy="24" r="24" fill="#E60023"/>
       <path d="M24.4 10.2C16.5 10.2 12.2 15.5 12.2 21.3C12.2 24 13.6 27.3 15.9 28.4C16.3 28.6 16.6 28.4 16.7 28C16.8 27.7 17.1 26.4 17.25 25.8C17.3 25.6 17.28 25.4 17.1 25.2C16.3 24.2 15.7 22.5 15.7 20.6C15.7 16.2 19 12.8 23.85 12.8C28.05 12.8 31 15.35 31 19.4C31 24.2 28.65 27.55 25.55 27.55C23.75 27.55 22.4 26.08 22.85 24.25C23.36 22.1 24.35 19.8 24.35 18.2C24.35 16.8 23.6 15.65 22.05 15.65C20.2 15.65 18.75 17.55 18.75 20.05C18.75 21.65 19.28 22.75 19.28 22.75L17.08 32.1C16.5 34.5 16.9 37.4 17 37.7C17.05 37.9 17.3 37.95 17.42 37.78C17.6 37.54 19.85 34.6 20.62 31.85L21.95 26.8C22.68 28.18 24.75 29.35 26.95 29.35C33.25 29.35 37.55 23.6 37.55 17.18C37.55 11.82 32.6 10.2 24.4 10.2Z" fill="#FFFFFF"/>
     </symbol>
   </svg>
 
-  <!-- Splash Screen Saat Aplikasi Dibuka -->
+  <!-- Splash Screen -->
   <div class="app-splash" id="appSplashScreen" title="Ketuk untuk masuk">
     <div class="splash-card">
       <div class="splash-logo-wrap">
@@ -1647,7 +1794,7 @@
   </div>
 
   <div class="app-shell">
-    <!-- Top Trust-Blue Header dengan Logo & Nomor Katalog -->
+    <!-- Top Trust-Blue Header -->
     <header class="top-header">
       <div class="header-brand-group">
         <div class="header-logo-box" aria-hidden="true">
@@ -1676,7 +1823,7 @@
     </header>
 
     <main class="main-content">
-      <!-- SHARED LIVE PREVIEW STAGE (6 Circular Logos Pop-Forward Swipe + Poster/Border Preview) -->
+      <!-- SHARED LIVE PREVIEW STAGE -->
       <section class="preview-card-shell" id="sharedPreviewShell">
         <div class="preview-top-bar">
           <div class="preview-label">
@@ -1686,8 +1833,8 @@
           <span class="swipe-hint-chip" id="previewActiveBadge">Facebook • 1080×1350</span>
         </div>
 
-        <!-- Navigasi Swipe 6 Logo Bulat Timbul Ke Depan -->
-        <div class="logo-pop-carousel-wrap is-compact">
+        <!-- Navigasi Swipe 6 Logo Bulat -->
+        <div class="logo-pop-carousel-wrap" id="previewLogoCarouselWrap">
           <div class="logo-pop-track" id="previewLogoTrack" role="tablist" aria-label="Pilih Logo Platform">
             <button type="button" class="logo-pop-item is-center" data-idx="0" aria-label="Facebook">
               <svg><use href="#vec-facebook"/></svg>
@@ -1719,10 +1866,10 @@
            TAB 1: STUDIO
            ============================================================ -->
       <div class="tab-pane active" id="tab-studio">
-        <!-- Upload Foto Produk + Pilihan Pakai Poster / Tanpa Poster (Border Estetik) -->
+        <!-- Upload Foto Produk -->
         <div class="ui-card">
           <div class="section-head">
-            <h2>1. Foto Produk (Kotak 1:1)</h2>
+            <h2>1. Foto Produk</h2>
             <span id="photoCountBadge">0 foto dipilih</span>
           </div>
           <div class="file-upload-box">
@@ -1732,34 +1879,6 @@
               <button type="button" class="btn-danger-soft" id="clearFilesBtn">Hapus Semua</button>
             </div>
             <div class="thumb-strip" id="thumbStrip"></div>
-          </div>
-
-          <!-- Pilihan Pakai Poster atau Tanpa Poster + Border Estetik -->
-          <div class="poster-mode-box">
-            <div class="label-flex">
-              <label>Mode Tampilan Gambar</label>
-              <span style="font-size:11px;font-weight:700;color:var(--blue-primary);" id="activeModeHint">Poster Katalog</span>
-            </div>
-            <div class="mode-switch-row">
-              <button type="button" class="mode-switch-btn active" data-poster-mode="poster">🖼️ Pakai Poster</button>
-              <button type="button" class="mode-switch-btn" data-poster-mode="noposter">✨ Tanpa Poster</button>
-            </div>
-
-            <div class="border-picker-panel" id="studioBorderPanel">
-              <div class="label-flex">
-                <label>Pilih Warna List / Border Estetik</label>
-                <span style="font-size:11px;font-weight:700;color:var(--blue-navy);" id="activeBorderName">Cream</span>
-              </div>
-              <div class="border-swatch-grid" id="studioBorderSwatches"></div>
-              <div class="border-thickness-row">
-                <span>Ketebalan List Border</span>
-                <div class="thickness-pills" id="studioThicknessPills">
-                  <button type="button" class="thick-pill" data-thick="thin">Tipis</button>
-                  <button type="button" class="thick-pill active" data-thick="medium">Sedang</button>
-                  <button type="button" class="thick-pill" data-thick="wide">Tebal</button>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
 
@@ -1793,7 +1912,7 @@
 
           <div class="ai-btn-row">
             <button class="btn-primary-blue" id="generateAiBtn" type="button">
-              ✨ Racik Poster & Semua Platform
+              ✨ Racik Poster &amp; Semua Platform
             </button>
             <button class="btn-lock" id="lockTextBtn" type="button">
               🔓 Kunci
@@ -1802,7 +1921,7 @@
           <div class="ai-status" id="aiStatus"></div>
         </div>
 
-        <!-- Akses Cepat Swipe Platform (6 Logo Bulat Asli) -->
+        <!-- Akses Cepat Swipe Platform -->
         <div class="ui-card">
           <div class="section-head">
             <h2>3. Buka Swipe Caption Per Platform</h2>
@@ -1897,41 +2016,13 @@
       </div>
 
       <!-- ============================================================
-           TAB 2: POSTER (Mode Poster/Border + Clean Empty Inputs)
+           TAB 2: POSTER (Edit Teks & Foto Poster)
            ============================================================ -->
       <div class="tab-pane" id="tab-poster">
         <div class="ui-card">
           <div class="section-head">
-            <h2>Isi &amp; Tampilan Poster</h2>
+            <h2>Isi &amp; Teks Poster</h2>
             <button type="button" class="btn-copy-pill" id="resetTextBtn">🧹 Kosongkan Teks</button>
-          </div>
-
-          <!-- Sinkron Pilihan Pakai Poster / Tanpa Poster + Border Estetik -->
-          <div class="poster-mode-box">
-            <div class="label-flex">
-              <label>Mode Tampilan Gambar</label>
-              <span style="font-size:11px;font-weight:700;color:var(--blue-primary);" id="posterTabModeHint">Poster Katalog</span>
-            </div>
-            <div class="mode-switch-row">
-              <button type="button" class="mode-switch-btn active" data-poster-mode="poster">🖼️ Pakai Poster</button>
-              <button type="button" class="mode-switch-btn" data-poster-mode="noposter">✨ Tanpa Poster</button>
-            </div>
-
-            <div class="border-picker-panel" id="posterTabBorderPanel">
-              <div class="label-flex">
-                <label>Pilih Warna List / Border Estetik</label>
-                <span style="font-size:11px;font-weight:700;color:var(--blue-navy);" id="posterTabBorderName">Cream</span>
-              </div>
-              <div class="border-swatch-grid" id="posterTabBorderSwatches"></div>
-              <div class="border-thickness-row">
-                <span>Ketebalan List Border</span>
-                <div class="thickness-pills" id="posterTabThicknessPills">
-                  <button type="button" class="thick-pill" data-thick="thin">Tipis</button>
-                  <button type="button" class="thick-pill active" data-thick="medium">Sedang</button>
-                  <button type="button" class="thick-pill" data-thick="wide">Tebal</button>
-                </div>
-              </div>
-            </div>
           </div>
 
           <div class="control-row">
@@ -2001,7 +2092,140 @@
       </div>
 
       <!-- ============================================================
-           TAB 3: PLATFORM & CAPTION (NAVIGASI SWIPE 6 LOGO BULAT TIMBUL KE DEPAN)
+           TAB 3: CUSTOM (Universal Mode Tampilan Gambar, Ukuran Poster,
+           Ukuran Foto, Warna Border List & Ketebalan)
+           ============================================================ -->
+      <div class="tab-pane" id="tab-custom">
+        <!-- 1. Mode Tampilan Gambar -->
+        <div class="ui-card">
+          <div class="section-head">
+            <h2>1. Mode Tampilan Gambar</h2>
+            <span id="customModeBadge">Poster Katalog</span>
+          </div>
+
+          <div class="poster-mode-box">
+            <div class="mode-switch-row">
+              <button type="button" class="mode-switch-btn active" data-poster-mode="poster">🖼️ Pakai Poster</button>
+              <button type="button" class="mode-switch-btn" data-poster-mode="noposter">⬜ Tanpa Poster (1:1)</button>
+            </div>
+            <div class="rule-callout" id="modeBehaviorNote">
+              <strong>Mode Pakai Poster:</strong> Menampilkan desain poster katalog lengkap (judul, harga, catatan &amp; keunggulan).
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Pengaturan Ukuran Universal (Ukuran Poster & Ukuran Foto) -->
+        <div class="ui-card">
+          <div class="section-head">
+            <h2>2. Ukuran Poster &amp; Ukuran Foto (Universal)</h2>
+            <span id="universalDimBadge">1080×1350</span>
+          </div>
+
+          <!-- Ukuran Poster Universal -->
+          <div class="control-group">
+            <div class="label-flex">
+              <label>Ukuran Poster (Mode Pakai Poster)</label>
+              <span style="font-size:11px;font-weight:700;color:var(--blue-primary);" id="activePosterSizeLabel">Ikuti Platform</span>
+            </div>
+            <div class="ratio-pill-grid" id="posterSizeGrid">
+              <button type="button" class="ratio-pill-btn active" data-poster-size="platform">
+                <strong>Platform</strong>
+                <span>Otomatis</span>
+              </button>
+              <button type="button" class="ratio-pill-btn" data-poster-size="square">
+                <strong>1 : 1</strong>
+                <span>1080×1080</span>
+              </button>
+              <button type="button" class="ratio-pill-btn" data-poster-size="ig">
+                <strong>4 : 5</strong>
+                <span>1080×1350</span>
+              </button>
+              <button type="button" class="ratio-pill-btn" data-poster-size="cat34">
+                <strong>3 : 4</strong>
+                <span>1080×1440</span>
+              </button>
+              <button type="button" class="ratio-pill-btn" data-poster-size="tiktok">
+                <strong>9 : 16</strong>
+                <span>1080×1920</span>
+              </button>
+              <button type="button" class="ratio-pill-btn" data-poster-size="x">
+                <strong>16 : 9</strong>
+                <span>1600×900</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Ukuran Foto Universal (Berlaku untuk Tanpa Poster & Bingkai Foto) -->
+          <div class="control-group" style="padding-top:6px; border-top:1px dashed var(--border-light);">
+            <div class="label-flex">
+              <label>Ukuran / Rasio Foto (Tanpa Poster &amp; Bingkai)</label>
+              <span style="font-size:11px;font-weight:700;color:var(--blue-navy);" id="activePhotoRatioLabel">1:1 Kotak</span>
+            </div>
+            <div class="ratio-pill-grid" id="photoRatioGrid">
+              <button type="button" class="ratio-pill-btn active" data-photo-ratio="1:1">
+                <strong>1 : 1</strong>
+                <span>1080×1080</span>
+              </button>
+              <button type="button" class="ratio-pill-btn" data-photo-ratio="auto">
+                <strong>Asli Foto</strong>
+                <span>Sesuai Rasio</span>
+              </button>
+              <button type="button" class="ratio-pill-btn" data-photo-ratio="4:5">
+                <strong>4 : 5</strong>
+                <span>1080×1350</span>
+              </button>
+              <button type="button" class="ratio-pill-btn" data-photo-ratio="3:4">
+                <strong>3 : 4</strong>
+                <span>1080×1440</span>
+              </button>
+              <button type="button" class="ratio-pill-btn" data-photo-ratio="16:9">
+                <strong>16 : 9</strong>
+                <span>1600×900</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Penyesuaian Potongan Foto -->
+          <div class="border-thickness-row" style="padding-top:4px;">
+            <span>Posisi Foto di Bingkai</span>
+            <div class="thickness-pills" id="photoFitPills">
+              <button type="button" class="thick-pill active" data-fit="cover">Penuh (Cover)</button>
+              <button type="button" class="thick-pill" data-fit="contain">Utuh (Tidak Terpotong)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Warna Border List & Ketebalan -->
+        <div class="ui-card">
+          <div class="section-head">
+            <h2>3. Warna Border List &amp; Ketebalan</h2>
+            <span id="activeBorderName">Sage Matcha</span>
+          </div>
+
+          <div class="border-swatch-grid" id="customBorderSwatches"></div>
+
+          <div class="custom-color-bar">
+            <span>Warna Custom Sendiri</span>
+            <div class="custom-color-input-wrap">
+              <span class="custom-hex-tag" id="customHexLabel">#e4ede3</span>
+              <input type="color" id="customBorderColorPicker" value="#e4ede3" title="Pilih warna border list bebas" />
+            </div>
+          </div>
+
+          <div class="border-thickness-row">
+            <span>Ketebalan List Border</span>
+            <div class="thickness-pills" id="customThicknessPills">
+              <button type="button" class="thick-pill" data-thick="none">0px (Polos)</button>
+              <button type="button" class="thick-pill" data-thick="thin">Tipis</button>
+              <button type="button" class="thick-pill active" data-thick="medium">Sedang</button>
+              <button type="button" class="thick-pill" data-thick="wide">Tebal</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================
+           TAB 4: PLATFORM & CAPTION
            ============================================================ -->
       <div class="tab-pane" id="tab-caption">
         <div class="ui-card">
@@ -2014,7 +2238,7 @@
           </div>
         </div>
 
-        <!-- Navigasi Swipe 6 Logo Bulat Timbul Ke Depan -->
+        <!-- Navigasi Swipe 6 Logo Bulat -->
         <div class="ui-card" style="padding: 12px;">
           <div class="section-head">
             <h2>Geser Logo Platform</h2>
@@ -2253,13 +2477,13 @@
       </div>
 
       <!-- ============================================================
-           TAB 4: SIMPAN (Unduh Semua Ukuran & Salin Cepat 6 Platform)
+           TAB 5: SIMPAN (Unduh PNG & Salin Cepat 6 Platform)
            ============================================================ -->
       <div class="tab-pane" id="tab-simpan">
         <div class="ui-card">
           <div class="section-head">
             <h2>Unduh Gambar PNG</h2>
-            <span>Pilih ukuran platform</span>
+            <span id="simpanDimHint">Sesuai ukuran aktif</span>
           </div>
           <div class="quick-grid">
             <button type="button" class="qa-card active-platform" data-export-platform="facebook" data-size="ig" data-w="1080" data-h="1350" data-label="Facebook • 1080×1350">
@@ -2457,7 +2681,7 @@
     </main>
   </div>
 
-  <!-- Bottom Navigation Bar: Pill Highlight -->
+  <!-- Bottom Navigation Bar: Studio, Poster, Custom, Platform, Simpan -->
   <nav class="bottom-nav" aria-label="Navigasi Utama">
     <div class="bottom-nav-inner">
       <button type="button" class="nav-item active" data-tab="studio">
@@ -2465,8 +2689,12 @@
         <span>Studio</span>
       </button>
       <button type="button" class="nav-item" data-tab="poster">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
         <span>Poster</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="custom">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><rect x="7" y="7" width="10" height="10" rx="1.5"/><line x1="3" y1="9" x2="7" y2="9"/><line x1="17" y1="15" x2="21" y2="15"/></svg>
+        <span>Custom</span>
       </button>
       <button type="button" class="nav-item" data-tab="caption">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M9 9l-3 3 3 3"/><path d="M15 9l3 3-3 3"/></svg>
@@ -2502,7 +2730,7 @@
       }
 
       // ============================================================
-      // 6 PLATFORM CONFIGS (MATCHING REFERENCE IMAGE)
+      // 6 PLATFORM CONFIGS
       // ============================================================
       const PLATFORMS = [
         { key: "facebook", name: "Facebook", size: "ig", w: 1080, h: 1350, label: "Facebook • 1080×1350" },
@@ -2514,12 +2742,12 @@
       ];
 
       // ============================================================
-      // AESTHETIC BORDER PRESETS FOR "TANPA POSTER" MODE
+      // BORDER PRESETS FOR UNIVERSAL CUSTOM TAB
       // ============================================================
       const BORDER_PRESETS = [
+        { id: "sage", name: "Sage Matcha", bg: "#e4ede3", line: "#b5cab3" },
         { id: "cream", name: "Cream", bg: "#f8f5ed", line: "#d5cbb6" },
         { id: "white", name: "Pure White", bg: "#ffffff", line: "#e2e8f0" },
-        { id: "sage", name: "Sage Matcha", bg: "#e4ede3", line: "#b5cab3" },
         { id: "sky", name: "Sky Blue", bg: "#e8f1fc", line: "#bfd9f8" },
         { id: "sand", name: "Warm Sand", bg: "#f3e5d8", line: "#d7bda6" },
         { id: "rose", name: "Blush Rose", bg: "#f8e8ec", line: "#e2c0c9" },
@@ -2527,9 +2755,13 @@
         { id: "lilac", name: "Soft Lilac", bg: "#efe9f8", line: "#d2c4ea" }
       ];
 
-      let posterDisplayMode = "poster"; // "poster" | "noposter"
-      let activeBorderPreset = BORDER_PRESETS[0];
-      let activeBorderThickness = "medium"; // "thin" | "medium" | "wide"
+      // Universal Custom State
+      let posterDisplayMode = "poster";      // "poster" | "noposter"
+      let universalPosterSize = "platform";  // "platform" | "square" | "ig" | "cat34" | "tiktok" | "x"
+      let universalPhotoRatio = "1:1";       // "1:1" | "auto" | "4:5" | "3:4" | "16:9"
+      let photoFitMode = "cover";            // "cover" | "contain"
+      let activeBorderPreset = { ...BORDER_PRESETS[0] };
+      let activeBorderThickness = "medium";  // "none" | "thin" | "medium" | "wide"
 
       let activePlatformIdx = 0;
       let currentSize = "ig";
@@ -2544,6 +2776,7 @@
       const posterCard = document.getElementById("posterCard");
       const previewStage = document.getElementById("previewStage");
       const sharedPreviewShell = document.getElementById("sharedPreviewShell");
+      const previewLogoCarouselWrap = document.getElementById("previewLogoCarouselWrap");
       const exportSandbox = document.getElementById("exportSandbox");
       const headerSubText = document.getElementById("headerSubText");
       const previewTitleLabel = document.getElementById("previewTitleLabel");
@@ -2607,40 +2840,145 @@
       const prevSlideBtn = document.getElementById("prevSlideBtn");
       const nextSlideBtn = document.getElementById("nextSlideBtn");
 
-      // ============================================================
-      // INITIALIZE MODE SWITCHER & AESTHETIC BORDER SWATCHES
-      // ============================================================
-      function renderBorderSwatches() {
-        const containers = [
-          document.getElementById("studioBorderSwatches"),
-          document.getElementById("posterTabBorderSwatches")
-        ];
-        containers.forEach(container => {
-          if (!container) return;
-          container.innerHTML = BORDER_PRESETS.map(preset => `
-            <button type="button" class="border-swatch-btn ${preset.id === activeBorderPreset.id ? "active" : ""}" data-border-id="${preset.id}">
-              <span class="swatch-circle" style="background:${preset.bg}; border-color:${preset.line};"></span>
-              <span class="swatch-name">${preset.name}</span>
-            </button>
-          `).join("");
+      const customBorderColorPicker = document.getElementById("customBorderColorPicker");
+      const customHexLabel = document.getElementById("customHexLabel");
 
-          container.querySelectorAll(".border-swatch-btn").forEach(btn => {
-            btn.addEventListener("click", () => {
-              const found = BORDER_PRESETS.find(p => p.id === btn.dataset.borderId);
-              if (!found) return;
-              activeBorderPreset = found;
-              document.getElementById("activeBorderName").textContent = found.name;
-              document.getElementById("posterTabBorderName").textContent = found.name;
-              if (posterDisplayMode === "noposter") {
-                document.getElementById("activeModeHint").textContent = `Border: ${found.name}`;
-                document.getElementById("posterTabModeHint").textContent = `Border: ${found.name}`;
-              }
-              renderBorderSwatches();
-              renderPoster();
-            });
+      // ============================================================
+      // DIMENSION RESOLUTION (UNIVERSAL VS PLATFORM)
+      // ============================================================
+      function resolveActiveDimensions(platformOverride = null) {
+        const plat = platformOverride || PLATFORMS[activePlatformIdx];
+
+        // MODE TANPA POSTER: Selalu universal 1:1 (1080x1080) atau sesuai Ukuran Foto di Custom (TIDAK mengikuti platform)
+        if (posterDisplayMode === "noposter") {
+          if (universalPhotoRatio === "auto" && uploadedImages.length > 0 && uploadedImages[0].width && uploadedImages[0].height) {
+            const natW = uploadedImages[0].width;
+            const natH = uploadedImages[0].height;
+            const w = 1080;
+            const h = Math.max(540, Math.min(1920, Math.round(1080 * (natH / natW))));
+            return { size: "square", w, h, label: `Tanpa Poster • Asli (${w}×${h})` };
+          }
+          if (universalPhotoRatio === "4:5") {
+            return { size: "ig", w: 1080, h: 1350, label: "Tanpa Poster • 4:5 (1080×1350)" };
+          }
+          if (universalPhotoRatio === "3:4") {
+            return { size: "cat34", w: 1080, h: 1440, label: "Tanpa Poster • 3:4 (1080×1440)" };
+          }
+          if (universalPhotoRatio === "16:9") {
+            return { size: "x", w: 1600, h: 900, label: "Tanpa Poster • 16:9 (1600×900)" };
+          }
+          return { size: "square", w: 1080, h: 1080, label: "Tanpa Poster • 1:1 (1080×1080)" };
+        }
+
+        // MODE PAKAI POSTER: Cek apakah Ukuran Poster diset universal atau Ikuti Platform
+        if (universalPosterSize !== "platform") {
+          const map = {
+            square: { size: "square", w: 1080, h: 1080, tag: "1:1" },
+            ig: { size: "ig", w: 1080, h: 1350, tag: "4:5" },
+            cat34: { size: "cat34", w: 1080, h: 1440, tag: "3:4" },
+            tiktok: { size: "tiktok", w: 1080, h: 1920, tag: "9:16" },
+            x: { size: "x", w: 1600, h: 900, tag: "16:9" }
+          };
+          const chosen = map[universalPosterSize] || map.ig;
+          return {
+            size: chosen.size,
+            w: chosen.w,
+            h: chosen.h,
+            label: `Poster ${chosen.tag} • ${chosen.w}×${chosen.h}`
+          };
+        }
+
+        return {
+          size: plat.size,
+          w: plat.w,
+          h: plat.h,
+          label: plat.label
+        };
+      }
+
+      function syncDimensionBadges() {
+        const dims = resolveActiveDimensions();
+        currentSize = dims.size;
+        currentWidth = dims.w;
+        currentHeight = dims.h;
+
+        headerSubText.textContent = dims.label;
+        previewActiveBadge.textContent = dims.label;
+
+        const universalBadge = document.getElementById("universalDimBadge");
+        if (universalBadge) universalBadge.textContent = `${dims.w}×${dims.h}`;
+
+        const simpanHint = document.getElementById("simpanDimHint");
+        if (simpanHint) {
+          simpanHint.textContent = posterDisplayMode === "noposter"
+            ? `Tanpa Poster (${dims.w}×${dims.h})`
+            : (universalPosterSize !== "platform" ? `Universal (${dims.w}×${dims.h})` : "Sesuai ukuran platform");
+        }
+
+        // Update pill dimensions on Simpan tab cards when universal mode overrides platform size
+        document.querySelectorAll("#tab-simpan .qa-card[data-export-platform]").forEach(card => {
+          const pill = card.querySelector(".qa-dim-pill");
+          if (!pill) return;
+          if (posterDisplayMode === "noposter") {
+            pill.textContent = `${dims.w}×${dims.h}`;
+          } else if (universalPosterSize !== "platform") {
+            pill.textContent = `${dims.w}×${dims.h}`;
+          } else {
+            pill.textContent = `${card.dataset.w}×${card.dataset.h}`;
+          }
+        });
+      }
+
+      // ============================================================
+      // CUSTOM TAB INITIALIZATION & LISTENERS
+      // ============================================================
+      function darkenHex(hex, amount = 26) {
+        const clean = hex.replace("#", "");
+        if (clean.length !== 6) return "#cbd5e1";
+        const num = parseInt(clean, 16);
+        const r = Math.max(0, (num >> 16) - amount);
+        const g = Math.max(0, ((num >> 8) & 0x00ff) - amount);
+        const b = Math.max(0, (num & 0x0000ff) - amount);
+        return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+      }
+
+      function renderBorderSwatches() {
+        const container = document.getElementById("customBorderSwatches");
+        if (!container) return;
+        container.innerHTML = BORDER_PRESETS.map(preset => `
+          <button type="button" class="border-swatch-btn ${preset.id === activeBorderPreset.id ? "active" : ""}" data-border-id="${preset.id}">
+            <span class="swatch-circle" style="background:${preset.bg}; border-color:${preset.line};"></span>
+            <span class="swatch-name">${preset.name}</span>
+          </button>
+        `).join("");
+
+        container.querySelectorAll(".border-swatch-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const found = BORDER_PRESETS.find(p => p.id === btn.dataset.borderId);
+            if (!found) return;
+            activeBorderPreset = { ...found };
+            document.getElementById("activeBorderName").textContent = found.name;
+            customBorderColorPicker.value = found.bg;
+            customHexLabel.textContent = found.bg;
+            renderBorderSwatches();
+            renderPoster();
           });
         });
       }
+
+      customBorderColorPicker.addEventListener("input", (e) => {
+        const hex = e.target.value;
+        activeBorderPreset = {
+          id: "custom",
+          name: "Custom",
+          bg: hex,
+          line: darkenHex(hex, 28)
+        };
+        document.getElementById("activeBorderName").textContent = `Custom (${hex})`;
+        customHexLabel.textContent = hex;
+        document.querySelectorAll(".border-swatch-btn").forEach(b => b.classList.remove("active"));
+        renderPoster();
+      });
 
       function setPosterMode(mode) {
         posterDisplayMode = mode === "noposter" ? "noposter" : "poster";
@@ -2650,14 +2988,22 @@
           btn.classList.toggle("active", btn.dataset.posterMode === posterDisplayMode);
         });
 
-        document.getElementById("studioBorderPanel").classList.toggle("show", isNoPoster);
-        document.getElementById("posterTabBorderPanel").classList.toggle("show", isNoPoster);
+        const badge = document.getElementById("customModeBadge");
+        const note = document.getElementById("modeBehaviorNote");
 
-        const hintText = isNoPoster ? `Border: ${activeBorderPreset.name}` : "Poster Katalog";
-        document.getElementById("activeModeHint").textContent = hintText;
-        document.getElementById("posterTabModeHint").textContent = hintText;
-        previewTitleLabel.textContent = isNoPoster ? "Pratinjau Foto + Border" : "Pratinjau Poster";
+        if (isNoPoster) {
+          badge.textContent = "Tanpa Poster (1:1)";
+          note.innerHTML = "<strong>Mode Tanpa Poster:</strong> Ukuran otomatis <strong>1:1 (1080×1080)</strong> (atau sesuai pilihan Ukuran Foto di bawah) dan <strong>tidak mengikuti ukuran platform</strong>.";
+          previewTitleLabel.textContent = "Pratinjau Tanpa Poster (1:1)";
+          previewLogoCarouselWrap.classList.add("is-hidden");
+        } else {
+          badge.textContent = "Poster Katalog";
+          note.innerHTML = "<strong>Mode Pakai Poster:</strong> Menampilkan desain poster katalog lengkap (judul, harga, catatan &amp; keunggulan).";
+          previewTitleLabel.textContent = "Pratinjau Poster";
+          previewLogoCarouselWrap.classList.remove("is-hidden");
+        }
 
+        syncDimensionBadges();
         renderPoster();
       }
 
@@ -2665,10 +3011,63 @@
         btn.addEventListener("click", () => setPosterMode(btn.dataset.posterMode));
       });
 
-      document.querySelectorAll(".thick-pill").forEach(pill => {
+      // Poster Size Universal Buttons
+      document.querySelectorAll("#posterSizeGrid .ratio-pill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          universalPosterSize = btn.dataset.posterSize;
+          document.querySelectorAll("#posterSizeGrid .ratio-pill-btn").forEach(b => {
+            b.classList.toggle("active", b.dataset.posterSize === universalPosterSize);
+          });
+          const labelMap = {
+            platform: "Ikuti Platform",
+            square: "1:1 (1080×1080)",
+            ig: "4:5 (1080×1350)",
+            cat34: "3:4 (1080×1440)",
+            tiktok: "9:16 (1080×1920)",
+            x: "16:9 (1600×900)"
+          };
+          document.getElementById("activePosterSizeLabel").textContent = labelMap[universalPosterSize] || "Ikuti Platform";
+          syncDimensionBadges();
+          renderPoster();
+        });
+      });
+
+      // Photo Ratio Universal Buttons
+      document.querySelectorAll("#photoRatioGrid .ratio-pill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          universalPhotoRatio = btn.dataset.photoRatio;
+          document.querySelectorAll("#photoRatioGrid .ratio-pill-btn").forEach(b => {
+            b.classList.toggle("active", b.dataset.photoRatio === universalPhotoRatio);
+          });
+          const labelMap = {
+            "1:1": "1:1 Kotak",
+            "auto": "Sesuai Foto Asli",
+            "4:5": "4:5 Portrait",
+            "3:4": "3:4 Portrait",
+            "16:9": "16:9 Landscape"
+          };
+          document.getElementById("activePhotoRatioLabel").textContent = labelMap[universalPhotoRatio] || "1:1 Kotak";
+          syncDimensionBadges();
+          renderPoster();
+        });
+      });
+
+      // Photo Fit Pills
+      document.querySelectorAll("#photoFitPills .thick-pill").forEach(pill => {
+        pill.addEventListener("click", () => {
+          photoFitMode = pill.dataset.fit;
+          document.querySelectorAll("#photoFitPills .thick-pill").forEach(p => {
+            p.classList.toggle("active", p.dataset.fit === photoFitMode);
+          });
+          renderPoster();
+        });
+      });
+
+      // Border Thickness Pills
+      document.querySelectorAll("#customThicknessPills .thick-pill").forEach(pill => {
         pill.addEventListener("click", () => {
           activeBorderThickness = pill.dataset.thick;
-          document.querySelectorAll(".thick-pill").forEach(p => {
+          document.querySelectorAll("#customThicknessPills .thick-pill").forEach(p => {
             p.classList.toggle("active", p.dataset.thick === activeBorderThickness);
           });
           renderPoster();
@@ -2706,7 +3105,7 @@
       }
 
       // ============================================================
-      // POP-FORWARD 3D CIRCULAR LOGO SWIPE CAROUSEL ("TIMBUL KE DEPAN")
+      // POP-FORWARD 3D CIRCULAR LOGO SWIPE CAROUSEL
       // ============================================================
       function createPopLogoCarousel(trackEl, stepPx, onCenterChange) {
         let isProgrammatic = false;
@@ -2792,7 +3191,6 @@
 
       // ============================================================
       // PEMBULATAN HARGA OTOMATIS KE KELIPATAN 1.000 TERDEKAT
-      // Patokan 500: < 500 turun (Rp55.499 -> Rp55.000), >= 500 naik (Rp55.573 -> Rp56.000)
       // ============================================================
       function formatRupiahNumber(num) {
         return "Rp" + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
@@ -2837,7 +3235,7 @@
       });
 
       // ============================================================
-      // NAVIGATION TABS
+      // NAVIGATION TABS (STUDIO, POSTER, CUSTOM, PLATFORM, SIMPAN)
       // ============================================================
       const navItems = document.querySelectorAll(".nav-item");
       const tabPanes = document.querySelectorAll(".tab-pane");
@@ -2846,7 +3244,7 @@
         navItems.forEach(n => n.classList.toggle("active", n.dataset.tab === targetTab));
         tabPanes.forEach(p => p.classList.toggle("active", p.id === `tab-${targetTab}`));
 
-        if (targetTab === "studio" || targetTab === "poster") {
+        if (targetTab === "studio" || targetTab === "poster" || targetTab === "custom") {
           sharedPreviewShell.classList.remove("hidden");
           requestAnimationFrame(() => {
             scalePreview();
@@ -2878,11 +3276,7 @@
         activePlatformIdx = clamped;
         const plat = PLATFORMS[clamped];
 
-        currentSize = plat.size;
-        currentWidth = plat.w;
-        currentHeight = plat.h;
-        headerSubText.textContent = plat.label;
-        previewActiveBadge.textContent = plat.label;
+        syncDimensionBadges();
 
         document.querySelectorAll(".swipe-dot").forEach(d => {
           d.classList.toggle("active", parseInt(d.dataset.slide, 10) === clamped);
@@ -2949,7 +3343,7 @@
         });
       });
 
-      // Touch swipe gesture directly on the Poster Preview Stage
+      // Touch swipe gesture on Preview Stage (when in Pakai Poster mode)
       let touchStartX = 0;
       let touchStartY = 0;
       previewStage.addEventListener("touchstart", (e) => {
@@ -2960,6 +3354,7 @@
       }, { passive: true });
 
       previewStage.addEventListener("touchend", (e) => {
+        if (posterDisplayMode === "noposter") return;
         if (e.changedTouches.length === 1) {
           const dx = e.changedTouches[0].clientX - touchStartX;
           const dy = e.changedTouches[0].clientY - touchStartY;
@@ -2978,23 +3373,26 @@
       }, { passive: true });
 
       // ============================================================
-      // EXPORT PNG PER PLATFORM (SUPPORTS BOTH POSTER & NO-POSTER BORDER)
+      // EXPORT PNG PER PLATFORM (RESPECTS UNIVERSAL 1:1 / CUSTOM SIZE)
       // ============================================================
-      async function generateAndDownloadPng(platformKey, size, width, height, label) {
+      async function generateAndDownloadPng(platformKey, fallbackSize, fallbackW, fallbackH, fallbackLabel) {
         const foundIdx = PLATFORMS.findIndex(p => p.key === platformKey);
         if (foundIdx !== -1) {
           setActivePlatform(foundIdx, true, false);
-        } else {
-          currentSize = size;
-          currentWidth = width;
-          currentHeight = height;
-          headerSubText.textContent = label;
-          renderPoster();
         }
+
+        const platObj = foundIdx !== -1
+          ? PLATFORMS[foundIdx]
+          : { key: platformKey, size: fallbackSize, w: fallbackW, h: fallbackH, label: fallbackLabel };
+
+        const dims = resolveActiveDimensions(platObj);
+        const size = dims.size;
+        const width = dims.w;
+        const height = dims.h;
 
         const matchingBtns = document.querySelectorAll(`[data-export-platform="${platformKey}"]`);
         matchingBtns.forEach(b => b.classList.add("is-busy"));
-        showToast(`⏳ Menyiapkan gambar ${platformKey.toUpperCase()} (${width}×${height})...`);
+        showToast(`⏳ Menyiapkan gambar (${width}×${height})...`);
 
         try {
           const isNoPoster = posterDisplayMode === "noposter";
@@ -3009,7 +3407,7 @@
             exportCard.style.padding = `${padPx}px`;
           }
 
-          exportCard.innerHTML = buildCardInnerHtml();
+          exportCard.innerHTML = buildCardInnerHtml(size);
 
           exportSandbox.innerHTML = "";
           exportSandbox.appendChild(exportCard);
@@ -3021,7 +3419,7 @@
             height: height,
             scale: 1,
             useCORS: true,
-            backgroundColor: isNoPoster ? activeBorderPreset.bg : "#f8f5ed",
+            backgroundColor: isNoPoster ? activeBorderPreset.bg : "#e4ede3",
             logging: false
           });
 
@@ -3032,15 +3430,17 @@
             .replace(/[^a-z0-9]+/g, "-")
             .replace(/(^-|-$)/g, "");
           const edCode = inputNumber.value.replace(/[^a-zA-Z0-9]/g, "") || "001";
-          const modeTag = isNoPoster ? `border-${activeBorderPreset.id}` : "poster";
-          const fileName = `${edCode}-${platformKey}-${modeTag}-${cleanTitle}-${width}x${height}.png`;
+          const modeTag = isNoPoster
+            ? (activeBorderThickness === "none" ? "noborder-1x1" : `border-${activeBorderPreset.id}`)
+            : `poster-${platformKey}`;
+          const fileName = `${edCode}-${modeTag}-${cleanTitle}-${width}x${height}.png`;
 
           const link = document.createElement("a");
           link.download = fileName;
           link.href = canvas.toDataURL("image/png");
           link.click();
 
-          showToast(`✅ Gambar ${platformKey.toUpperCase()} (${width}×${height}) terunduh!`);
+          showToast(`✅ Gambar (${width}×${height}) berhasil terunduh!`);
         } catch (err) {
           alert("Gagal menyimpan gambar: " + err.message);
         } finally {
@@ -3061,7 +3461,7 @@
       });
 
       // ============================================================
-      // RESET TEXT TO CLEAN EMPTY TEMPLATE (Keeps CEKDULU.CHECKOUT)
+      // RESET TEXT TO CLEAN EMPTY TEMPLATE
       // ============================================================
       resetTextBtn.addEventListener("click", () => {
         inputNumber.value = "";
@@ -3236,7 +3636,7 @@
         if (count === 0) {
           return `
             <div class="image-placeholder">
-              <span>Area Foto Produk (1:1)</span>
+              <span>Area Foto Produk</span>
               <small>Pilih foto di tab Studio untuk mengisi bingkai ini</small>
             </div>
           `;
@@ -3246,6 +3646,7 @@
         const brightness = brightnessRange.value;
         const displayCount = Math.min(count, 4);
         const gridClass = `count-${displayCount}`;
+        const bgSizeCss = photoFitMode === "contain" ? "contain" : "cover";
 
         let slotsHtml = "";
         for (let i = 0; i < displayCount; i++) {
@@ -3255,7 +3656,7 @@
             : "";
           slotsHtml += `
             <div class="photo-slot">
-              <div class="photo-bg" style="background-image: url('${imgObj.dataUrl}'); transform: scale(${zoom}); filter: brightness(${brightness});"></div>
+              <div class="photo-bg" style="background-image: url('${imgObj.dataUrl}'); background-size: ${bgSizeCss}; transform: scale(${zoom}); filter: brightness(${brightness});"></div>
               ${extraBadge}
             </div>
           `;
@@ -3283,6 +3684,7 @@
             const removeIdx = parseInt(btn.dataset.idx, 10);
             uploadedImages.splice(removeIdx, 1);
             renderThumbnails();
+            syncDimensionBadges();
             renderPoster();
           });
         });
@@ -3302,12 +3704,47 @@
       }
 
       function getBorderPaddingPx(size) {
+        if (activeBorderThickness === "none") return 0;
         const scaleBase = size === "tiktok" ? 1.15 : size === "x" ? 0.92 : 1;
         const map = { thin: 34, medium: 64, wide: 104 };
         return Math.round((map[activeBorderThickness] || 64) * scaleBase);
       }
 
-      function buildCardInnerHtml() {
+      function getCustomPhotoWrapInlineStyle(size) {
+        if (universalPhotoRatio === "1:1") return "";
+        const baseMap = {
+          ig: 630,
+          square: 470,
+          cat34: 670,
+          tiktok: 820,
+          x: 700
+        };
+        const baseBox = baseMap[size] || 630;
+        let ratio = 1;
+
+        if (universalPhotoRatio === "auto" && uploadedImages.length > 0 && uploadedImages[0].width && uploadedImages[0].height) {
+          ratio = uploadedImages[0].width / uploadedImages[0].height;
+        } else if (universalPhotoRatio === "4:5") {
+          ratio = 4 / 5;
+        } else if (universalPhotoRatio === "3:4") {
+          ratio = 3 / 4;
+        } else if (universalPhotoRatio === "16:9") {
+          ratio = 16 / 9;
+        }
+
+        let w = baseBox;
+        let h = baseBox;
+        if (ratio > 1) {
+          w = Math.min(size === "x" ? 760 : 920, Math.round(baseBox * Math.min(ratio, 1.45)));
+          h = Math.round(w / ratio);
+        } else if (ratio < 1) {
+          h = baseBox;
+          w = Math.round(h * Math.max(ratio, 0.65));
+        }
+        return `style="width:${w}px; height:${h}px;"`;
+      }
+
+      function buildCardInnerHtml(targetSize = currentSize) {
         const rawNum = inputNumber.value.trim();
         const isNumEmpty = !rawNum;
         const num = rawNum || "No. ---";
@@ -3315,18 +3752,19 @@
 
         const imageHtml = buildImageCollageHtml();
 
-        // MODE TANPA POSTER: Hanya Foto Produk + List Border Warna Estetik
+        // MODE TANPA POSTER: Universal 1:1 (atau rasio foto pilihan di Custom) + Border List
         if (posterDisplayMode === "noposter") {
+          const isZeroBorder = activeBorderThickness === "none";
           return `
             <div class="noposter-outer-frame">
-              <div class="noposter-inner-mat" style="border: 3px solid ${activeBorderPreset.line}; background:${activeBorderPreset.bg};">
+              <div class="noposter-inner-mat ${isZeroBorder ? "is-borderless" : ""}" style="${isZeroBorder ? "border:none;" : `border: 3px solid ${activeBorderPreset.line};`} background:${activeBorderPreset.bg};">
                 ${imageHtml}
               </div>
             </div>
           `;
         }
 
-        // MODE PAKAI POSTER: Poster Katalog Lengkap
+        // MODE PAKAI POSTER: Desain Asli Poster Katalog
         const brand = inputBrand.value.trim() || "CEKDULU.CHECKOUT";
 
         const rawCategory = inputCategory.value.trim();
@@ -3379,8 +3817,10 @@
               .map(b => `<span class="hc-spec-chip">${escapeHtml(b)}</span>`)
               .join("");
 
+        const photoWrapStyle = getCustomPhotoWrapInlineStyle(targetSize);
+
         const photoBlockHtml = `
-          <div class="hc-photo-wrap">
+          <div class="hc-photo-wrap" ${photoWrapStyle}>
             <div class="hc-tape"></div>
             <div class="hc-price-badge ${isPriceEmpty ? "is-empty" : ""}">
               ${priceTopLabel ? `<small>${escapeHtml(priceTopLabel)}</small>` : ""}
@@ -3403,7 +3843,7 @@
           </div>
         `;
 
-        if (currentSize === "x") {
+        if (targetSize === "x") {
           return `
             ${photoBlockHtml}
             <div class="hc-body">
@@ -3461,7 +3901,7 @@
           posterCard.style.padding = "";
         }
 
-        posterCard.innerHTML = buildCardInnerHtml();
+        posterCard.innerHTML = buildCardInnerHtml(currentSize);
         scalePreview();
       }
 
@@ -3487,10 +3927,27 @@
         return Promise.all(
           Array.from(fileList).map(file => new Promise(resolve => {
             const reader = new FileReader();
-            reader.onload = ev => resolve({
-              dataUrl: ev.target.result,
-              mimeType: file.type || "image/jpeg"
-            });
+            reader.onload = ev => {
+              const dataUrl = ev.target.result;
+              const imgObj = new Image();
+              imgObj.onload = () => {
+                resolve({
+                  dataUrl,
+                  mimeType: file.type || "image/jpeg",
+                  width: imgObj.naturalWidth || 1080,
+                  height: imgObj.naturalHeight || 1080
+                });
+              };
+              imgObj.onerror = () => {
+                resolve({
+                  dataUrl,
+                  mimeType: file.type || "image/jpeg",
+                  width: 1080,
+                  height: 1080
+                });
+              };
+              imgObj.src = dataUrl;
+            };
             reader.readAsDataURL(file);
           }))
         );
@@ -3503,6 +3960,7 @@
         hasGeneratedForCurrentProduct = false;
         setTextLock(false);
         renderThumbnails();
+        syncDimensionBadges();
         renderPoster();
       });
 
@@ -3512,6 +3970,7 @@
         uploadedImages = uploadedImages.concat(newImgs);
         imageInput.value = "";
         renderThumbnails();
+        syncDimensionBadges();
         renderPoster();
 
         if (autoGenOnUpload.checked && geminiApiKeyInput.value.trim() && !isTextLocked && !hasGeneratedForCurrentProduct) {
@@ -3539,7 +3998,7 @@
       });
 
       // ============================================================
-      // GENERATE ALL PLATFORMS WITH GEMINI 2.5 FLASH / 2.5 FLASH-LITE / 3.5 FLASH-LITE
+      // GENERATE ALL PLATFORMS WITH GEMINI
       // ============================================================
       async function generateWithGemini(isManualClick = true) {
         if (isTextLocked && !isManualClick) return;
@@ -3574,30 +4033,30 @@ Baca semua gambar yang dilampirkan (foto produk & screenshot halaman Shopee). Ji
 
 ATURAN WAJIB UMUM:
 1. **PEMBULATAN HARGA OTOMATIS KE RIBUAN TERDEKAT (PATOKAN 500):**
-   - Semua nominal harga wajib dibulatkan ke kelipatan Rp1.000 terdekat berdasarkan angka ratusan (500):
-     * Ratusan < 500 dibulatkan ke bawah (contoh: Rp55.499 -> Rp55.000).
-     * Ratusan >= 500 dibulatkan ke atas (contoh: Rp55.573 -> Rp56.000, Rp29.500 -> Rp30.000).
-   - Format penulisan: "Rp56.000" atau "Mulai Rp56.000" (tanpa spasi setelah Rp).
+  - Semua nominal harga wajib dibulatkan ke kelipatan Rp1.000 terdekat berdasarkan angka ratusan (500):
+    - Ratusan < 500 dibulatkan ke bawah (contoh: Rp55.499 -> Rp55.000).
+    - Ratusan >= 500 dibulatkan ke atas (contoh: Rp55.573 -> Rp56.000, Rp29.500 -> Rp30.000).
+  - Format penulisan: "Rp56.000" atau "Mulai Rp56.000" (tanpa spasi setelah Rp).
 2. **GAYA BAHASA MANUSIA (ANTI-KAKU & ANTI-AI):**
-   - Tulis seperti cerita jujur ke teman lewat chat WA.
-   - HARAM memakai kata-kata klise AI seperti: "solusi tepat", "solusi praktis", "hadir untuk", "tingkatkan kualitas", "revolusioner", "nikmati kemudahan", "didesain khusus", "sempurna untuk", "wajib punya", "tidak hanya itu", "dengan demikian".
+  - Tulis seperti cerita jujur ke teman lewat chat WA.
+  - HARAM memakai kata-kata klise AI seperti: "solusi tepat", "solusi praktis", "hadir untuk", "tingkatkan kualitas", "revolusioner", "nikmati kemudahan", "didesain khusus", "sempurna untuk", "wajib punya", "tidak hanya itu", "dengan demikian".
 3. **JARAK PARAGRAF RAPI:** Gunakan baris kosong ganda (\\n\\n) antar paragraf.
 
 KETENTUAN KHUSUS PER PLATFORM:
 1. **caption_facebook (KHUSUS FACEBOOK — TANPA NOMOR KATALOG):**
-   - DILARANG mencantumkan nomor katalog / "No. ${editionNumber}" di caption Facebook! Gunakan **MURNI NAMA PRODUK** saja.
-   - Berisi: Hook 3 detik + Nama produk & deskripsi manfaatnya + Poin spesifikasi/keunggulan penting (pakai simbol •) + Harga bulat otomatis + ${userShopeeLink ? `Link Shopee: ${userShopeeLink}` : "Ajakan cek link di komentar"} + 3-5 tagar Facebook.
+  - DILARANG mencantumkan nomor katalog / "No. ${editionNumber}" di caption Facebook! Gunakan **MURNI NAMA PRODUK** saja.
+  - Berisi: Hook 3 detik + Nama produk & deskripsi manfaatnya + Poin spesifikasi/keunggulan penting (pakai simbol •) + Harga bulat otomatis + ${userShopeeLink ? `Link Shopee: ${userShopeeLink}` : "Ajakan cek link di komentar"} + 3-5 tagar Facebook.
 2. **caption_instagram (KHUSUS INSTAGRAM — PAKAI NOMOR KATALOG):**
-   - Hook 3 detik + CTA menuju nomor katalog ("Yang mau cek barangnya langsung klik link di bio, cari nomor ${editionNumber} ya!") + cerita review jujur + poin keunggulan (•) + harga bulat + tagar IG.
+  - Hook 3 detik + CTA menuju nomor katalog ("Yang mau cek barangnya langsung klik link di bio, cari nomor ${editionNumber} ya!") + cerita review jujur + poin keunggulan (•) + harga bulat + tagar IG.
 3. **caption_tiktok (KHUSUS TIKTOK — PAKAI NOMOR KATALOG):**
-   - Hook 3 detik bikin stop scroll + CTA nomor katalog ("Cek nomor ${editionNumber} di bio / keranjang!") + 2-3 poin singkat keunggulan & harga bulat + 4 tagar TikTok.
+  - Hook 3 detik bikin stop scroll + CTA nomor katalog ("Cek nomor ${editionNumber} di bio / keranjang!") + 2-3 poin singkat keunggulan & harga bulat + 4 tagar TikTok.
 4. **caption_x (KHUSUS X — MAKSIMAL 245 KARAKTER):**
-   - Sangat ringkas (WAJIB di bawah 245 karakter), berisi Hook 1 kalimat + CTA nomor katalog (${editionNumber}) + harga bulat + 2 tagar.
+  - Sangat ringkas (WAJIB di bawah 245 karakter), berisi Hook 1 kalimat + CTA nomor katalog (${editionNumber}) + harga bulat + 2 tagar.
 5. **caption_threads (KHUSUS THREADS — MAKSIMAL 450 KARAKTER):**
-   - Gaya ngobrol santai seperti curhat review ke teman (maksimal 450 karakter), berisi Hook 1 kalimat + pengalaman pemakaian + CTA nomor katalog (${editionNumber}) di bio + harga bulat.
+  - Gaya ngobrol santai seperti curhat review ke teman (maksimal 450 karakter), berisi Hook 1 kalimat + pengalaman pemakaian + CTA nomor katalog (${editionNumber}) di bio + harga bulat.
 6. **pinterest_judul & pinterest_deskripsi (KHUSUS PINTEREST):**
-   - **pinterest_judul**: Judul Pin SEO-friendly (maksimal 80 karakter), **DILARANG KERAS** memasukkan kode/nomor katalog. Murni nama & manfaat produk.
-   - **pinterest_deskripsi**: Hook 3 detik + CTA nomor katalog ("Cek nomor ${editionNumber} di link bio ya!") + penjelasan bahan/ukuran/manfaat + harga bulat + 5-7 tagar Pinterest.
+  - **pinterest_judul**: Judul Pin SEO-friendly (maksimal 80 karakter), **DILARANG KERAS** memasukkan kode/nomor katalog. Murni nama & manfaat produk.
+  - **pinterest_deskripsi**: Hook 3 detik + CTA nomor katalog ("Cek nomor ${editionNumber} di link bio ya!") + penjelasan bahan/ukuran/manfaat + harga bulat + 5-7 tagar Pinterest.
 
 Keluarkan HANYA JSON murni tanpa markdown:
 {
@@ -3792,6 +4251,7 @@ Keluarkan HANYA JSON murni tanpa markdown:
       renderThumbnails();
       updateSsUi();
       updateCharCounters();
+      syncDimensionBadges();
       renderPoster();
       requestAnimationFrame(() => {
         previewLogoCarousel.scrollToIndex(0, false);
