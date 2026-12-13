@@ -233,7 +233,7 @@
     }
 
     /* ============================================================
-       POP-FORWARD LOGO-ONLY SWIPE CAROUSEL ("TIMBUL GESER / TIMBUL KE DEPAN")
+       POP-FORWARD CIRCULAR LOGO SWIPE CAROUSEL ("TIMBUL GESER / TIMBUL KE DEPAN")
        ============================================================ */
     .logo-pop-carousel-wrap {
       position: relative;
@@ -271,7 +271,7 @@
       scroll-behavior: smooth;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
-      padding: 13px calc(50% - 27px);
+      padding: 14px calc(50% - 27px);
       user-select: none;
     }
     .logo-pop-track::-webkit-scrollbar {
@@ -283,27 +283,29 @@
       width: 54px;
       height: 54px;
       scroll-snap-align: center;
-      border-radius: 16px;
-      border: 1.5px solid #dbeafe;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
       background: #ffffff;
+      padding: 0;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       position: relative;
       will-change: transform, opacity;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .logo-pop-item svg {
-      width: 30px;
-      height: 30px;
+      width: 100%;
+      height: 100%;
       display: block;
+      border-radius: 50%;
       pointer-events: none;
     }
     .logo-pop-item.is-center {
-      border: 2px solid var(--blue-primary);
-      background: #ffffff;
-      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.26), 0 0 0 4px rgba(37, 99, 235, 0.12);
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.32), 0 0 0 3.5px var(--blue-primary);
     }
 
     /* Compact variant for Preview Card top bar */
@@ -312,17 +314,13 @@
     }
     .logo-pop-carousel-wrap.is-compact .logo-pop-track {
       gap: 12px;
-      padding: 10px calc(50% - 23px);
+      padding: 11px calc(50% - 23px);
     }
     .logo-pop-carousel-wrap.is-compact .logo-pop-item {
       flex: 0 0 46px;
       width: 46px;
       height: 46px;
-      border-radius: 14px;
-    }
-    .logo-pop-carousel-wrap.is-compact .logo-pop-item svg {
-      width: 26px;
-      height: 26px;
+      border-radius: 50%;
     }
 
     /* ============================================================
@@ -968,17 +966,18 @@
     .slide-logo-box {
       width: 38px;
       height: 38px;
-      border-radius: 12px;
-      background: #f8fafc;
-      border: 1px solid var(--border-light);
+      border-radius: 50%;
+      background: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12);
     }
     .slide-logo-box svg {
-      width: 24px;
-      height: 24px;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
     }
     .slide-title-group h3 {
       font-size: 14.5px;
@@ -1057,7 +1056,7 @@
     }
 
     /* ============================================================
-       QUICK ACCESS / SIMPAN PLATFORM GRID (WITH VECTOR LOGOS)
+       QUICK ACCESS / SIMPAN PLATFORM GRID (CIRCULAR LOGOS)
        ============================================================ */
     .quick-grid {
       display: grid;
@@ -1105,18 +1104,18 @@
     .qa-logo-badge {
       width: 38px;
       height: 38px;
-      border-radius: 11px;
+      border-radius: 50%;
       background: #ffffff;
-      border: 1px solid #dbeafe;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12);
     }
     .qa-logo-badge svg {
-      width: 24px;
-      height: 24px;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
     }
 
     .qa-dim-pill {
@@ -1521,55 +1520,53 @@
 </head>
 <body>
 
-  <!-- Reusable Official Vector Platform Logos -->
+  <!-- Circular Vector Platform Logos Matching Reference Image -->
   <svg style="display:none;" aria-hidden="true">
     <defs>
-      <radialGradient id="igBrandGrad" cx="30%" cy="107%" r="150%">
-        <stop offset="0%" stop-color="#fdf497"/>
-        <stop offset="5%" stop-color="#fdf497"/>
-        <stop offset="45%" stop-color="#fd5949"/>
-        <stop offset="60%" stop-color="#d6249f"/>
-        <stop offset="90%" stop-color="#285AEB"/>
+      <radialGradient id="igCircleGrad" cx="28%" cy="105%" r="145%">
+        <stop offset="0%" stop-color="#feda75"/>
+        <stop offset="22%" stop-color="#fa7e1e"/>
+        <stop offset="52%" stop-color="#d62976"/>
+        <stop offset="78%" stop-color="#962fbf"/>
+        <stop offset="100%" stop-color="#4f5bd5"/>
       </radialGradient>
     </defs>
 
-    <!-- 1. Facebook Official Vector Logo -->
-    <symbol id="vec-facebook" viewBox="0 0 24 24">
-      <rect width="24" height="24" rx="6" fill="#1877F2"/>
-      <path d="M15.65 12.85L16.12 9.78H13.17V7.79C13.17 6.95 13.58 6.13 14.9 6.13H16.24V3.52C16.24 3.52 15.02 3.31 13.86 3.31C11.43 3.31 9.84 4.78 9.84 7.45V9.78H7.14V12.85H9.84V20.69H13.17V12.85H15.65Z" fill="#FFFFFF"/>
+    <!-- 1. Facebook Circular Vector Logo (Blue Circle + White 'f') -->
+    <symbol id="vec-facebook" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="24" fill="#1877F2"/>
+      <path d="M29.6 26.2L30.45 20.65H25.1V17.05C25.1 15.53 25.84 14.05 28.23 14.05H30.66V9.33C30.66 9.33 28.46 8.95 26.35 8.95C21.95 8.95 19.08 11.62 19.08 16.44V20.65H14.2V26.2H19.08V40.4C20.66 40.66 22.31 40.8 24 40.8C24.37 40.8 24.74 40.79 25.1 40.77V26.2H29.6Z" fill="#FFFFFF"/>
     </symbol>
 
-    <!-- 2. Instagram Official Vector Logo -->
-    <symbol id="vec-instagram" viewBox="0 0 24 24">
-      <rect width="24" height="24" rx="6" fill="url(#igBrandGrad)"/>
-      <rect x="4.5" y="4.5" width="15" height="15" rx="4.2" fill="none" stroke="#FFFFFF" stroke-width="1.9"/>
-      <circle cx="12" cy="12" r="3.6" fill="none" stroke="#FFFFFF" stroke-width="1.9"/>
-      <circle cx="16.65" cy="7.35" r="1.15" fill="#FFFFFF"/>
+    <!-- 2. Instagram Circular Vector Logo (Gradient Circle + White Camera) -->
+    <symbol id="vec-instagram" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="24" fill="url(#igCircleGrad)"/>
+      <rect x="11.5" y="11.5" width="25" height="25" rx="7" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+      <circle cx="24" cy="24" r="5.9" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+      <circle cx="31.5" cy="16.5" r="1.8" fill="#FFFFFF"/>
     </symbol>
 
-    <!-- 3. Pinterest Official Vector Logo -->
-    <symbol id="vec-pinterest" viewBox="0 0 24 24">
-      <rect width="24" height="24" rx="6" fill="#E60023"/>
-      <path d="M12.2 4.6C8.05 4.6 5.8 7.38 5.8 10.42C5.8 11.83 6.55 13.59 7.77 14.16C7.95 14.25 8.11 14.16 8.16 13.97C8.2 13.82 8.37 13.13 8.45 12.81C8.48 12.69 8.47 12.6 8.37 12.48C7.96 11.98 7.64 11.07 7.64 10.07C7.64 7.74 9.39 5.99 11.92 5.99C14.12 5.99 15.66 7.33 15.66 9.44C15.66 11.97 14.43 13.72 12.81 13.72C11.87 13.72 11.17 12.95 11.39 12C11.66 10.87 12.18 9.65 12.18 8.83C12.18 8.09 11.79 7.48 10.97 7.48C10.01 7.48 9.24 8.47 9.24 9.79C9.24 10.63 9.52 11.2 9.52 11.2L8.36 16.12C8.06 17.39 8.27 18.92 8.32 19.08C8.35 19.18 8.48 19.21 8.54 19.12C8.64 18.99 9.81 17.44 10.22 15.99L10.91 13.33C11.29 14.05 12.37 14.66 13.52 14.66C16.84 14.66 19.1 11.64 19.1 8.27C19.1 5.45 16.51 4.6 12.2 4.6Z" fill="#FFFFFF"/>
+    <!-- 3. Pinterest Circular Vector Logo (Red Circle + White 'P') -->
+    <symbol id="vec-pinterest" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="24" fill="#E60023"/>
+      <path d="M24.4 10.2C16.5 10.2 12.2 15.5 12.2 21.3C12.2 24 13.6 27.3 15.9 28.4C16.3 28.6 16.6 28.4 16.7 28C16.8 27.7 17.1 26.4 17.25 25.8C17.3 25.6 17.28 25.4 17.1 25.2C16.3 24.2 15.7 22.5 15.7 20.6C15.7 16.2 19 12.8 23.85 12.8C28.05 12.8 31 15.35 31 19.4C31 24.2 28.65 27.55 25.55 27.55C23.75 27.55 22.4 26.08 22.85 24.25C23.36 22.1 24.35 19.8 24.35 18.2C24.35 16.8 23.6 15.65 22.05 15.65C20.2 15.65 18.75 17.55 18.75 20.05C18.75 21.65 19.28 22.75 19.28 22.75L17.08 32.1C16.5 34.5 16.9 37.4 17 37.7C17.05 37.9 17.3 37.95 17.42 37.78C17.6 37.54 19.85 34.6 20.62 31.85L21.95 26.8C22.68 28.18 24.75 29.35 26.95 29.35C33.25 29.35 37.55 23.6 37.55 17.18C37.55 11.82 32.6 10.2 24.4 10.2Z" fill="#FFFFFF"/>
     </symbol>
 
-    <!-- 4. TikTok Official Vector Logo -->
-    <symbol id="vec-tiktok" viewBox="0 0 24 24">
-      <rect width="24" height="24" rx="6" fill="#0F172A"/>
-      <path d="M16.7 8.4C15.65 7.72 14.95 6.56 14.84 5.25H12.74V14.65C12.74 15.75 11.85 16.64 10.75 16.64C9.65 16.64 8.76 15.75 8.76 14.65C8.76 13.55 9.65 12.66 10.75 12.66C10.95 12.66 11.15 12.69 11.34 12.75V10.55C11.15 10.52 10.95 10.5 10.75 10.5C8.46 10.5 6.6 12.36 6.6 14.65C6.6 16.94 8.46 18.8 10.75 18.8C13.04 18.8 14.9 16.94 14.9 14.65V9.82C15.76 10.45 16.82 10.82 17.96 10.82V8.72C17.5 8.72 17.08 8.6 16.7 8.4Z" fill="#25F4EE" transform="translate(-0.55, -0.45)"/>
-      <path d="M16.7 8.4C15.65 7.72 14.95 6.56 14.84 5.25H12.74V14.65C12.74 15.75 11.85 16.64 10.75 16.64C9.65 16.64 8.76 15.75 8.76 14.65C8.76 13.55 9.65 12.66 10.75 12.66C10.95 12.66 11.15 12.69 11.34 12.75V10.55C11.15 10.52 10.95 10.5 10.75 10.5C8.46 10.5 6.6 12.36 6.6 14.65C6.6 16.94 8.46 18.8 10.75 18.8C13.04 18.8 14.9 16.94 14.9 14.65V9.82C15.76 10.45 16.82 10.82 17.96 10.82V8.72C17.5 8.72 17.08 8.6 16.7 8.4Z" fill="#FE2C55" transform="translate(0.55, 0.45)"/>
-      <path d="M16.7 8.4C15.65 7.72 14.95 6.56 14.84 5.25H12.74V14.65C12.74 15.75 11.85 16.64 10.75 16.64C9.65 16.64 8.76 15.75 8.76 14.65C8.76 13.55 9.65 12.66 10.75 12.66C10.95 12.66 11.15 12.69 11.34 12.75V10.55C11.15 10.52 10.95 10.5 10.75 10.5C8.46 10.5 6.6 12.36 6.6 14.65C6.6 16.94 8.46 18.8 10.75 18.8C13.04 18.8 14.9 16.94 14.9 14.65V9.82C15.76 10.45 16.82 10.82 17.96 10.82V8.72C17.5 8.72 17.08 8.6 16.7 8.4Z" fill="#FFFFFF"/>
+    <!-- 4. TikTok Circular Vector Logo (Black Circle + Crisp White Musical Note) -->
+    <symbol id="vec-tiktok" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="24" fill="#0B0B0C"/>
+      <path d="M32.4 16.8C30.4 15.5 29.05 13.3 28.85 10.8H24.85V28.7C24.85 30.8 23.15 32.5 21.05 32.5C18.95 32.5 17.25 30.8 17.25 28.7C17.25 26.6 18.95 24.9 21.05 24.9C21.45 24.9 21.82 24.96 22.18 25.08V20.9C21.82 20.84 21.44 20.8 21.05 20.8C16.68 20.8 13.15 24.34 13.15 28.7C13.15 33.06 16.68 36.6 21.05 36.6C25.42 36.6 28.95 33.06 28.95 28.7V19.5C30.6 20.7 32.62 21.4 34.8 21.4V17.4C33.92 17.4 33.12 17.18 32.4 16.8Z" fill="#FFFFFF"/>
     </symbol>
 
-    <!-- 5. X & Threads Official Vector Logo -->
-    <symbol id="vec-x" viewBox="0 0 24 24">
-      <rect width="24" height="24" rx="6" fill="#0F1419"/>
-      <!-- Official X mark on left -->
-      <path d="M9.65 6.5H11.3L8.22 10.02L11.85 14.8H9.01L6.78 11.89L4.24 14.8H2.58L5.87 11.03L2.4 6.5H5.31L7.32 9.16L9.65 6.5ZM9.07 13.96H9.99L4.76 7.3H3.78L9.07 13.96Z" fill="#FFFFFF" transform="translate(0.4, 1.35) scale(0.95)"/>
-      <!-- Divider -->
-      <line x1="12.5" y1="6.5" x2="12.5" y2="17.5" stroke="#334155" stroke-width="1"/>
-      <!-- Official Threads @ loop mark on right -->
-      <path d="M18.3 11.6C18.2 10.1 17.3 9.2 15.9 9.2C14.6 9.2 13.8 10.1 13.8 11.4C13.8 12.7 14.6 13.5 15.8 13.5C16.7 13.5 17.4 13 17.6 12.3V13.1C17.6 14.2 16.9 14.9 15.7 14.9C14.4 14.9 13.5 14 13.5 12.3C13.5 10.2 14.7 8.7 16.6 8.7C18.5 8.7 19.8 10 19.8 12.1C19.8 14.4 18.3 16.1 15.9 16.1C14.7 16.1 13.7 15.7 13.1 15" fill="none" stroke="#FFFFFF" stroke-width="1.35" stroke-linecap="round" transform="translate(0.7, -0.3)"/>
+    <!-- 5. X & Threads Circular Vector Logo (Black Circle + White X & Threads Marks) -->
+    <symbol id="vec-x" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="24" fill="#0B0B0C"/>
+      <!-- White X mark -->
+      <path d="M19.3 13H22.6L16.44 20.04L23.7 29.6H18.02L13.56 23.78L8.48 29.6H5.16L11.74 22.06L4.8 13H10.62L14.64 18.32L19.3 13ZM18.14 27.92H19.98L9.52 14.6H7.56L18.14 27.92Z" fill="#FFFFFF" transform="translate(2.2, 3.8) scale(0.92)"/>
+      <!-- Subtle center divider -->
+      <line x1="25.2" y1="13.5" x2="25.2" y2="34.5" stroke="#2D3139" stroke-width="1.5"/>
+      <!-- White Threads @ swirl mark -->
+      <path d="M36.6 23.2C36.4 20.2 34.6 18.4 31.8 18.4C29.2 18.4 27.6 20.2 27.6 22.8C27.6 25.4 29.2 27 31.6 27C33.4 27 34.8 26 35.2 24.6V26.2C35.2 28.4 33.8 29.8 31.4 29.8C28.8 29.8 27 28 27 24.6C27 20.4 29.4 17.4 33.2 17.4C37 17.4 39.6 20 39.6 24.2C39.6 28.8 36.6 32.2 31.8 32.2C29.4 32.2 27.4 31.4 26.2 30" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" transform="translate(1.4, -0.6)"/>
     </symbol>
   </svg>
 
@@ -1628,7 +1625,7 @@
     </header>
 
     <main class="main-content">
-      <!-- SHARED LIVE PREVIEW STAGE (Logo-Only Pop-Forward Swipe + Poster Swipe) -->
+      <!-- SHARED LIVE PREVIEW STAGE (Circular Logo Pop-Forward Swipe + Poster Swipe) -->
       <section class="preview-card-shell" id="sharedPreviewShell">
         <div class="preview-top-bar">
           <div class="preview-label">
@@ -1638,7 +1635,7 @@
           <span class="swipe-hint-chip" id="previewActiveBadge">Facebook • 1080×1350</span>
         </div>
 
-        <!-- Navigasi Swipe Logo Timbul Ke Depan (Logo Saja) -->
+        <!-- Navigasi Swipe Logo Bulat Timbul Ke Depan (Logo Saja) -->
         <div class="logo-pop-carousel-wrap is-compact">
           <div class="logo-pop-track" id="previewLogoTrack" role="tablist" aria-label="Pilih Logo Platform">
             <button type="button" class="logo-pop-item is-center" data-idx="0" aria-label="Facebook">
@@ -1698,10 +1695,10 @@
           <div class="control-group">
             <label for="geminiModelSelect">Model Gemini API</label>
             <select id="geminiModelSelect">
-              <option value="auto" selected>Otomatis (2.0 Flash → 2.5 Flash-Lite → 2.5 Flash)</option>
-              <option value="gemini-2.0-flash">Gemini 2.0 Flash (gemini-2.0-flash)</option>
-              <option value="gemini-2.5-flash-lite">Gemini 2.5 Flash-Lite (gemini-2.5-flash-lite)</option>
+              <option value="auto" selected>Otomatis (2.5 Flash → 2.5 Flash-Lite → 3.5 Flash-Lite)</option>
               <option value="gemini-2.5-flash">Gemini 2.5 Flash (gemini-2.5-flash)</option>
+              <option value="gemini-2.5-flash-lite">Gemini 2.5 Flash-Lite (gemini-2.5-flash-lite)</option>
+              <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (gemini-3.5-flash-lite)</option>
             </select>
           </div>
 
@@ -1723,7 +1720,7 @@
           <div class="ai-status" id="aiStatus"></div>
         </div>
 
-        <!-- Akses Cepat Swipe Platform (Logo Asli) -->
+        <!-- Akses Cepat Swipe Platform (Logo Bulat Asli) -->
         <div class="ui-card">
           <div class="section-head">
             <h2>3. Buka Swipe Caption Per Platform</h2>
@@ -1866,7 +1863,7 @@
       </div>
 
       <!-- ============================================================
-           TAB 3: PLATFORM & CAPTION (NAVIGASI SWIPE LOGO TIMBUL KE DEPAN)
+           TAB 3: PLATFORM & CAPTION (NAVIGASI SWIPE LOGO BULAT TIMBUL KE DEPAN)
            ============================================================ -->
       <div class="tab-pane" id="tab-caption">
         <div class="ui-card">
@@ -1879,7 +1876,7 @@
           </div>
         </div>
 
-        <!-- Navigasi Swipe Logo Timbul Ke Depan (Logo Saja) -->
+        <!-- Navigasi Swipe Logo Bulat Timbul Ke Depan (Logo Saja) -->
         <div class="ui-card" style="padding: 12px;">
           <div class="section-head">
             <h2>Geser Logo Platform</h2>
@@ -2305,7 +2302,7 @@
       }
 
       // ============================================================
-      // PLATFORM CONFIGS FOR POP-FORWARD LOGO SWIPE NAVIGATION
+      // PLATFORM CONFIGS FOR POP-FORWARD CIRCULAR LOGO SWIPE
       // ============================================================
       const PLATFORMS = [
         { key: "facebook", name: "Facebook", size: "ig", w: 1080, h: 1350, label: "Facebook • 1080×1350" },
@@ -2392,7 +2389,12 @@
       if (savedKey) geminiApiKeyInput.value = savedKey;
 
       const savedModel = localStorage.getItem("cekdulu_gemini_model");
-      if (savedModel && geminiModelSelect) geminiModelSelect.value = savedModel;
+      if (savedModel && geminiModelSelect) {
+        const validOptions = Array.from(geminiModelSelect.options).map(o => o.value);
+        if (validOptions.includes(savedModel)) {
+          geminiModelSelect.value = savedModel;
+        }
+      }
 
       geminiApiKeyInput.addEventListener("input", () => {
         localStorage.setItem("cekdulu_gemini_api_key", geminiApiKeyInput.value.trim());
@@ -2412,7 +2414,7 @@
       }
 
       // ============================================================
-      // POP-FORWARD 3D LOGO SWIPE CAROUSEL ("TIMBUL GESER / TIMBUL KE DEPAN")
+      // POP-FORWARD 3D CIRCULAR LOGO SWIPE CAROUSEL ("TIMBUL KE DEPAN")
       // ============================================================
       function createPopLogoCarousel(trackEl, stepPx, onCenterChange) {
         let isProgrammatic = false;
@@ -2437,7 +2439,7 @@
             const ratio = Math.max(0, 1 - dist / (stepPx * 1.35));
             const scale = (0.84 + 0.34 * ratio).toFixed(3);
             const liftY = (-3.5 * ratio).toFixed(2);
-            const opacity = (0.46 + 0.54 * ratio).toFixed(2);
+            const opacity = (0.48 + 0.52 * ratio).toFixed(2);
 
             item.style.transform = `translateY(${liftY}px) scale(${scale})`;
             item.style.opacity = opacity;
@@ -3196,7 +3198,7 @@
       });
 
       // ============================================================
-      // GENERATE ALL PLATFORMS WITH GEMINI 2.0 FLASH / 2.5 FLASH-LITE / 2.5 FLASH
+      // GENERATE ALL PLATFORMS WITH GEMINI 2.5 FLASH / 2.5 FLASH-LITE / 3.5 FLASH-LITE
       // ============================================================
       async function generateWithGemini(isManualClick = true) {
         if (isTextLocked && !isManualClick) return;
@@ -3280,9 +3282,10 @@ Keluarkan HANYA JSON murni tanpa markdown:
           }));
 
           const selectedModelPref = geminiModelSelect ? geminiModelSelect.value : "auto";
+          const allModels = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3.5-flash-lite"];
           const modelsToTry = selectedModelPref === "auto"
-            ? ["gemini-2.0-flash", "gemini-2.5-flash-lite", "gemini-2.5-flash"]
-            : [selectedModelPref];
+            ? allModels
+            : [selectedModelPref, ...allModels.filter(m => m !== selectedModelPref)];
 
           let response = null;
           let usedModelName = modelsToTry[0];
