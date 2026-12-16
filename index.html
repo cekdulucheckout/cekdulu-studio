@@ -266,7 +266,7 @@
     }
 
     /* ============================================================
-       POSTER CARD TEMPLATES — FULL IMAGE FRAME ACROSS ALL PLATFORMS
+       POSTER CARD TEMPLATES — 1:1 FULL PHOTO FRAME ACROSS PLATFORMS
        ============================================================ */
     .poster-card {
       transform-origin: top left;
@@ -282,35 +282,43 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
     }
 
-    /* Platform Dimensions */
+    /* 1. Feed 4:5 (1080x1350) -> Foto 1:1 Full Lebar (952x952) */
     .poster-card.size-ig {
       width: 1080px;
       height: 1350px;
-      padding: 40px 44px 38px;
-      gap: 24px;
+      padding: 34px 64px 32px;
+      gap: 18px;
     }
+
+    /* 2. Square 1:1 (1080x1080) -> Foto 1:1 Proporsional */
     .poster-card.size-square {
       width: 1080px;
       height: 1080px;
-      padding: 34px 40px 32px;
-      gap: 18px;
+      padding: 32px 40px 30px;
+      gap: 16px;
     }
+
+    /* 3. Catalog 3:4 (1080x1440) -> Foto 1:1 Full Lebar (972x972) */
     .poster-card.size-cat34 {
       width: 1080px;
       height: 1440px;
-      padding: 42px 44px 40px;
-      gap: 26px;
+      padding: 38px 54px 36px;
+      gap: 22px;
     }
+
+    /* 4. TikTok / Story 9:16 (1080x1920) -> Foto 1:1 Full Lebar (992x992) */
     .poster-card.size-tiktok {
       width: 1080px;
       height: 1920px;
-      padding: 50px 46px 48px;
-      gap: 32px;
+      padding: 52px 44px 50px;
+      gap: 30px;
     }
+
+    /* 5. X Landscape 16:9 (1600x900) -> Foto 1:1 Full Tinggi (828x828) */
     .poster-card.size-x {
       width: 1600px;
       height: 900px;
-      padding: 38px 44px;
+      padding: 36px 44px;
       flex-direction: row;
       align-items: stretch;
       gap: 38px;
@@ -328,7 +336,7 @@
       display: inline-flex;
       align-items: center;
       gap: 12px;
-      font-size: 23px;
+      font-size: 22px;
       font-weight: 800;
       letter-spacing: 0.14em;
       color: #243026;
@@ -342,11 +350,11 @@
       display: inline-block;
     }
     .hc-issue-pill {
-      padding: 9px 24px;
+      padding: 8px 22px;
       border-radius: 999px;
       border: 2px solid #2b332c;
       background: #ffffff;
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 800;
       color: #222923;
       letter-spacing: 0.02em;
@@ -355,19 +363,28 @@
       opacity: 0.45;
     }
 
-    /* FULL IMAGE FRAME CONTAINER */
+    /* 1:1 FULL PHOTO FRAME CONTAINER */
     .hc-photo-wrap {
-      flex: 1 1 auto;
-      min-height: 0;
+      flex: 0 0 auto;
       width: 100%;
+      aspect-ratio: 1 / 1;
       position: relative;
       display: flex;
       flex-direction: column;
     }
-    .poster-card.size-x .hc-photo-wrap {
-      flex: 1.08 1 0%;
+    .poster-card.size-square .hc-photo-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
       width: auto;
       height: 100%;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+    }
+    .poster-card.size-x .hc-photo-wrap {
+      flex: 0 0 auto;
+      width: auto;
+      height: 100%;
+      aspect-ratio: 1 / 1;
     }
 
     .hc-photo-frame {
@@ -388,7 +405,7 @@
       overflow: hidden;
     }
 
-    /* Photo Grid & Full Bleed Slots */
+    /* Photo Grid & Slots */
     .photo-grid {
       width: 100%;
       height: 100%;
@@ -467,10 +484,10 @@
     /* Decorative Overlays on Photo Frame */
     .hc-tape {
       position: absolute;
-      top: -16px;
+      top: -15px;
       left: 34px;
-      width: 175px;
-      height: 38px;
+      width: 170px;
+      height: 36px;
       background: rgba(212, 226, 210, 0.88);
       transform: rotate(-3.5deg);
       z-index: 5;
@@ -480,12 +497,12 @@
 
     .hc-price-badge {
       position: absolute;
-      top: -18px;
+      top: -16px;
       right: 22px;
       z-index: 6;
       background: #222923;
       color: #ffffff;
-      padding: 13px 32px;
+      padding: 12px 30px;
       border-radius: 999px;
       display: inline-flex;
       flex-direction: column;
@@ -494,14 +511,14 @@
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
     }
     .hc-price-badge small {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 600;
       color: #cbd5e1;
       line-height: 1;
       margin-bottom: 3px;
     }
     .hc-price-badge strong {
-      font-size: 34px;
+      font-size: 32px;
       font-weight: 800;
       letter-spacing: -0.01em;
       line-height: 1.05;
@@ -512,17 +529,17 @@
 
     .hc-sticky-note {
       position: absolute;
-      bottom: -18px;
+      bottom: -16px;
       left: 24px;
       z-index: 6;
       background: #f7f5ef;
       color: #222923;
       border: 2.5px solid #222923;
       border-radius: 16px;
-      padding: 10px 24px;
+      padding: 9px 22px;
       font-family: Georgia, "Times New Roman", serif;
       font-style: italic;
-      font-size: 27px;
+      font-size: 25px;
       font-weight: 600;
       transform: rotate(-3deg);
       box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
@@ -533,67 +550,84 @@
 
     /* Bottom Copy & Footer */
     .hc-body {
-      flex: 0 0 auto;
+      flex: 1 1 auto;
+      min-height: 0;
       display: flex;
       flex-direction: column;
-      gap: 20px;
-      padding-top: 8px;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 4px;
+    }
+    .poster-card.size-tiktok .hc-body {
+      padding-top: 12px;
+      gap: 24px;
     }
     .poster-card.size-x .hc-body {
-      flex: 0.92 1 0%;
+      flex: 1 1 0%;
       height: 100%;
       justify-content: space-between;
       padding-top: 0;
     }
     .poster-card.size-square .hc-body {
-      gap: 14px;
+      flex: 0 0 auto;
+      gap: 12px;
       padding-top: 4px;
     }
 
     .hc-main-copy {
       display: flex;
       flex-direction: column;
-      gap: 14px;
-    }
-    .poster-card.size-square .hc-main-copy {
       gap: 10px;
+    }
+    .poster-card.size-tiktok .hc-main-copy {
+      gap: 20px;
     }
 
     .hc-cat-row {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
     }
     .hc-cat-pill {
       background: #222923;
       color: #ffffff;
-      padding: 8px 18px;
+      padding: 7px 16px;
       border-radius: 9px;
-      font-size: 18px;
+      font-size: 16px;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
+    .poster-card.size-tiktok .hc-cat-pill {
+      font-size: 19px;
+      padding: 9px 18px;
+    }
     .hc-tags-inline {
-      font-size: 21px;
+      font-size: 19px;
       font-weight: 600;
       color: #6b726c;
+    }
+    .poster-card.size-tiktok .hc-tags-inline {
+      font-size: 22px;
     }
 
     .hc-title {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 56px;
+      font-size: 46px;
       font-weight: 700;
       line-height: 1.12;
       color: #1c221d;
       letter-spacing: -0.015em;
     }
     .poster-card.size-tiktok .hc-title {
-      font-size: 62px;
+      font-size: 64px;
+    }
+    .poster-card.size-cat34 .hc-title {
+      font-size: 50px;
     }
     .poster-card.size-square .hc-title {
-      font-size: 46px;
+      font-size: 42px;
     }
     .poster-card.size-x .hc-title {
       font-size: 48px;
@@ -603,16 +637,20 @@
     }
 
     .hc-desc {
-      font-size: 28px;
-      line-height: 1.38;
+      font-size: 24px;
+      line-height: 1.35;
       color: #465048;
       font-weight: 400;
     }
     .poster-card.size-tiktok .hc-desc {
-      font-size: 31px;
+      font-size: 33px;
+      line-height: 1.4;
+    }
+    .poster-card.size-cat34 .hc-desc {
+      font-size: 26px;
     }
     .poster-card.size-square .hc-desc {
-      font-size: 24px;
+      font-size: 22px;
     }
     .poster-card.size-x .hc-desc {
       font-size: 25px;
@@ -624,25 +662,32 @@
     .hc-specs {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       margin-top: 2px;
+    }
+    .poster-card.size-tiktok .hc-specs {
+      gap: 14px;
     }
     .hc-spec-chip {
       background: #fcfbf8;
       border: 2px solid #d5d2c8;
       color: #222923;
-      padding: 11px 20px;
-      border-radius: 14px;
-      font-size: 23px;
+      padding: 9px 17px;
+      border-radius: 13px;
+      font-size: 20px;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
-    .poster-card.size-square .hc-spec-chip,
-    .poster-card.size-x .hc-spec-chip {
-      font-size: 20px;
-      padding: 9px 16px;
+    .poster-card.size-tiktok .hc-spec-chip {
+      font-size: 25px;
+      padding: 13px 22px;
+      border-radius: 16px;
+    }
+    .poster-card.size-square .hc-spec-chip {
+      font-size: 18px;
+      padding: 8px 14px;
     }
     .hc-spec-chip.is-empty {
       opacity: 0.45;
@@ -651,20 +696,26 @@
     /* Footer */
     .hc-footer {
       border-top: 2px dashed #cbc7bc;
-      padding-top: 20px;
+      padding-top: 15px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
     }
+    .poster-card.size-tiktok .hc-footer {
+      padding-top: 24px;
+    }
     .poster-card.size-square .hc-footer {
-      padding-top: 14px;
+      padding-top: 12px;
     }
     .hc-slogan {
       font-family: Georgia, "Times New Roman", serif;
       font-style: italic;
-      font-size: 25px;
+      font-size: 22px;
       color: #4b554d;
+    }
+    .poster-card.size-tiktok .hc-slogan {
+      font-size: 27px;
     }
     .hc-cta-wrap {
       position: relative;
@@ -673,19 +724,22 @@
     .hc-cta-btn {
       background: #222923;
       color: #ffffff;
-      padding: 16px 34px;
+      padding: 13px 28px;
       border-radius: 999px;
-      font-size: 24px;
+      font-size: 21px;
       font-weight: 700;
       letter-spacing: 0.01em;
     }
-    .poster-card.size-square .hc-cta-btn,
-    .poster-card.size-x .hc-cta-btn {
-      padding: 13px 28px;
-      font-size: 21px;
+    .poster-card.size-tiktok .hc-cta-btn {
+      padding: 18px 38px;
+      font-size: 26px;
+    }
+    .poster-card.size-square .hc-cta-btn {
+      padding: 11px 24px;
+      font-size: 19px;
     }
 
-    /* Mode Tanpa Poster */
+    /* Mode Tanpa Poster (1:1) */
     .poster-card.mode-noposter {
       padding: 64px;
       justify-content: center;
@@ -1442,7 +1496,7 @@
         <div class="preview-top-bar">
           <div class="preview-label">
             <i class="live-dot"></i>
-            <span id="previewTitleLabel">Pratinjau Poster (Full Frame)</span>
+            <span id="previewTitleLabel">Pratinjau Poster (Foto 1:1)</span>
           </div>
           <span class="swipe-hint-chip" id="previewActiveBadge">Facebook • 1080×1350</span>
         </div>
@@ -1467,7 +1521,7 @@
       <div class="tab-pane active" id="tab-studio">
         <div class="ui-card">
           <div class="section-head">
-            <h2>1. Foto Produk (Otomatis Full Bingkai)</h2>
+            <h2>1. Foto Produk (Bingkai 1:1 Full)</h2>
             <span id="photoCountBadge">0 foto dipilih</span>
           </div>
           <div class="file-upload-box">
@@ -1523,10 +1577,10 @@
             <button type="button" class="qa-card active-platform" data-jump-plat="0">
               <div class="qa-card-top">
                 <div class="qa-logo-badge"><svg><use href="#vec-facebook"/></svg></div>
-                <span class="qa-dim-pill">1080×1350</span>
+                <span class="qa-dim-pill">Foto 1:1</span>
               </div>
               <div class="qa-card-bottom">
-                <div class="qa-card-text"><strong>Facebook</strong><span>Tanpa No. Katalog</span></div>
+                <div class="qa-card-text"><strong>Facebook</strong><span>1080×1350 • Tanpa No.</span></div>
                 <span class="qa-arrow">›</span>
               </div>
             </button>
@@ -1534,10 +1588,10 @@
             <button type="button" class="qa-card" data-jump-plat="1">
               <div class="qa-card-top">
                 <div class="qa-logo-badge"><svg><use href="#vec-instagram"/></svg></div>
-                <span class="qa-dim-pill">1080×1350</span>
+                <span class="qa-dim-pill">Foto 1:1</span>
               </div>
               <div class="qa-card-bottom">
-                <div class="qa-card-text"><strong>Instagram</strong><span>No. Katalog</span></div>
+                <div class="qa-card-text"><strong>Instagram</strong><span>1080×1350 • No. Katalog</span></div>
                 <span class="qa-arrow">›</span>
               </div>
             </button>
@@ -1545,10 +1599,10 @@
             <button type="button" class="qa-card" data-jump-plat="2">
               <div class="qa-card-top">
                 <div class="qa-logo-badge"><svg><use href="#vec-tiktok"/></svg></div>
-                <span class="qa-dim-pill">1080×1920</span>
+                <span class="qa-dim-pill">Foto 1:1</span>
               </div>
               <div class="qa-card-bottom">
-                <div class="qa-card-text"><strong>TikTok</strong><span>Vertikal 9:16 Full</span></div>
+                <div class="qa-card-text"><strong>TikTok</strong><span>1080×1920 • Vertikal</span></div>
                 <span class="qa-arrow">›</span>
               </div>
             </button>
@@ -1556,10 +1610,10 @@
             <button type="button" class="qa-card" data-jump-plat="3">
               <div class="qa-card-top">
                 <div class="qa-logo-badge"><svg><use href="#vec-x"/></svg></div>
-                <span class="qa-dim-pill">1600×900</span>
+                <span class="qa-dim-pill">Foto 1:1</span>
               </div>
               <div class="qa-card-bottom">
-                <div class="qa-card-text"><strong>X</strong><span>Landscape 16:9 Full</span></div>
+                <div class="qa-card-text"><strong>X</strong><span>1600×900 • Landscape</span></div>
                 <span class="qa-arrow">›</span>
               </div>
             </button>
@@ -1567,10 +1621,10 @@
             <button type="button" class="qa-card" data-jump-plat="4">
               <div class="qa-card-top">
                 <div class="qa-logo-badge"><svg><use href="#vec-threads"/></svg></div>
-                <span class="qa-dim-pill">1080×1350</span>
+                <span class="qa-dim-pill">Foto 1:1</span>
               </div>
               <div class="qa-card-bottom">
-                <div class="qa-card-text"><strong>Threads</strong><span>Cerita santai</span></div>
+                <div class="qa-card-text"><strong>Threads</strong><span>1080×1350 • Santai</span></div>
                 <span class="qa-arrow">›</span>
               </div>
             </button>
@@ -1578,10 +1632,10 @@
             <button type="button" class="qa-card" data-jump-plat="5">
               <div class="qa-card-top">
                 <div class="qa-logo-badge"><svg><use href="#vec-pinterest"/></svg></div>
-                <span class="qa-dim-pill">1080×1350</span>
+                <span class="qa-dim-pill">Foto 1:1</span>
               </div>
               <div class="qa-card-bottom">
-                <div class="qa-card-text"><strong>Pinterest</strong><span>Judul + Deskripsi</span></div>
+                <div class="qa-card-text"><strong>Pinterest</strong><span>1080×1350 • SEO Pin</span></div>
                 <span class="qa-arrow">›</span>
               </div>
             </button>
@@ -1672,17 +1726,17 @@
           </div>
 
           <div class="mode-switch-row">
-            <button type="button" class="mode-switch-btn active" data-poster-mode="poster">🖼️ Pakai Poster (Full)</button>
+            <button type="button" class="mode-switch-btn active" data-poster-mode="poster">🖼️ Pakai Poster</button>
             <button type="button" class="mode-switch-btn" data-poster-mode="noposter">⬜ Tanpa Poster (1:1)</button>
           </div>
           <div class="rule-callout" id="modeBehaviorNote">
-            <strong>Mode Pakai Poster (Full):</strong> Bingkai foto otomatis mengisi penuh seluruh ruang template di setiap platform.
+            <strong>Mode Pakai Poster:</strong> Bingkai foto dijaga <strong>tetap 1:1 (persegi)</strong> dan terisi penuh di setiap platform.
           </div>
         </div>
 
         <div class="ui-card">
           <div class="section-head">
-            <h2>2. Ukuran Kanvas &amp; Proporsi Foto</h2>
+            <h2>2. Ukuran Kanvas &amp; Rasio Bingkai Foto</h2>
             <span id="universalDimBadge">1080×1350</span>
           </div>
 
@@ -1703,12 +1757,12 @@
 
           <div class="control-group" style="padding-top:6px; border-top:1px dashed var(--border-light);">
             <div class="label-flex">
-              <label>Ukuran Bingkai Foto</label>
-              <span style="font-size:11px;font-weight:700;color:var(--blue-navy);" id="activePhotoRatioLabel">Full Template</span>
+              <label>Rasio Bingkai Foto</label>
+              <span style="font-size:11px;font-weight:700;color:var(--blue-navy);" id="activePhotoRatioLabel">1:1 Kotak (Utama)</span>
             </div>
             <div class="ratio-pill-grid" id="photoRatioGrid">
-              <button type="button" class="ratio-pill-btn active" data-photo-ratio="full"><strong>Full</strong><span>Penuh Template</span></button>
-              <button type="button" class="ratio-pill-btn" data-photo-ratio="1:1"><strong>1 : 1</strong><span>1080×1080</span></button>
+              <button type="button" class="ratio-pill-btn active" data-photo-ratio="1:1"><strong>1 : 1</strong><span>Kotak Penuh</span></button>
+              <button type="button" class="ratio-pill-btn" data-photo-ratio="full"><strong>Full Bebas</strong><span>Ikuti Kanvas</span></button>
               <button type="button" class="ratio-pill-btn" data-photo-ratio="auto"><strong>Asli Foto</strong><span>Sesuai Rasio</span></button>
               <button type="button" class="ratio-pill-btn" data-photo-ratio="4:5"><strong>4 : 5</strong><span>1080×1350</span></button>
               <button type="button" class="ratio-pill-btn" data-photo-ratio="3:4"><strong>3 : 4</strong><span>1080×1440</span></button>
@@ -1717,7 +1771,7 @@
           </div>
 
           <div class="border-thickness-row" style="padding-top:4px;">
-            <span>Posisi Foto di Bingkai</span>
+            <span>Posisi Foto di Bingkai 1:1</span>
             <div class="thickness-pills" id="photoFitPills">
               <button type="button" class="thick-pill active" data-fit="cover">Penuh (Cover)</button>
               <button type="button" class="thick-pill" data-fit="contain">Utuh (Contain)</button>
@@ -1838,7 +1892,7 @@
             <div class="slide-card-header">
               <div class="slide-title-group">
                 <div class="slide-logo-box"><svg><use href="#vec-tiktok"/></svg></div>
-                <div><h3>TikTok</h3><small>Vertikal 9:16 • Full Frame</small></div>
+                <div><h3>TikTok</h3><small>Vertikal 9:16 • Foto 1:1 Full</small></div>
               </div>
               <span class="slide-dim-badge">1080×1920</span>
             </div>
@@ -1922,7 +1976,7 @@
       <div class="tab-pane" id="tab-simpan">
         <div class="ui-card">
           <div class="section-head">
-            <h2>Unduh Gambar PNG (Full Bingkai)</h2>
+            <h2>Unduh Gambar PNG (Foto 1:1)</h2>
             <span id="simpanDimHint">Sesuai ukuran aktif</span>
           </div>
           <div class="quick-grid">
@@ -2051,7 +2105,7 @@
 
       let posterDisplayMode = "poster";
       let universalPosterSize = "platform";
-      let universalPhotoRatio = "full";
+      let universalPhotoRatio = "1:1";
       let photoFitMode = "cover";
       let activeBorderPreset = { ...BORDER_PRESETS[0] };
       let activeBorderThickness = "medium";
@@ -2186,7 +2240,7 @@
         if (simpanHint) {
           simpanHint.textContent = posterDisplayMode === "noposter"
             ? `Tanpa Poster (${dims.w}×${dims.h})`
-            : (universalPosterSize !== "platform" ? `Universal (${dims.w}×${dims.h})` : "Full Bingkai per platform");
+            : (universalPosterSize !== "platform" ? `Universal (${dims.w}×${dims.h})` : "Bingkai Foto 1:1");
         }
 
         document.querySelectorAll("#tab-simpan .qa-card[data-export-platform]").forEach(card => {
@@ -2247,7 +2301,7 @@
           const isNoPoster = posterDisplayMode === "noposter";
           document.querySelectorAll(".mode-switch-btn").forEach(b => b.classList.toggle("active", b.dataset.posterMode === posterDisplayMode));
           document.getElementById("customModeBadge").textContent = isNoPoster ? "Tanpa Poster (1:1)" : "Poster Katalog";
-          previewTitleLabel.textContent = isNoPoster ? "Pratinjau Tanpa Poster" : "Pratinjau Poster (Full Frame)";
+          previewTitleLabel.textContent = isNoPoster ? "Pratinjau Tanpa Poster (1:1)" : "Pratinjau Poster (Foto 1:1)";
           previewLogoCarouselWrap.classList.toggle("is-hidden", isNoPoster);
           syncDimensionBadges();
           renderPoster();
@@ -2267,6 +2321,15 @@
         btn.addEventListener("click", () => {
           universalPhotoRatio = btn.dataset.photoRatio;
           document.querySelectorAll("#photoRatioGrid .ratio-pill-btn").forEach(b => b.classList.toggle("active", b.dataset.photoRatio === universalPhotoRatio));
+          const labelMap = {
+            "1:1": "1:1 Kotak (Utama)",
+            "full": "Full Bebas",
+            "auto": "Asli Foto",
+            "4:5": "4:5 Portrait",
+            "3:4": "3:4 Portrait",
+            "16:9": "16:9 Landscape"
+          };
+          document.getElementById("activePhotoRatioLabel").textContent = labelMap[universalPhotoRatio] || "1:1 Kotak (Utama)";
           syncDimensionBadges();
           renderPoster();
         });
@@ -2443,8 +2506,8 @@
         if (count === 0) {
           return `
             <div class="image-placeholder">
-              <span>Area Foto Produk Full</span>
-              <small>Pilih foto produk di tab Studio untuk mengisi penuh bingkai ini</small>
+              <span>Area Foto Produk 1:1</span>
+              <small>Pilih foto produk di tab Studio untuk mengisi bingkai 1:1 ini</small>
             </div>
           `;
         }
@@ -2474,7 +2537,14 @@
       }
 
       function getCustomPhotoWrapInlineStyle(size) {
-        if (universalPhotoRatio === "full") return "";
+        // Default "1:1" menggunakan aturan CSS bawaan .hc-photo-wrap (aspect-ratio: 1 / 1 full)
+        if (universalPhotoRatio === "1:1") return "";
+
+        // Jika pengguna memilih "full" (bebas meregang mengikuti sisa ruang kanvas)
+        if (universalPhotoRatio === "full") {
+          return `style="flex:1 1 auto; min-height:0; width:100%; height:auto; aspect-ratio:auto;"`;
+        }
+
         const baseMap = { ig: 650, square: 480, cat34: 700, tiktok: 960, x: 740 };
         const baseBox = baseMap[size] || 650;
         let ratio = 1;
@@ -2486,7 +2556,7 @@
         let w = baseBox, h = baseBox;
         if (ratio > 1) { w = Math.min(size === "x" ? 800 : 980, Math.round(baseBox * Math.min(ratio, 1.45))); h = Math.round(w / ratio); }
         else if (ratio < 1) { h = baseBox; w = Math.round(h * Math.max(ratio, 0.65)); }
-        return `style="width:${w}px; height:${h}px; flex:0 0 auto; margin-left:auto; margin-right:auto;"`;
+        return `style="width:${w}px; height:${h}px; flex:0 0 auto; aspect-ratio:auto; margin-left:auto; margin-right:auto;"`;
       }
 
       function buildCardInnerHtml(targetSize = currentSize) {
@@ -2630,7 +2700,7 @@
 
         const matchingBtns = document.querySelectorAll(`[data-export-platform="${platformKey}"]`);
         matchingBtns.forEach(b => b.classList.add("is-busy"));
-        showToast(`⏳ Menyiapkan gambar full (${dims.w}×${dims.h})...`);
+        showToast(`⏳ Menyiapkan gambar (${dims.w}×${dims.h})...`);
 
         try {
           const isNoPoster = posterDisplayMode === "noposter";
@@ -2820,7 +2890,7 @@ Baca gambar produk/screenshot dan hasilkan JSON murni tanpa markdown:
           renderPoster();
           aiStatus.style.background = "#ecfdf5";
           aiStatus.style.color = "#047857";
-          aiStatus.textContent = "✅ Selesai! Poster full frame & 6 platform siap.";
+          aiStatus.textContent = "✅ Selesai! Poster foto 1:1 & 6 platform siap.";
         } catch (err) {
           aiStatus.style.background = "#fef2f2";
           aiStatus.style.color = "#dc2626";
